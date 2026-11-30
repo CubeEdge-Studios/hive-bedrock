@@ -1,5 +1,3 @@
-type EmptyObject = Record<PropertyKey, never>;
-
 export type CatalogueUnlock = {
   active: boolean;
 } & (
@@ -16,13 +14,20 @@ export type CatalogueUnlockLegacy = {
   type: "legacy";
   metadata: {
     originalUnlockType: string;
-    lastAvailable: string;
-    description: string;
-  };
+    description?: string;
+    lastAvailable?: string;
+  } & { [key: string]: unknown };
 };
 export type CatalogueUnlockStorePurchase = {
   type: "store_purchase";
-  metadata: EmptyObject;
+  store_offer: {
+    name: string;
+    retailProductID: string;
+    contents: {
+      type: string;
+      UUID: string;
+    }[];
+  };
 };
 export type CatalogueUnlockQuestPoints = {
   type: "quest_points";
@@ -33,7 +38,8 @@ export type CatalogueUnlockQuestPoints = {
 export type CatalogueUnlockAchievement = {
   type: "achievement";
   metadata: {
-    requirement: string;
+    requirement?: string;
+    description?: string;
   };
 };
 export type CatalogueUnlockGameLevel = {

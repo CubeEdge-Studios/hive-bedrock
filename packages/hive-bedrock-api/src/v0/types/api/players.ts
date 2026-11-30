@@ -1,11 +1,22 @@
-import type { APIEmptyArray } from "./errors.js";
+import type { APIEmptyArray } from "./common.js";
+import type {
+  APIAvatar,
+  APIBackbling,
+  APICostume,
+  APIHat,
+  APIHubTitle,
+  APIMount,
+  APIPet,
+} from "./inventory.js";
 
+/** Player Search */
 export type APISearchResults = {
   UUID: string;
   username: string;
   username_cc: string;
 }[];
 
+/** Player Information */
 export type APIStatisticsMain = {
   UUID: string;
   xuid?: number;
@@ -52,55 +63,4 @@ export type APIStatisticsMain = {
 
 export type APIMainProfile = {
   main: APIStatisticsMain | APIEmptyArray;
-};
-
-export type APIHubTitle = {
-  display: string;
-};
-
-export type APIAvatar = {
-  url: string;
-  name: string;
-};
-
-export type APICostume = {
-  name: string;
-  render: string | null;
-};
-
-export type APIHat = {
-  name: string;
-  icon: string;
-  rarity: string;
-  render: string | null;
-};
-
-export type APIBackbling = {
-  name: string;
-  icon: string;
-  rarity: string;
-  render: string | null;
-};
-
-export type APIPet = {
-  name: string;
-  nickname: string | null;
-  render: string | null;
-};
-
-export type APIMount = {
-  name: string;
-  render: string | null;
-};
-
-export type APIWishlistEntry = {
-  UUID: string;
-  added: number;
-
-  name: string | null;
-  type: string | null;
-
-  retail_product_id: string | null;
-  minecoin_price: number | null;
-  keyart: string | null;
 };

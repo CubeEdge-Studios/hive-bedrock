@@ -1,6 +1,7 @@
 import type { Game } from "hive-bedrock-data";
 import type { APIGameStats } from "./statistics.js";
 
+/** Player Activity */
 export type APIRoundPlayed<G extends Game> = {
   time: number;
   type: "ROUND_PLAYED";
@@ -8,7 +9,6 @@ export type APIRoundPlayed<G extends Game> = {
   victory: boolean;
   changeset: Partial<APIGameStats<G>> & { level?: number };
 };
-
 export type APILockerUnlock = {
   time: number;
   type: "LOCKER";

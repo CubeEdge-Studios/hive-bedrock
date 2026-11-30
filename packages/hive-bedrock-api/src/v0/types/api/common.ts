@@ -1,3 +1,4 @@
+/** Error Types */
 export type APIEmptyArray = [];
 
 export type APIValidationError = {

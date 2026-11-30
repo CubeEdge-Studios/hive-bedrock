@@ -1,5 +1,6 @@
 import type { Game } from "hive-bedrock-data";
 
+/** Quests */
 export type APIQuest = {
   uuid: string;
   multi: boolean;

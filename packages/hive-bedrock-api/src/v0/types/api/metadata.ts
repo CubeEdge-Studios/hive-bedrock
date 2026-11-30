@@ -1,20 +1,20 @@
-import type { APIEmptyArray } from "./errors.js";
+import type { APIEmptyArray } from "./common.js";
 
+/** Game Maps */
 export type APIMapEntry = {
   name: string;
   season: string;
   variant: string;
   image: string;
 };
-
 export type APIMaps = APIMapEntry[];
 
+/** Game Metadata */
 export type APILevelUnlock = {
   name: string;
   icon: string | null;
   type: string;
 } & ({ global: true; globalCosmetic: APILevelUnlockGlobalCosmetic } | { global: false });
-
 export type APILevelUnlockGlobalCosmetic = {
   type: string;
   display?: string;
@@ -41,6 +41,7 @@ export type APIGameMeta = {
   levelUnlockTypes: { [type: string]: APILevelUnlockType } | APIEmptyArray;
 };
 
+/** Global Statistics */
 export type APIGlobalStatistics = {
   unique_players: {
     global: number;
@@ -48,6 +49,7 @@ export type APIGlobalStatistics = {
   };
 };
 
+/** Available Leaderboard Months */
 export type APIAvailableMonths = {
   month: string;
   year: string;
