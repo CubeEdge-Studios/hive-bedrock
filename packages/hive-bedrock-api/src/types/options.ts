@@ -1,18 +1,13 @@
 import type { APIClientOptions } from "../client/types.js";
 
-export type HiveAPIOptions = {
+export type BaseHiveAPIOptions = {
   /**
-   * Whether to resolve dynamic/stat-track hubtitles. If true titles returned should match the titles seen in-game. If false, titles will be returned with placeholders.
+   * A Hive API key, used for authentication in the format username:password for basic authentication.
    */
-  resolveDynamicHubTitles?: boolean;
+  apiKey?: string;
 
   /**
-   * Add's variable entitlements to player response. Only has an effect on the v0 player main endpoint.
+   * Options for the API client.
    */
-  addVariableEntitlements?: boolean;
-
-  /**
-   * Changes the source of the leaderboard data. Notible differences mainly include how a players position is calculated and request speed. Defaults to "modern" which is the recommended source.
-   */
-  leaderboardSource?: "modern" | "legacy";
-} & APIClientOptions;
+  clientOptions?: APIClientOptions;
+};

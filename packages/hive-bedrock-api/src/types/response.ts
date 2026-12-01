@@ -1,21 +1,27 @@
-export type Response<T, P extends boolean = false> =
+export type HiveResponse<T, P extends boolean = false> =
   | {
       data: T;
       error: null;
-      metadata: ResponseMetadata<P>;
+      metadata: HiveMetadata<P>;
     }
   | {
       data: null;
-      error: ResponseError;
-      metadata: ResponseMetadata<P>;
+      error: HiveError;
+      metadata: HiveMetadata<false>;
     };
 
-export type ResponseMetadata<P extends boolean = false> = {
+export type HiveMetadata<P extends boolean = false> = {
   status: number;
-  headers: ResponseHeaders;
-} & (P extends true ? { pagination: ResponsePagination } : { pagination?: never });
+  duration: number;
 
-export type ResponseHeaders = {
+  headers: HiveHeaders;
+
+  leaderboardSource?: "modern" | "legacy";
+  realtime?: boolean;
+  playerOnline?: boolean;
+} & (P extends true ? { pagination: HivePagination } : { pagination?: never });
+
+export type HiveHeaders = {
   rateLimit?: {
     limit?: number;
     remaining?: number;
@@ -24,20 +30,22 @@ export type ResponseHeaders = {
   };
 
   etag?: string;
-  leaderboardSource?: "modern" | "legacy";
-  realtime?: boolean;
-  playerOnline?: boolean;
 };
-
-export type ResponseError = {
-  code: string;
-  message: string;
-};
-
-export type ResponsePagination = {
+export type HivePagination = {
   limit?: number;
   offset?: number;
   cursor?: string;
   nextCursor?: string;
   total?: number;
+};
+
+export type HiveError = {
+  code: string;
+  message: string;
+  details?: HiveErrorDetail[];
+};
+export type HiveErrorDetail = {
+  field?: string;
+  code?: string;
+  message: string;
 };
