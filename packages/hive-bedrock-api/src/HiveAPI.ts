@@ -1,0 +1,108 @@
+import { APIClient } from "./client/APIClient.js";
+import type { APIClientOptions, APIRequestOptions, APIResponse } from "./client/types.js";
+import type { HiveError, HiveErrorDetail, HiveMetadata, HiveResponse } from "./types/response.js";
+
+export default class BaseHiveAPI {
+  protected client: APIClient;
+
+  constructor(options: APIClientOptions) {
+    const headers = new Headers(options.headers ?? {});
+    headers.set("X-Hive-Api-Version", "2026-11-10");
+
+    this.client = new APIClient({
+      ...options,
+      headers,
+    });
+  }
+
+  protected async request<T>(
+    endpoint: string,
+    options?: APIRequestOptions,
+  ): Promise<HiveResponse<T>> {
+    const response = await this.client.request(endpoint, options ?? {});
+
+    const metadata = this.parseMetadata(response);
+
+    if (response.status >= 200 && response.status < 300) {
+      return {
+        data: response.data as T,
+        error: null,
+        metadata,
+      };
+    }
+
+    return {
+      data: null,
+      error: this.parseError(response),
+      metadata,
+    };
+  }
+
+  protected parseError(response: APIResponse): HiveError {
+    const { status, data } = response;
+    const body = typeof data === "object" && data !== null ? (data as Record<string, unknown>) : {};
+
+    let details: HiveErrorDetail[] | undefined;
+    if (Array.isArray(body.errors)) {
+      details = [];
+
+      for (const error of body.errors) {
+        if (typeof error === "object" && error !== null) {
+          const { field, code, message } = error as Record<string, unknown>;
+          details.push({
+            field: typeof field === "string" ? field : undefined,
+            code: typeof code === "string" ? code : undefined,
+            message: typeof message === "string" ? message : "",
+          });
+        }
+      }
+    }
+
+    return {
+      code: typeof body.code === "string" ? body.code : `http_${status}`,
+      message:
+        typeof body.message === "string" ? body.message : `Request failed with status ${status}.`,
+      details,
+    };
+  }
+
+  protected parseMetadata(response: APIResponse): HiveMetadata {
+    const { status, duration, headers } = response;
+
+    const parseNumberHeader = (headerName: string): number | undefined => {
+      if (!headers.has(headerName)) return undefined;
+      const value = parseInt(headers.get(headerName) ?? "", 10);
+      return Number.isFinite(value) ? value : undefined;
+    };
+
+    const parseBooleanHeader = (name: string): boolean | undefined => {
+      const value = headers.get(name);
+      return value === null ? undefined : value === "true";
+    };
+
+    const leaderboardSource = headers.get("X-Hive-Leaderboard-Source");
+
+    return {
+      status,
+      duration,
+
+      headers: {
+        rateLimit: {
+          limit: parseNumberHeader("X-RateLimit-Limit"),
+          remaining: parseNumberHeader("X-RateLimit-Remaining"),
+          reset: parseNumberHeader("X-RateLimit-Reset"),
+          retryAfter: parseNumberHeader("Retry-After"),
+        },
+
+        etag: headers.get("ETag") ?? undefined,
+      },
+
+      leaderboardSource:
+        leaderboardSource === "modern" || leaderboardSource === "legacy"
+          ? leaderboardSource
+          : undefined,
+      realtime: parseBooleanHeader("X-Hive-Realtime"),
+      playerOnline: parseBooleanHeader("X-Hive-Player-Online"),
+    };
+  }
+}
