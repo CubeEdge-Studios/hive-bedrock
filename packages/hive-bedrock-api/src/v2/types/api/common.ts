@@ -1,6 +1,6 @@
 import type { Game } from "hive-bedrock-data";
 
-export type APIPagination = {
+export type RawPagination = {
   limit?: number;
   offset?: number;
   cursor?: string;
@@ -8,12 +8,12 @@ export type APIPagination = {
   total?: number;
 };
 
-export type APIGameRef<G extends Game = Game> = {
+export type RawGameRef<G extends Game = Game> = {
   game_id: G;
   mode: string | null;
 };
 
-export type APIPlayerRef = {
+export type RawPlayerRef = {
   id: string;
   username: string;
 };

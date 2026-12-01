@@ -1,7 +1,7 @@
 import type { Game } from "hive-bedrock-data";
 
 /** Quests */
-export type APIQuest = {
+export type RawQuest = {
   uuid: string;
   multi: boolean;
   special: boolean;
@@ -17,14 +17,14 @@ export type APIQuest = {
   reward_display: string | null;
   start: number;
   end: number;
-  parts: APIQuest[] | null;
+  parts: RawQuest[] | null;
   accepted_at?: number;
   progress?: number;
   completed?: boolean;
 };
 
-export type APIPlayerQuests = {
-  active: APIQuest[];
+export type RawPlayerQuests = {
+  active: RawQuest[];
   completed_count: number;
   accepted_today: number;
   limit_resets_at: number | null;

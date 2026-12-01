@@ -1,28 +1,28 @@
 import type { Game } from "hive-bedrock-data";
 import type { StatisticsByGame } from "@/types/statistics.js";
-import type { APIEmptyArray } from "./common.js";
-import type { APIStatisticsMain } from "./players.js";
+import type { RawEmptyArray } from "./common.js";
+import type { RawStatisticsMain } from "./players.js";
 
-export type APIGameStats<G extends Game> = StatisticsByGame<"played">[G];
+export type RawGameStats<G extends Game> = StatisticsByGame<"played">[G];
 
 /** Player Statistics */
-export type APIAllGameStats = {
-  [G in Game]: (APIGameStats<G> & { UUID: string; first_played: number }) | APIEmptyArray;
+export type RawAllGameStats = {
+  [G in Game]: (RawGameStats<G> & { UUID: string; first_played: number }) | RawEmptyArray;
 } & {
-  main: APIStatisticsMain | APIEmptyArray;
+  main: RawStatisticsMain | RawEmptyArray;
 };
 
 /** Leaderboards */
-export type APILeaderboardEntry<G extends Game> = {
+export type RawLeaderboardEntry<G extends Game> = {
   index: number;
   human_index: number;
   username: string;
-} & APIGameStats<G>;
+} & RawGameStats<G>;
 
-export type APILeaderboard<G extends Game> =
-  | (APILeaderboardEntry<G> & { UUID: string })[]
-  | { [key: string]: APILeaderboardEntry<G> & { UUID: string } };
+export type RawLeaderboard<G extends Game> =
+  | (RawLeaderboardEntry<G> & { UUID: string })[]
+  | { [key: string]: RawLeaderboardEntry<G> & { UUID: string } };
 
-export type APIMonthlyEntry<K extends Game | "all"> = K extends Game
-  ? APILeaderboardEntry<K>
-  : { [G in Game]: APILeaderboardEntry<G> };
+export type RawMonthlyEntry<K extends Game | "all"> = K extends Game
+  ? RawLeaderboardEntry<K>
+  : { [G in Game]: RawLeaderboardEntry<G> };

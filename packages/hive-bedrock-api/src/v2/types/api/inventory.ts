@@ -1,40 +1,40 @@
-import type { APIPagination, APIPlayerRef } from "./common.js";
+import type { RawPagination, RawPlayerRef } from "./common.js";
 
 /** Player Cosmetics */
-export type APIOwnedCosmeticDto = {
+export type RawOwnedCosmeticDto = {
   id: string;
   type: string;
   display_name?: string;
   image_url?: string;
   equipped: boolean;
   render_url?: string;
-  edition?: APIEdition;
+  edition?: RawEdition;
 };
-export type APIListResponseOwnedCosmeticDto = {
-  data: APIOwnedCosmeticDto[];
-  pagination: APIPagination;
+export type RawListResponseOwnedCosmeticDto = {
+  data: RawOwnedCosmeticDto[];
+  pagination: RawPagination;
 };
 
-export type APIEdition = {
+export type RawEdition = {
   number: number;
   total: number;
 };
 
 /** Player Entitlements */
-export type APIEntitlementDto = {
+export type RawEntitlementDto = {
   id: string;
   type: string;
   display_name: string | null;
   known: boolean;
   render_url: string | null;
 };
-export type APIListResponseEntitlementDto = {
-  data: APIEntitlementDto[];
-  pagination: APIPagination;
+export type RawListResponseEntitlementDto = {
+  data: RawEntitlementDto[];
+  pagination: RawPagination;
 };
 
 /** Player Wishlist */
-export type APIWisthlistEntryDto = {
+export type RawWisthlistEntryDto = {
   id: string;
   type: string;
   display_name: string;
@@ -43,34 +43,34 @@ export type APIWisthlistEntryDto = {
   minecoin_price: number;
   keyart_url: string;
 };
-export type APIListResponseWishlistEntryDto = {
-  data: APIWisthlistEntryDto[];
-  pagination: APIPagination;
+export type RawListResponseWishlistEntryDto = {
+  data: RawWisthlistEntryDto[];
+  pagination: RawPagination;
 };
 
 /** HotDrops */
-export type APIEditionHolderDto = {
+export type RawEditionHolderDto = {
   number: number;
-  player: APIPlayerRef;
+  player: RawPlayerRef;
 };
-export type APIListResponseEditionHolderDto = {
-  data: APIEditionHolderDto[];
-  pagination: APIPagination;
+export type RawListResponseEditionHolderDto = {
+  data: RawEditionHolderDto[];
+  pagination: RawPagination;
 };
 
-export type APIEditionDropDto = {
+export type RawEditionDropDto = {
   id: string;
   display_name: string;
   type: string;
   total: number;
-  windows: APIWindow[];
+  windows: RawWindow[];
 };
-export type APIListResponseEditionDropDto = {
-  data: APIEditionDropDto[];
-  pagination: APIPagination;
+export type RawListResponseEditionDropDto = {
+  data: RawEditionDropDto[];
+  pagination: RawPagination;
 };
 
-export type APIWindow = {
+export type RawWindow = {
   starts_at: string;
   ends_at: string;
   stock: number;

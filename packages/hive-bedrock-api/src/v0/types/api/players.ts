@@ -1,23 +1,23 @@
-import type { APIEmptyArray } from "./common.js";
+import type { RawEmptyArray } from "./common.js";
 import type {
-  APIAvatar,
-  APIBackbling,
-  APICostume,
-  APIHat,
-  APIHubTitle,
-  APIMount,
-  APIPet,
+  RawAvatar,
+  RawBackbling,
+  RawCostume,
+  RawHat,
+  RawHubTitle,
+  RawMount,
+  RawPet,
 } from "./inventory.js";
 
 /** Player Search */
-export type APISearchResults = {
+export type RawSearchResults = {
   UUID: string;
   username: string;
   username_cc: string;
 }[];
 
 /** Player Information */
-export type APIStatisticsMain = {
+export type RawStatisticsMain = {
   UUID: string;
   xuid?: number;
   mcid?: string;
@@ -29,29 +29,29 @@ export type APIStatisticsMain = {
   longest_daily_login_streak: number;
 
   hub_title_count: number;
-  hub_title_unlocked?: APIHubTitle[];
-  equipped_hub_title?: APIHubTitle;
+  hub_title_unlocked?: RawHubTitle[];
+  equipped_hub_title?: RawHubTitle;
 
   avatar_count: number;
-  avatar_unlocked?: APIAvatar[];
-  equipped_avatar?: APIAvatar;
+  avatar_unlocked?: RawAvatar[];
+  equipped_avatar?: RawAvatar;
 
   costume_count: number;
-  costume_unlocked?: APICostume[];
-  equipped_costume?: APICostume;
+  costume_unlocked?: RawCostume[];
+  equipped_costume?: RawCostume;
 
   hat_count: number;
-  hat_unlocked?: APIHat[];
-  equipped_hat?: APIHat;
+  hat_unlocked?: RawHat[];
+  equipped_hat?: RawHat;
 
   backbling_count: number;
-  "cosmetics.backbling"?: APIBackbling[];
-  equipped_backbling?: APIBackbling;
+  "cosmetics.backbling"?: RawBackbling[];
+  equipped_backbling?: RawBackbling;
 
-  pets: APIPet[];
-  equipped_pet?: APIPet;
+  pets: RawPet[];
+  equipped_pet?: RawPet;
 
-  mounts: APIMount[];
+  mounts: RawMount[];
 
   friend_count: number;
   quest_count: number;
@@ -61,6 +61,6 @@ export type APIStatisticsMain = {
   variable_entitlements?: string[];
 };
 
-export type APIMainProfile = {
-  main: APIStatisticsMain | APIEmptyArray;
+export type RawMainProfile = {
+  main: RawStatisticsMain | RawEmptyArray;
 };

@@ -1,35 +1,35 @@
 import type { Game } from "hive-bedrock-data";
-import type { APIPagination } from "./common.js";
-import type { APIGameStats } from "./statistics.js";
+import type { RawPagination } from "./common.js";
+import type { RawGameStats } from "./statistics.js";
 
 /** Player Activity */
-export type APIActivityEventDto = ActivityEventDtoDetails &
-  (APIActivityRoundPlayed | APIActivityCosmeticUnlocked);
+export type RawActivityEventDto = ActivityEventDtoDetails &
+  (RawActivityRoundPlayed | RawActivityCosmeticUnlocked);
 export type ActivityEventDtoDetails = {
   id: string;
   occurred_at: string;
 };
-export type APIActivityRoundPlayed<G extends Game = Game> = {
+export type RawActivityRoundPlayed<G extends Game = Game> = {
   type: "round_played";
   game_id: G;
   details: {
     victory: boolean;
-    changeset: Partial<APIGameStats<G>>;
+    changeset: Partial<RawGameStats<G>>;
   };
 };
-export type APIActivityCosmeticUnlocked = {
+export type RawActivityCosmeticUnlocked = {
   type: "cosmetic_unlocked";
   details: {
     unlock_type: string;
     unlock_id?: string;
   };
 };
-export type APIActivityMeta = {
+export type RawActivityMeta = {
   player_online: boolean;
   activity_disabled?: boolean;
 };
-export type APIActivityResponse = {
-  data: APIActivityEventDto[];
-  pagination: APIPagination;
-  meta: APIActivityMeta;
+export type RawActivityResponse = {
+  data: RawActivityEventDto[];
+  pagination: RawPagination;
+  meta: RawActivityMeta;
 };

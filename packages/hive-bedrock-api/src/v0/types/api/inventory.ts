@@ -1,39 +1,39 @@
 /** Player Cosmetics */
-export type APIHubTitle = {
+export type RawHubTitle = {
   display: string;
 };
-export type APIAvatar = {
+export type RawAvatar = {
   url: string;
   name: string;
 };
-export type APICostume = {
+export type RawCostume = {
   name: string;
   render: string | null;
 };
-export type APIHat = {
-  name: string;
-  icon: string;
-  rarity: string;
-  render: string | null;
-};
-export type APIBackbling = {
+export type RawHat = {
   name: string;
   icon: string;
   rarity: string;
   render: string | null;
 };
-export type APIPet = {
+export type RawBackbling = {
+  name: string;
+  icon: string;
+  rarity: string;
+  render: string | null;
+};
+export type RawPet = {
   name: string;
   nickname: string | null;
   render: string | null;
 };
-export type APIMount = {
+export type RawMount = {
   name: string;
   render: string | null;
 };
 
 /** Player Wishlist */
-export type APIWishlistEntry = {
+export type RawWishlistEntry = {
   UUID: string;
   added: number;
 
@@ -46,13 +46,13 @@ export type APIWishlistEntry = {
 };
 
 /** HotDrops */
-export type APIEditionHolder = {
+export type RawEditionHolder = {
   edition: number;
   UUID: string;
 };
-export type APIEditionHolders = APIEditionHolder[];
+export type RawEditionHolders = RawEditionHolder[];
 
-export type APIEditionDrop = {
+export type RawEditionDrop = {
   UUID: string;
   name: string | null;
   type: string | null;
@@ -63,4 +63,4 @@ export type APIEditionDrop = {
     stock: number;
   }[];
 };
-export type APIEditionDrops = APIEditionDrop[];
+export type RawEditionDrops = RawEditionDrop[];

@@ -1,26 +1,26 @@
 import type { CatalogueUnlock } from "@/types/catalogue.js";
-import type { APIPagination } from "./common.js";
+import type { RawPagination } from "./common.js";
 
-export type APICosmeticDto = {
+export type RawCosmeticDto = {
   id?: string;
   type?: string;
   display_name?: string;
   image_url?: string;
   total_sold?: number;
   unlock?: CatalogueUnlock;
-  store_offer?: APIStoreOffer;
+  store_offer?: RawStoreOffer;
 };
-export type APIListResponseCosmeticDto = {
-  data?: APICosmeticDto[];
-  pagination?: APIPagination;
+export type RawListResponseCosmeticDto = {
+  data?: RawCosmeticDto[];
+  pagination?: RawPagination;
 };
 
-export type APIStoreOffer = {
+export type RawStoreOffer = {
   name?: string;
   retail_product_id?: string;
-  contents?: APIContent[];
+  contents?: RawContent[];
 };
-export type APIContent = {
+export type RawContent = {
   type?: string;
   id?: string;
 };

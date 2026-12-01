@@ -1,20 +1,20 @@
 /** Error Types */
-export type APIEmptyArray = [];
+export type RawEmptyArray = [];
 
-export type APIValidationError = {
+export type RawValidationError = {
   message: string;
   errors: {
     [key: string]: string[];
   };
 };
 
-export type APISearchValidationError = {
+export type RawSearchValidationError = {
   error: string;
   messages: {
     partial: string[];
   };
 };
 
-export type APIError = {
+export type RawError = {
   message: string;
 };

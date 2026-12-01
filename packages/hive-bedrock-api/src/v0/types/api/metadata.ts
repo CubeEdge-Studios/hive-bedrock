@@ -1,34 +1,34 @@
-import type { APIEmptyArray } from "./common.js";
+import type { RawEmptyArray } from "./common.js";
 
 /** Game Maps */
-export type APIMapEntry = {
+export type RawMapEntry = {
   name: string;
   season: string;
   variant: string;
   image: string;
 };
-export type APIMaps = APIMapEntry[];
+export type RawMaps = RawMapEntry[];
 
 /** Game Metadata */
-export type APILevelUnlock = {
+export type RawLevelUnlock = {
   name: string;
   icon: string | null;
   type: string;
-} & ({ global: true; globalCosmetic: APILevelUnlockGlobalCosmetic } | { global: false });
-export type APILevelUnlockGlobalCosmetic = {
+} & ({ global: true; globalCosmetic: RawLevelUnlockGlobalCosmetic } | { global: false });
+export type RawLevelUnlockGlobalCosmetic = {
   type: string;
   display?: string;
   url?: string;
   name?: string;
 };
 
-export type APILevelUnlockType = {
+export type RawLevelUnlockType = {
   name: string;
   icon: string;
   default: string | null;
 };
 
-export type APIGameMeta = {
+export type RawGameMeta = {
   name: string;
   shortName: string;
   maxLevel: number;
@@ -37,12 +37,12 @@ export type APIGameMeta = {
   experienceToLevel: {
     [key: string]: number;
   };
-  levelUnlocks: { [level: string]: APILevelUnlock[] } | APIEmptyArray;
-  levelUnlockTypes: { [type: string]: APILevelUnlockType } | APIEmptyArray;
+  levelUnlocks: { [level: string]: RawLevelUnlock[] } | RawEmptyArray;
+  levelUnlockTypes: { [type: string]: RawLevelUnlockType } | RawEmptyArray;
 };
 
 /** Global Statistics */
-export type APIGlobalStatistics = {
+export type RawGlobalStatistics = {
   unique_players: {
     global: number;
     [game: string]: number;
@@ -50,7 +50,7 @@ export type APIGlobalStatistics = {
 };
 
 /** Available Leaderboard Months */
-export type APIAvailableMonths = {
+export type RawAvailableMonths = {
   month: string;
   year: string;
   month_number: number;

@@ -1,27 +1,27 @@
-import type { APIGameRef, APIPagination } from "./common.js";
+import type { RawGameRef, RawPagination } from "./common.js";
 
 /** Quests */
-export type APIQuestDto = {
+export type RawQuestDto = {
   id: string;
   kind: string;
   category: string;
   description: string;
   short_description: string;
-  games: APIGameRef[];
+  games: RawGameRef[];
   required: number;
   single_game: boolean;
-  reward: APIReward;
+  reward: RawReward;
   available_from: string;
   available_until: string;
   parent_id: string | null;
-  parts: APIQuestDto[] | null;
+  parts: RawQuestDto[] | null;
 };
-export type APIListResponseQuestDto = {
-  data: APIQuestDto[];
-  pagination: APIPagination;
+export type RawListResponseQuestDto = {
+  data: RawQuestDto[];
+  pagination: RawPagination;
 };
 
-export type APIReward = {
+export type RawReward = {
   type: string;
   amount?: number;
   entitlement_id?: string;
@@ -29,37 +29,37 @@ export type APIReward = {
 };
 
 /** Player Quests */
-export type APIPlayerQuestsDto = {
-  active: APIActive[];
-  daily_limit: APIDailyLimit;
+export type RawPlayerQuestsDto = {
+  active: RawActive[];
+  daily_limit: RawDailyLimit;
   completed_count: number;
 };
 
-export type APIActive = {
-  quest: APIQuestDto;
+export type RawActive = {
+  quest: RawQuestDto;
   accepted_at: string;
   progress: number;
   required: number;
   status: string;
-  parts: APIPart[];
+  parts: RawPart[];
 };
-export type APIDailyLimit = {
+export type RawDailyLimit = {
   accepted: number;
   resets_at: string;
 };
 
-export type APIPart = {
+export type RawPart = {
   quest_id: string;
   progress: number;
   required: number;
   completed: boolean;
 };
 
-export type APICompletedQuestDto = {
+export type RawCompletedQuestDto = {
   quest_id: string;
-  quest: APIQuestDto;
+  quest: RawQuestDto;
 };
-export type APIListResponseCompletedQuestDto = {
-  data: APICompletedQuestDto[];
-  pagination: APIPagination;
+export type RawListResponseCompletedQuestDto = {
+  data: RawCompletedQuestDto[];
+  pagination: RawPagination;
 };

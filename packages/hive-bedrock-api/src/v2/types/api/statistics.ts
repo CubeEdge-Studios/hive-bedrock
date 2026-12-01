@@ -1,23 +1,23 @@
 import type { Game } from "hive-bedrock-data";
 import type { StatisticsByGame } from "@/types/statistics.js";
-import type { APIPagination, APIPlayerRef } from "./common.js";
+import type { RawPagination, RawPlayerRef } from "./common.js";
 
-export type APIGameStats<G extends Game> = StatisticsByGame<"matches_played">[G];
+export type RawGameStats<G extends Game> = StatisticsByGame<"matches_played">[G];
 
 /** Player Statistics */
-export type APIPlayerStatisticsDto<G extends Game = Game> = {
+export type RawPlayerStatisticsDto<G extends Game = Game> = {
   player_id: string;
   game_id: G;
   first_played_at: string | null;
-  statistics: APIGameStats<G>;
+  statistics: RawGameStats<G>;
 };
-export type APIListResponsePlayerStatisticsDto = {
-  data: APIPlayerStatisticsDto<Game>[];
-  pagination: APIPagination;
+export type RawListResponsePlayerStatisticsDto = {
+  data: RawPlayerStatisticsDto<Game>[];
+  pagination: RawPagination;
 };
 
 /** Leaderboards */
-export type APILeaderboardDto = {
+export type RawLeaderboardDto = {
   id: string;
   game_id: string;
   kind: string; // 'all_time' | 'monthly' | 'season' | 'event'
@@ -30,17 +30,17 @@ export type APILeaderboardDto = {
   entry_count_is_estimate?: boolean; // no example found
   links?: Record<string, string>;
 };
-export type APIListResponseLeaderboardDto = {
-  data: APILeaderboardDto[];
-  pagination: APIPagination;
+export type RawListResponseLeaderboardDto = {
+  data: RawLeaderboardDto[];
+  pagination: RawPagination;
 };
 
-export type APILeaderboardEntryDto<G extends Game = Game> = {
+export type RawLeaderboardEntryDto<G extends Game = Game> = {
   rank: number;
-  player: APIPlayerRef;
-  statistics: APIGameStats<G>;
+  player: RawPlayerRef;
+  statistics: RawGameStats<G>;
 };
-export type APIListResponseLeaderboardEntryDto<G extends Game = Game> = {
-  data: APILeaderboardEntryDto<G>[];
-  pagination: APIPagination;
+export type RawListResponseLeaderboardEntryDto<G extends Game = Game> = {
+  data: RawLeaderboardEntryDto<G>[];
+  pagination: RawPagination;
 };

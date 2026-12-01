@@ -1,19 +1,19 @@
 import type { Game } from "hive-bedrock-data";
-import type { APIGameStats } from "./statistics.js";
+import type { RawGameStats } from "./statistics.js";
 
 /** Player Activity */
-export type APIRoundPlayed<G extends Game> = {
+export type RawRoundPlayed<G extends Game> = {
   time: number;
   type: "ROUND_PLAYED";
   game: G;
   victory: boolean;
-  changeset: Partial<APIGameStats<G>> & { level?: number };
+  changeset: Partial<RawGameStats<G>> & { level?: number };
 };
-export type APILockerUnlock = {
+export type RawLockerUnlock = {
   time: number;
   type: "LOCKER";
   unlock_type: string;
   unlock_id: string;
 };
 
-export type APIActivity<G extends Game = Game> = APIRoundPlayed<G> | APILockerUnlock;
+export type RawActivity<G extends Game = Game> = RawRoundPlayed<G> | RawLockerUnlock;

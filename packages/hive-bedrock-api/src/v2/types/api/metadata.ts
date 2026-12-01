@@ -1,12 +1,12 @@
-import type { APIPagination } from "./common.js";
+import type { RawPagination } from "./common.js";
 
-export type APIDiscovery = {
+export type RawDiscovery = {
   version: string;
   links: Record<string, string>;
 };
 
 /** Game Maps */
-export type APIMapDto = {
+export type RawMapDto = {
   id: string;
   game_id: string;
   name: string;
@@ -14,26 +14,26 @@ export type APIMapDto = {
   seasonal_theme?: string;
   image_url?: string;
 };
-export type APIListResponseMapDto = {
-  data: APIMapDto[];
-  pagination: APIPagination;
+export type RawListResponseMapDto = {
+  data: RawMapDto[];
+  pagination: RawPagination;
 };
 
 /** Game Metadata */
-export type APIGameDto = {
+export type RawGameDto = {
   id: string;
   name: string;
   short_name: string;
-  capabilities: APICapabilities;
-  stat_schema: APIStatSchemaEntry[];
+  capabilities: RawCapabilities;
+  stat_schema: RawStatSchemaEntry[];
   links?: Record<string, string>;
 };
-export type APIListResponseGameDto = {
-  data: APIGameDto[];
-  pagination: APIPagination;
+export type RawListResponseGameDto = {
+  data: RawGameDto[];
+  pagination: RawPagination;
 };
 
-export type APICapabilities = {
+export type RawCapabilities = {
   statistics: boolean;
   maps: boolean;
   progression: boolean;
@@ -41,41 +41,41 @@ export type APICapabilities = {
   monthly_leaderboards: boolean;
   season_leaderboards: boolean;
 };
-export type APIStatSchemaEntry = {
+export type RawStatSchemaEntry = {
   key: string;
   type: string; // parkour returns type 'object' along with other broken statistics
 };
 
 /** Game Progression */
-export type APIProgressionDto = {
+export type RawProgressionDto = {
   game_id: string;
   max_level: number;
-  prestige: APIPrestige;
-  levels: APILevel[];
-  reward_types: { [rewardType: string]: APIRewardType };
+  prestige: RawPrestige;
+  levels: RawLevel[];
+  reward_types: { [rewardType: string]: RawRewardType };
 };
 
-export type APILevel = {
+export type RawLevel = {
   level: number;
   cumulative_xp: number;
-  rewards: APILevelReward[];
+  rewards: RawLevelReward[];
 };
-export type APIPrestige = {
+export type RawPrestige = {
   enabled: boolean;
   max_level: number;
 };
-export type APIRewardType = {
+export type RawRewardType = {
   name: string;
   icon: string | null;
   default: string | null;
 };
 
-export type APILevelReward = {
+export type RawLevelReward = {
   name: string;
   icon: string | null;
   type: string;
-} & ({ global: true; globalCosmetic: APIRewardGlobalCosmetic } | { global: false });
-export type APIRewardGlobalCosmetic = {
+} & ({ global: true; globalCosmetic: RawRewardGlobalCosmetic } | { global: false });
+export type RawRewardGlobalCosmetic = {
   type: string;
   display?: string;
   url?: string;
@@ -83,24 +83,24 @@ export type APIRewardGlobalCosmetic = {
 };
 
 /** Global Statistics */
-export type APIEnvelopeNetworkStatisticsDto = {
-  data: APINetworkStatisticsDto;
-  meta: APIMeta;
+export type RawEnvelopeNetworkStatisticsDto = {
+  data: RawNetworkStatisticsDto;
+  meta: RawMeta;
 };
 
-export type APINetworkStatisticsDto = {
-  players: APIPlayers;
+export type RawNetworkStatisticsDto = {
+  players: RawPlayers;
 };
-export type APIMeta = {
+export type RawMeta = {
   as_of: string;
   is_estimate: boolean;
 };
 
-export type APIPlayers = {
+export type RawPlayers = {
   estimated_unique_total: number;
-  estimated_unique_by_game: APIGameCount[];
+  estimated_unique_by_game: RawGameCount[];
 };
-export type APIGameCount = {
+export type RawGameCount = {
   game_id: string;
   estimated_unique: number;
 };
