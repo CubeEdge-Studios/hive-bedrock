@@ -1,7 +1,7 @@
 import type { APIRequestOptions } from "@/client/types.js";
-import BaseHiveAPI from "@/HiveAPI.js";
-import type { BaseHiveAPIOptions } from "@/types/options.js";
-import type { HiveResponse } from "@/types/response.js";
+import BaseHiveAPI from "@/shared/HiveAPI.js";
+import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
+import type { HiveResponse } from "@/shared/types/response.js";
 import type { RawAllGameStats } from "./types/api/statistics.js";
 
 export type HiveAPIv0Options = BaseHiveAPIOptions & {

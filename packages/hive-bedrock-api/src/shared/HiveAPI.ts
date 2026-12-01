@@ -1,5 +1,5 @@
-import { APIClient } from "./client/APIClient.js";
-import type { APIClientOptions, APIRequestOptions, APIResponse } from "./client/types.js";
+import { APIClient } from "../client/APIClient.js";
+import type { APIClientOptions, APIRequestOptions, APIResponse } from "../client/types.js";
 import type { HiveError, HiveErrorDetail, HiveMetadata, HiveResponse } from "./types/response.js";
 
 export default class BaseHiveAPI {

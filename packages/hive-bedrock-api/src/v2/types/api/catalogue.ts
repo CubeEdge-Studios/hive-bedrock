@@ -1,4 +1,4 @@
-import type { CatalogueUnlock } from "@/types/catalogue.js";
+import type { CatalogueUnlock } from "@/shared/types/api/catalogue.js";
 import type { RawPagination } from "./common.js";
 
 export type RawCosmeticDto = {

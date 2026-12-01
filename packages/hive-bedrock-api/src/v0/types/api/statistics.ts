@@ -1,5 +1,5 @@
 import type { Game } from "hive-bedrock-data";
-import type { StatisticsByGame } from "@/types/statistics.js";
+import type { StatisticsByGame } from "@/shared/types/api/statistics.js";
 import type { RawEmptyArray } from "./common.js";
 import type { RawStatisticsMain } from "./players.js";
 
