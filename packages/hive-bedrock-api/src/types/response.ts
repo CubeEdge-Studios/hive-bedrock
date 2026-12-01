@@ -1,47 +1,43 @@
-export type APIResponse<T> = APIResponseSuccess<T> | APIResponseFailure;
+export type Response<T, P extends boolean = false> =
+  | {
+      data: T;
+      error: null;
+      metadata: ResponseMetadata<P>;
+    }
+  | {
+      data: null;
+      error: ResponseError;
+      metadata: ResponseMetadata<P>;
+    };
 
-export type APIResponseSuccess<T> = {
-  data: T;
-  error: null;
-  metadata: ResponseMetadata;
-};
-export type APIResponseFailure = {
-  data: null;
-  error: HiveAPIError;
-  metadata: ResponseMetadata;
-};
-
-export type HiveAPIError = {
-  code: string;
-  message: string;
+export type ResponseMetadata<P extends boolean = false> = {
   status: number;
-  details?: unknown;
-};
+  headers: ResponseHeaders;
+} & (P extends true ? { pagination: ResponsePagination } : { pagination?: never });
 
-export type ResponseMetadata = {
-  status: number;
-  duration?: number;
+export type ResponseHeaders = {
   rateLimit?: {
     limit?: number;
     remaining?: number;
-    resetAt?: number;
+    reset?: number;
+    retryAfter?: number;
   };
+
+  etag?: string;
+  leaderboardSource?: "modern" | "legacy";
+  realtime?: boolean;
+  playerOnline?: boolean;
 };
 
-export type PaginatedResponse<T> = APIResponse<T[]> & {
-  pagination: Pagination;
+export type ResponseError = {
+  code: string;
+  message: string;
 };
 
-export type Pagination = {
+export type ResponsePagination = {
   limit?: number;
   offset?: number;
   cursor?: string;
   nextCursor?: string;
   total?: number;
-};
-
-export type PaginationOptions = {
-  limit?: number;
-  offset?: number;
-  cursor?: string;
 };

@@ -1,9 +1,25 @@
 export type APIClientOptions = {
+  /**
+   * The base URL for the Hive API. Defaults to "https://api.playhive.com".
+   */
   baseUrl?: string;
-  timeout?: number;
-  headers?: Record<string, string>;
+
+  /**
+   * The default timeout for API requests in milliseconds. Defaults to 5000 (5 seconds).
+   */
+  defaultTimeout?: number;
+
+  /**
+   * A Hive API key, used for authentication in the format username:password for basic authentication.
+   */
+  apiKey?: string;
 };
 
 export type APIRequestOptions = {
   requestInit?: RequestInit;
+
+  /**
+   * The timeout for this specific API request in milliseconds. If not provided, the default timeout from the client options will be used.
+   */
+  timeout?: number;
 };
