@@ -4,12 +4,12 @@ import type { APIGameStats } from "./statistics.js";
 
 /** Player Activity */
 export type APIActivityEventDto = ActivityEventDtoDetails &
-  (APIActivityRoundPlayed<Game> | APIActivityCosmeticUnlocked);
+  (APIActivityRoundPlayed | APIActivityCosmeticUnlocked);
 export type ActivityEventDtoDetails = {
   id: string;
   occurred_at: string;
 };
-export type APIActivityRoundPlayed<G extends Game> = {
+export type APIActivityRoundPlayed<G extends Game = Game> = {
   type: "round_played";
   game_id: G;
   details: {

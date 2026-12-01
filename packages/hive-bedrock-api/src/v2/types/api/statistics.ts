@@ -5,7 +5,7 @@ import type { APIPagination, APIPlayerRef } from "./common.js";
 export type APIGameStats<G extends Game> = StatisticsByGame<"matches_played">[G];
 
 /** Player Statistics */
-export type APIPlayerStatisticsDto<G extends Game> = {
+export type APIPlayerStatisticsDto<G extends Game = Game> = {
   player_id: string;
   game_id: G;
   first_played_at: string | null;
@@ -35,12 +35,12 @@ export type APIListResponseLeaderboardDto = {
   pagination: APIPagination;
 };
 
-export type APILeaderboardEntryDto<G extends Game> = {
+export type APILeaderboardEntryDto<G extends Game = Game> = {
   rank: number;
   player: APIPlayerRef;
   statistics: APIGameStats<G>;
 };
-export type APIListResponseLeaderboardEntryDto<G extends Game> = {
+export type APIListResponseLeaderboardEntryDto<G extends Game = Game> = {
   data: APILeaderboardEntryDto<G>[];
   pagination: APIPagination;
 };

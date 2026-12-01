@@ -8,8 +8,8 @@ export type APIPagination = {
   total?: number;
 };
 
-export type APIGameRef = {
-  game_id: Game;
+export type APIGameRef<G extends Game = Game> = {
+  game_id: G;
   mode: string | null;
 };
 
