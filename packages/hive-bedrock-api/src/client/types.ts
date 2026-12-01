@@ -10,16 +10,28 @@ export type APIClientOptions = {
   defaultTimeout?: number;
 
   /**
-   * A Hive API key, used for authentication in the format username:password for basic authentication.
+   * Default headers sent with every API request.
    */
-  apiKey?: string;
+  headers?: HeadersInit;
 };
 
 export type APIRequestOptions = {
+  /**
+   * Additional headers for this specific API request.
+   */
+  headers?: HeadersInit;
+
   requestInit?: RequestInit;
 
   /**
    * The timeout for this specific API request in milliseconds. If not provided, the default timeout from the client options will be used.
    */
   timeout?: number;
+};
+
+export type APIResponse = {
+  status: number;
+  duration: number;
+  headers: Headers;
+  data: unknown;
 };
