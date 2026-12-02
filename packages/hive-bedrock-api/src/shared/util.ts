@@ -1,0 +1,13 @@
+const CDN_BASE_URL = "https://cdn.playhive.com/";
+
+export function getPetIconUrl(name: string) {
+  // works for all pets at time of writing
+  const slug = name.toLowerCase().replace(/\W/g, "-");
+  return `${CDN_BASE_URL}/avatars/pet-${slug}.png`;
+}
+
+export function getMountIconUrl(name: string) {
+  // works for all mounts at time of writing
+  const slug = name.toLowerCase().replace(/\W/g, "-");
+  return `${CDN_BASE_URL}/avatars/mount-${slug}.png`;
+}

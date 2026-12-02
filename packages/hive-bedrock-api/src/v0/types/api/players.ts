@@ -19,10 +19,10 @@ export type RawSearchResults = {
 /** Player Information */
 export type RawStatisticsMain = {
   UUID: string;
-  xuid?: number;
-  mcid?: string;
-  username?: string;
-  username_cc?: string;
+  xuid: number;
+  mcid: string;
+  username: string;
+  username_cc: string;
   rank: string;
   first_played: number;
   daily_login_streak: number;

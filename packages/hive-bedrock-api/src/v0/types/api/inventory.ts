@@ -1,7 +1,38 @@
+import type { Game } from "hive-bedrock-data";
+
 /** Player Cosmetics */
-export type RawHubTitle = {
+export type RawSimpleHubTitle = {
   display: string;
 };
+export type RawStatTrack = {
+  game: Game;
+  placeholder: string;
+} & (
+  | { key: string }
+  | ({
+      keys: [string, string];
+    } & (
+      | {
+          operation: "divide";
+          style: "percent" | "dot";
+        }
+      | {
+          operation: "add";
+        }
+      | {
+          operation: "subtract";
+        }
+    ))
+);
+export type RawStatTrackHubTitle = RawSimpleHubTitle & {
+  special_type: "stat_track";
+  stat_track: RawStatTrack[];
+};
+export type RawCombinedStatTrackHubTitle = RawSimpleHubTitle & {
+  special_type: "combined_stat_track";
+};
+export type RawHubTitle = RawSimpleHubTitle | RawStatTrackHubTitle | RawCombinedStatTrackHubTitle;
+
 export type RawAvatar = {
   url: string;
   name: string;

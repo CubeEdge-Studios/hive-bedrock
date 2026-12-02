@@ -2,7 +2,9 @@ import type { APIRequestOptions } from "@/client/types.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
+import { transformPlayer } from "./transformers/player.js";
 import type { RawAllGameStats } from "./types/api/statistics.js";
+import type { Player } from "./types/players.js";
 
 export type HiveAPIv0Options = BaseHiveAPIOptions & {
   /**
@@ -37,16 +39,23 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getPlayer(
     identifier: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<any>> {
+  ): Promise<HiveResponse<Player>> {
     const response = await this.request<RawAllGameStats>(
       `/v0/game/all/all/${encodeURIComponent(identifier)}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
+    if (!response.data.main || Array.isArray(response.data.main)) {
+      return {
+        ...response,
+        data: null,
+        error: this.createError("Player data missing", "player_data_missing"),
+      };
+    }
 
     return {
       ...response,
-      data: response.data.main,
+      data: transformPlayer(response.data.main),
     };
   }
 }

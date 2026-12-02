@@ -1,4 +1,5 @@
 import type { RawEmptyArray } from "./common.js";
+import type { RawAvatar, RawCostume, RawHubTitle } from "./inventory.js";
 
 /** Game Maps */
 export type RawMapEntry = {
@@ -15,12 +16,10 @@ export type RawLevelUnlock = {
   icon: string | null;
   type: string;
 } & ({ global: true; globalCosmetic: RawLevelUnlockGlobalCosmetic } | { global: false });
-export type RawLevelUnlockGlobalCosmetic = {
-  type: string;
-  display?: string;
-  url?: string;
-  name?: string;
-};
+export type RawLevelUnlockGlobalCosmetic =
+  | ({ type: "hub_title" } & RawHubTitle)
+  | ({ type: "costume" } & RawCostume)
+  | ({ type: "avatar" } & RawAvatar);
 
 export type RawLevelUnlockType = {
   name: string;
