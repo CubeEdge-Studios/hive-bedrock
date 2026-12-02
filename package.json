@@ -2,12 +2,20 @@
   "name": "hive-bedrock",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "scripts": {
     "build": "lerna run build",
-    "publish": "lerna publish"
+    "publish": "lerna publish",
+    "test:script": "pnpm --filter hive-bedrock-api... build && tsx test.ts"
+  },
+  "dependencies": {
+    "hive-bedrock-api": "workspace:*"
   },
   "devDependencies": {
-    "lerna": "^8.2.4"
+    "@types/node": "^25.6.2",
+    "lerna": "^8.2.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   }
 }
