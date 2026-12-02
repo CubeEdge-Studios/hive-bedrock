@@ -1,4 +1,4 @@
-const CDN_BASE_URL = "https://cdn.playhive.com/";
+const CDN_BASE_URL = "https://cdn.playhive.com";
 
 export function getPetIconUrl(name: string) {
   // works for all pets at time of writing
