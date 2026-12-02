@@ -38,6 +38,14 @@ export default class BaseHiveAPI {
     };
   }
 
+  protected createError(message: string, code?: string, details?: HiveErrorDetail[]): HiveError {
+    return {
+      code: code ?? "unknown_error",
+      message,
+      details,
+    };
+  }
+
   protected parseError(response: APIResponse): HiveError {
     const { status, data } = response;
     const body = typeof data === "object" && data !== null ? (data as Record<string, unknown>) : {};
@@ -58,12 +66,11 @@ export default class BaseHiveAPI {
       }
     }
 
-    return {
-      code: typeof body.code === "string" ? body.code : `http_${status}`,
-      message:
-        typeof body.message === "string" ? body.message : `Request failed with status ${status}.`,
+    return this.createError(
+      typeof body.message === "string" ? body.message : `Request failed with status ${status}.`,
+      typeof body.code === "string" ? body.code : `http_${status}`,
       details,
-    };
+    );
   }
 
   protected parseMetadata(response: APIResponse): HiveMetadata {
