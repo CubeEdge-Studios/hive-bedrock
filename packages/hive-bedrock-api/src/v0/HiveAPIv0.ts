@@ -46,6 +46,180 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     });
   }
 
+  async getCurrentQuestBoard(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getQuestById(
+    questId: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async searchPlayers(
+    partialUsername: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getPlayerRank(
+    uuid: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getPlayerQuestProgress(
+    identifier: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getPlayerWishlist(
+    identifier: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getPlayerRecentActivity(
+    uuid: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getGlobalPlayerCounts(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getSeasonalLeaderboard(
+    game: Game,
+    season: number,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getPlayerSeasonalStatistics(
+    identifier: string,
+    game: Game,
+    season: number,
+    options?: {
+      requestOptions?: APIRequestOptions;
+    },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getMonthlyLeaderboard(
+    game: Game,
+    month?: number,
+    year?: number,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getAvailableMonthlyLeaderboards(
+    game: Game,
+    options?: {
+      requestOptions?: APIRequestOptions;
+    },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getPlayerMonthlyStatistics(
+    identifier: string,
+    game: Game,
+    month?: number,
+    year?: number,
+    options?: {
+      requestOptions?: APIRequestOptions;
+    },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getAllPlayerMonthlyStatistics(
+    identifier: string,
+    month?: number,
+    year?: number,
+    options?: {
+      requestOptions?: APIRequestOptions;
+    },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getGameMetadata(
+    game: Game,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getGameMaps(
+    game: Game,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getAllTimeLeaderboard(
+    game: Game,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getHubTitles(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getHubTitleById(
+    uuid: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getCostumes(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getCostumeById(
+    uuid: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getLimitedEditions(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getLimitedEditionHolders(
+    uuid: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
   async getPlayer(
     identifier: string,
     options?: { requestOptions?: APIRequestOptions },
@@ -69,7 +243,15 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     };
   }
 
-  async getAllStatisticsWithPlayer(
+  async getPlayerStatistics(
+    identifier: string,
+    game: Game,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<unknown>> {
+    throw new Error("Method not implemented.");
+  }
+
+  async getAllPlayerStatistics(
     identifier: string,
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<AllGameStatisticsWithPlayer>> {
