@@ -1,4 +1,4 @@
-import type { Game } from "hive-bedrock-data";
+import type { Game } from "@/shared/enums.js";
 
 export type RawPagination = {
   limit?: number;

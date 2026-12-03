@@ -1,4 +1,4 @@
-import { Game } from "hive-bedrock-data";
+import { Game } from "../../enums.js";
 
 export type PlayedKey = "played" | "matches_played";
 type PlayedStatistics<K extends PlayedKey> = {
@@ -152,9 +152,6 @@ export type StatisticsByGame<K extends PlayedKey> = {
       [worldName: string]: ParkourWorld;
     };
   };
-
-  [Game.MobGame]: never;
-  [Game.GhostInvasion]: never;
 };
 
 export type ParkourCourse = {

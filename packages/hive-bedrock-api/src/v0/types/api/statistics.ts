@@ -1,4 +1,4 @@
-import type { Game } from "hive-bedrock-data";
+import type { Game } from "@/shared/enums.js";
 import type { StatisticsByGame } from "@/shared/types/api/statistics.js";
 import type { RawEmptyArray } from "./common.js";
 import type { RawStatisticsMain } from "./players.js";
