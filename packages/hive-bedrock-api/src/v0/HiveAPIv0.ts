@@ -28,14 +28,21 @@ export type HiveAPIv0Options = BaseHiveAPIOptions & {
 
 export default class HiveAPIv0 extends BaseHiveAPI {
   constructor(public options?: HiveAPIv0Options) {
+    const headers = new Headers(options?.clientOptions?.headers ?? {});
+    headers.set(
+      "X-Hive-Resolve-Dynamic-Hub-Titles",
+      String(options?.resolveDynamicHubTitles ?? true),
+    );
+    headers.set("X-Hive-Variable-Entitlements", String(options?.addVariableEntitlements ?? true));
+    headers.set("X-Hive-Leaderboard-Source", options?.leaderboardSource ?? "modern");
+
+    if (options?.apiKey) {
+      headers.set("Authorization", `Basic ${btoa(options.apiKey)}`);
+    }
+
     super({
       ...options?.clientOptions,
-      headers: {
-        "X-Hive-Resolve-Dynamic-Hub-Titles": String(options?.resolveDynamicHubTitles ?? true),
-        "X-Hive-Variable-Entitlements": String(options?.addVariableEntitlements ?? true),
-        "X-Hive-Leaderboard-Source": options?.leaderboardSource ?? "modern",
-        Authorization: options?.apiKey ? `Basic ${btoa(options.apiKey)}` : undefined,
-      } as HeadersInit,
+      headers,
     });
   }
 
