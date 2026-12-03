@@ -11,6 +11,9 @@ export type HiveResponse<T, P extends boolean = false> =
     };
 
 export type HiveMetadata<P extends boolean = false> = {
+  /**
+   * The HTTP status code of the response.
+   */
   status: number;
   duration: number;
 
@@ -40,6 +43,10 @@ export type HivePagination = {
 };
 
 export type HiveError = {
+  /**
+   * The HTTP status code of the error response, or based on error when parsing the response body.
+   */
+  status?: number;
   code: string;
   message: string;
   details?: HiveErrorDetail[];

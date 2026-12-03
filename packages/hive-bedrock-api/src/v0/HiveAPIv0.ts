@@ -52,7 +52,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
       return {
         ...response,
         data: null,
-        error: this.createError("Player data missing", "player_data_missing"),
+        error: this.createError("Player data missing", "player_data_missing", 404),
       };
     }
 
@@ -76,7 +76,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
       return {
         ...response,
         data: null,
-        error: this.createError("Player data missing", "player_data_missing"),
+        error: this.createError("Player data missing", "player_data_missing", 404),
       };
     }
 

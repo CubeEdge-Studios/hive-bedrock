@@ -38,8 +38,14 @@ export default class BaseHiveAPI {
     };
   }
 
-  protected createError(message: string, code?: string, details?: HiveErrorDetail[]): HiveError {
+  protected createError(
+    message: string,
+    code?: string,
+    status?: number,
+    details?: HiveErrorDetail[],
+  ): HiveError {
     return {
+      status,
       code: code ?? "unknown_error",
       message,
       details,
@@ -69,6 +75,7 @@ export default class BaseHiveAPI {
     return this.createError(
       typeof body.message === "string" ? body.message : `Request failed with status ${status}.`,
       typeof body.code === "string" ? body.code : `http_${status}`,
+      status,
       details,
     );
   }
