@@ -1,17 +1,17 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.SkyWarsKits,
+  id: "sky-kits",
   short_name: "SKY-KITS",
   name: "SkyWars Kits",
 
-  variant: Game.SkyWars,
-  discontinued: true,
   statistics: true,
+  discontinued: true,
+  variant: "sky",
 
   description: "Choose between a variety of kits to fight with in SkyWars.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/sky-kits.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/sky-kits.png`,
   colour: "#d6654d",
 
   levelling: {
@@ -19,4 +19,4 @@ export default {
     increment: 150,
     cap: 52,
   },
-} satisfies GameData<Game.SkyWarsKits>;
+} satisfies GameInformation<"sky-kits">;

@@ -1,15 +1,15 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, type GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.BedWars,
+  id: "bed",
   short_name: "BED",
   name: "BedWars",
 
   statistics: true,
 
   description: "Defend your bed, eliminate others, solo or as a team. Last team standing wins!",
-  icon_url: IMAGE_CDN + "/icons/hub/games/bed.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/bed.png`,
   colour: "#894233",
 
   levelling: {
@@ -18,4 +18,4 @@ export default {
     cap: 52,
     max_prestige: 2,
   },
-} satisfies GameData<Game.BedWars>;
+} satisfies GameInformation<"bed">;

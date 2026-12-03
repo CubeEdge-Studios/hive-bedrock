@@ -1,15 +1,15 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, type GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.HideAndSeek,
+  id: "hide",
   short_name: "HIDE",
   name: "Hide and Seek",
 
   statistics: true,
 
   description: "Become a Minecraft block and hide from seekers. Found hiders become seekers.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/hide.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/hide.png`,
   colour: "#7a5332",
 
   levelling: {
@@ -17,4 +17,4 @@ export default {
     increment: 100,
     cap: null,
   },
-} satisfies GameData<Game.HideAndSeek>;
+} satisfies GameInformation<"hide">;

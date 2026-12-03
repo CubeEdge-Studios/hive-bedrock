@@ -1,8 +1,8 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.MobGame,
+  id: "mob",
   short_name: "MOB",
   name: "Mob Game",
 
@@ -11,7 +11,7 @@ export default {
 
   description:
     "Become iconic Minecraft mobs and inherit their unique characteristics! Each mob comes with its own special abilities, movement speed, and more.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/mob.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/mob.png`,
   colour: "#035a61",
 
   levelling: {
@@ -19,4 +19,4 @@ export default {
     increment: 100,
     cap: null,
   },
-} satisfies GameData<Game.MobGame>;
+} satisfies GameInformation<"mob">;

@@ -1,33 +1,11 @@
-export enum Game {
-  HideAndSeek = "hide",
-  DeathRun = "dr",
-  TreasureWars = "wars",
-  MurderMystery = "murder",
-  SurvivalGames = "sg",
-  SkyWars = "sky",
-  SkyWarsKits = "sky-kits",
-  SkyWarsClassic = "sky-classic",
-  CaptureTheFlag = "ctf",
-  BlockDrop = "drop",
-  GroundWars = "ground",
-  BuildBattle = "build",
-  BlockParty = "party",
-  TheBridge = "bridge",
-  Gravity = "grav",
-  BedWars = "bed",
-  ParkourWorlds = "parkour",
-  GhostInvasion = "gi",
-  MobGame = "mob",
-}
-
-export interface GameData<G extends Game> {
+export interface GameInformation<G extends string> {
   id: G;
-  short_name: string;
+  short_name: Uppercase<G>;
   name: string;
 
-  statistics?: boolean;
+  statistics: boolean;
   discontinued?: boolean;
-  variant?: Game;
+  variant?: string;
 
   description: string;
   icon_url: string;

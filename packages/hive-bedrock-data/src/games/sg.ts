@@ -1,8 +1,8 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.SurvivalGames,
+  id: "sg",
   short_name: "SG",
   name: "Survival Games",
 
@@ -10,7 +10,7 @@ export default {
 
   description:
     "The original battle royale. Loot a vast world and fight other players to be the last player standing.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/sg.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/sg.png`,
   colour: "#78b159",
 
   levelling: {
@@ -18,4 +18,4 @@ export default {
     increment: 150,
     cap: null,
   },
-} satisfies GameData<Game.SurvivalGames>;
+} satisfies GameInformation<"sg">;

@@ -1,12 +1,11 @@
 import { Games } from "../games/index.js";
-import { Game } from "../types/games.js";
 
-export default function calculateXPFromLevel(level: number, game_id: Game): number | null {
+export default function calculateXPFromLevel(level: number, game_id: string): number | null {
   const metadata = Games[game_id];
-  if (!metadata || !metadata.levelling) return null;
+  if (!metadata?.levelling) return null;
 
   // Bridge uses a different xp-level system to the other games
-  if (metadata.id === Game.TheBridge) {
+  if (metadata.id === "bridge") {
     // These values shouldn't change as only bridge uses this level system
     let { max_level, multiplier, increment } = metadata.levelling;
 
@@ -18,10 +17,10 @@ export default function calculateXPFromLevel(level: number, game_id: Game): numb
 
     for (let l = 2; l <= max_level; l++) {
       if (l >= level) {
-        let current_level_xp = total_xp - previous_level_xp;
-        let input_level_percentage = level - l;
+        const current_level_xp = total_xp - previous_level_xp;
+        const input_level_percentage = level - l;
 
-        let total_input_level_xp = total_xp + current_level_xp * input_level_percentage;
+        const total_input_level_xp = total_xp + current_level_xp * input_level_percentage;
 
         return Math.round(total_input_level_xp);
       }
@@ -38,7 +37,7 @@ export default function calculateXPFromLevel(level: number, game_id: Game): numb
   let { cap, increment } = metadata.levelling;
   increment = increment / 2;
 
-  let xp = increment * Math.pow(level, 2) - increment * level;
+  let xp = increment * level ** 2 - increment * level;
   if (!cap || level <= cap) return xp;
 
   xp = -increment * (cap - 1) * (cap - 2 * level);

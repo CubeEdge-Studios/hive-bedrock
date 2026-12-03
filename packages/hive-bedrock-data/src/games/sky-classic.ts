@@ -1,17 +1,17 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.SkyWarsClassic,
+  id: "sky-classic",
   short_name: "SKY-CLASSIC",
   name: "SkyWars Classic",
 
-  variant: Game.SkyWars,
-  discontinued: true,
   statistics: true,
+  discontinued: true,
+  variant: "sky",
 
   description: "No lucky ores. Loot chests to collect items.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/sky.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/sky.png`,
   colour: "#d6654d",
 
   levelling: {
@@ -19,4 +19,4 @@ export default {
     increment: 150,
     cap: 52,
   },
-} satisfies GameData<Game.SkyWarsClassic>;
+} satisfies GameInformation<"sky-classic">;

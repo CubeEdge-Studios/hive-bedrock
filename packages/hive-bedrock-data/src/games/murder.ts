@@ -1,15 +1,15 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.MurderMystery,
+  id: "murder",
   short_name: "MURDER",
   name: "Murder Mystery",
 
   statistics: true,
 
   description: "There is a murderer among you. Find the murderer, or be the murderer.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/murder.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/murder.png`,
   colour: "#79b7bf",
 
   levelling: {
@@ -18,4 +18,4 @@ export default {
     cap: 82,
     max_prestige: 5,
   },
-} satisfies GameData<Game.MurderMystery>;
+} satisfies GameInformation<"murder">;

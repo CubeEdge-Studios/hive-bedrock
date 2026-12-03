@@ -1,15 +1,15 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.TheBridge,
+  id: "bridge",
   short_name: "BRIDGE",
   name: "The Bridge",
 
   statistics: true,
 
   description: "Bridge to victory in this fast-paced PvP game.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/bridge.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/bridge.png`,
   colour: "#9f2b33",
 
   levelling: {
@@ -18,4 +18,4 @@ export default {
     cap: null,
     multiplier: 1.08,
   },
-} satisfies GameData<Game.TheBridge>;
+} satisfies GameInformation<"bridge">;

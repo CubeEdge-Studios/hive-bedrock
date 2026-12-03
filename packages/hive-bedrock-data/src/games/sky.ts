@@ -1,15 +1,15 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.SkyWars,
+  id: "sky",
   short_name: "SKY",
   name: "SkyWars",
 
   statistics: true,
 
   description: "Loot chests and mine ores to gain items, then fight! Last team standing wins.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/sky.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/sky.png`,
   colour: "#d6654d",
 
   levelling: {
@@ -18,4 +18,4 @@ export default {
     cap: 52,
     max_prestige: 5,
   },
-} satisfies GameData<Game.SkyWars>;
+} satisfies GameInformation<"sky">;

@@ -1,16 +1,15 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.BuildBattle,
+  id: "build",
   short_name: "BUILD",
   name: "Build Battle",
 
-  discontinued: false,
   statistics: true,
 
   description: "Battle it out to create the best build for a randomly chosen theme.",
-  icon_url: IMAGE_CDN + "/icons/hub/games/build.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/build.png`,
   colour: "#ae4009",
 
   levelling: {
@@ -18,4 +17,4 @@ export default {
     increment: 100,
     cap: null,
   },
-} satisfies GameData<Game.BuildBattle>;
+} satisfies GameInformation<"build">;

@@ -1,8 +1,8 @@
 import { IMAGE_CDN } from "../api.js";
-import { Game, GameData } from "../types/games.js";
+import type { GameInformation } from "../types/games.js";
 
 export default {
-  id: Game.GhostInvasion,
+  id: "gi",
   short_name: "GI",
   name: "Ghost Invasion",
 
@@ -11,7 +11,7 @@ export default {
 
   description:
     "As a human defend yourself from the spooky ghosts. As a ghost, try to infect all humans before the time runs out!",
-  icon_url: IMAGE_CDN + "/icons/hub/games/gi.png",
+  icon_url: `${IMAGE_CDN}/icons/hub/games/gi.png`,
   colour: "#88a2bc",
 
   levelling: {
@@ -19,4 +19,4 @@ export default {
     increment: 100,
     cap: null,
   },
-} satisfies GameData<Game.GhostInvasion>;
+} satisfies GameInformation<"gi">;
