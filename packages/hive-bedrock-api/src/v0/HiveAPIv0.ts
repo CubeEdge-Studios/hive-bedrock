@@ -1,10 +1,13 @@
 import type { APIRequestOptions } from "@/client/types.js";
+import type { Game } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { transformPlayer } from "./transformers/player.js";
+import { transformPlayerGameStatistics } from "./transformers/statistics.js";
 import type { RawAllGameStats } from "./types/api/statistics.js";
 import type { Player } from "./types/players.js";
+import type { AllGameStatistics, AllGameStatisticsWithPlayer } from "./types/statistics.js";
 
 export type HiveAPIv0Options = BaseHiveAPIOptions & {
   /**
@@ -56,6 +59,42 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     return {
       ...response,
       data: transformPlayer(response.data.main),
+    };
+  }
+
+  async getAllStatisticsWithPlayer(
+    identifier: string,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<AllGameStatisticsWithPlayer>> {
+    const response = await this.request<RawAllGameStats>(
+      `/v0/game/all/all/${encodeURIComponent(identifier)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    if (!response.data.main || Array.isArray(response.data.main)) {
+      return {
+        ...response,
+        data: null,
+        error: this.createError("Player data missing", "player_data_missing"),
+      };
+    }
+
+    const statistics = Object.fromEntries(
+      Object.entries(response.data)
+        .filter(([key]) => key !== "main")
+        .map(([game, stats]) => [
+          game,
+          transformPlayerGameStatistics(game as Game, stats as RawAllGameStats[Game]),
+        ]),
+    ) as AllGameStatistics;
+
+    return {
+      ...response,
+      data: {
+        ...statistics,
+        main: transformPlayer(response.data.main),
+      },
     };
   }
 }

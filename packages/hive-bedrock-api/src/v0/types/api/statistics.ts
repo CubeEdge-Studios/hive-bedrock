@@ -3,11 +3,14 @@ import type { StatisticsByGame } from "@/shared/types/api/statistics.js";
 import type { RawEmptyArray } from "./common.js";
 import type { RawStatisticsMain } from "./players.js";
 
-export type RawGameStats<G extends Game> = StatisticsByGame<"played">[G];
+export type RawGameStatistics<G extends Game> = StatisticsByGame<"played">[G];
+export type RawPlayerGameStatistics<G extends Game> = (G extends Game.ParkourWorlds
+  ? RawGameStatistics<G>
+  : RawGameStatistics<G> & { first_played: number }) & { UUID: string };
 
 /** Player Statistics */
 export type RawAllGameStats = {
-  [G in Game]: (RawGameStats<G> & { UUID: string; first_played: number }) | RawEmptyArray;
+  [G in Game]: RawPlayerGameStatistics<G> | RawEmptyArray;
 } & {
   main: RawStatisticsMain | RawEmptyArray;
 };
@@ -17,7 +20,7 @@ export type RawLeaderboardEntry<G extends Game> = {
   index: number;
   human_index: number;
   username: string;
-} & RawGameStats<G>;
+} & RawGameStatistics<G>;
 
 export type RawLeaderboard<G extends Game> =
   | (RawLeaderboardEntry<G> & { UUID: string })[]
