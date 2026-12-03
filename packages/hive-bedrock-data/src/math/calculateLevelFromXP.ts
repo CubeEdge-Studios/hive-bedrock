@@ -1,6 +1,6 @@
-import { Games } from "../games/index.js";
+import { Games, type GamesKey } from "../games/index.js";
 
-export function _calculateLevelFromXP(xp: number, game_id: string): number | null {
+export function _calculateLevelFromXP(xp: number, game_id: GamesKey): number | null {
   const metadata = Games[game_id];
   if (!metadata?.levelling) return null;
 
@@ -49,7 +49,7 @@ export function _calculateLevelFromXP(xp: number, game_id: string): number | nul
   return Math.floor(level_with_cap * 100) / 100;
 }
 
-export default function calculateLevelFromXP(xp: number, game_id: string): number | null {
+export default function calculateLevelFromXP(xp: number, game_id: GamesKey): number | null {
   const metadata = Games[game_id];
   if (!metadata?.levelling) return null;
 

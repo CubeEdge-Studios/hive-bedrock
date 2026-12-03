@@ -1,9 +1,9 @@
-import { Games } from "../games/index.js";
+import { Games, type GamesKey } from "../games/index.js";
 import calculateLevelFromXP from "./calculateLevelFromXP.js";
 import calculateLevelXP from "./calculateLevelXP.js";
 import calculateXPFromLevel from "./calculateXPFromLevel.js";
 
-export default function calculateLevelPercentageComplete(xp: number, game_id: string): number {
+export default function calculateLevelPercentageComplete(xp: number, game_id: GamesKey): number {
   const metadata = Games[game_id];
   if (!metadata?.levelling) return 0;
 

@@ -48,3 +48,4 @@ export const Games = defineGames({
   mob,
   gi,
 });
+export type GamesKey = keyof typeof Games;

@@ -1,7 +1,7 @@
-import { Games } from "../games/index.js";
+import { Games, type GamesKey } from "../games/index.js";
 import calculateLevelFromXP from "./calculateLevelFromXP.js";
 
-export default function hasCompleted(xp: number, game_id: string): boolean {
+export default function hasCompleted(xp: number, game_id: GamesKey): boolean {
   const metadata = Games[game_id];
   if (!metadata?.levelling) return false;
 
