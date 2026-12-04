@@ -1,3 +1,4 @@
+import type { parkourWorldCourses } from "@/shared/parkours.js";
 import { Game } from "../../enums.js";
 
 export type PlayedKey = "played" | "matches_played";
@@ -147,23 +148,26 @@ export type StatisticsByGame<K extends PlayedKey> = {
   };
   [Game.ParkourWorlds]: {
     parkours: {
+      Volcano: ParkourWorld<(typeof parkourWorldCourses)["Volcano"][number]>;
+      Rooftops: ParkourWorld<(typeof parkourWorldCourses)["Rooftops"][number]>;
+      City: ParkourWorld<(typeof parkourWorldCourses)["City"][number]>;
+      Jungle: ParkourWorld<(typeof parkourWorldCourses)["Jungle"][number]>;
+
       total_stars: number;
-    } & {
-      [worldName: string]: ParkourWorld;
     };
   };
 };
 
 export type ParkourCourse = {
-  best_run_time: number;
+  best_run_time: number | null;
   best_checkpoint_times: {
     [coordinates: string]: number;
   };
   collected_stars: string[];
   course_stars: number;
 };
-export type ParkourWorld = {
-  parkour_stars: number;
+export type ParkourWorld<K extends string> = {
+  [C in K]: ParkourCourse;
 } & {
-  [courseName: string]: ParkourCourse;
+  parkour_stars: number;
 };

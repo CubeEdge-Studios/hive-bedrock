@@ -1,4 +1,6 @@
 import { Game } from "@/shared/enums.js";
+import { parkourWorldCourses } from "@/shared/parkours.js";
+import type { ParkourCourse, ParkourWorld } from "@/shared/types/api/statistics.js";
 import type { RawGameStatistics } from "../types/api/statistics.js";
 import type { GameStatistics } from "../types/statistics.js";
 
@@ -141,7 +143,13 @@ export const gameTransformers: {
   [Game.ParkourWorlds]: (raw) =>
     raw.parkours
       ? {
-          ...raw,
+          parkours: {
+            total_stars: raw.parkours.total_stars,
+            City: transformParkourWorld("City", raw.parkours.City),
+            Jungle: transformParkourWorld("Jungle", raw.parkours.Jungle),
+            Rooftops: transformParkourWorld("Rooftops", raw.parkours.Rooftops),
+            Volcano: transformParkourWorld("Volcano", raw.parkours.Volcano),
+          } as GameStatistics<Game.ParkourWorlds>["parkours"],
           game_id: Game.ParkourWorlds,
         }
       : null,
@@ -232,3 +240,31 @@ export const gameTransformers: {
         }
       : null,
 };
+
+export function transformParkourWorld<K extends string>(
+  name: keyof typeof parkourWorldCourses,
+  raw: ParkourWorld<K>,
+): ParkourWorld<K> {
+  const courseNames = parkourWorldCourses[name];
+
+  return {
+    ...Object.fromEntries(
+      courseNames.map((courseName) => [
+        courseName,
+        transformParkourCourse(raw[courseName as keyof typeof raw] as ParkourCourse),
+      ]),
+    ),
+    parkour_stars: raw.parkour_stars,
+  } as ParkourWorld<K>;
+}
+
+export function transformParkourCourse(raw: ParkourCourse): ParkourCourse {
+  return {
+    best_run_time: raw?.best_run_time ?? null,
+    best_checkpoint_times: Array.isArray(raw?.best_checkpoint_times)
+      ? {}
+      : (raw?.best_checkpoint_times ?? {}),
+    collected_stars: raw?.collected_stars ?? [],
+    course_stars: raw?.course_stars ?? 0,
+  };
+}
