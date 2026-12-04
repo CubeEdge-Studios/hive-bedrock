@@ -5,9 +5,18 @@ import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { transformPlayer } from "./transformers/player.js";
 import { transformPlayerGameStatistics } from "./transformers/statistics.js";
-import type { RawAllGameStats } from "./types/api/statistics.js";
+import type { RawEmptyArray } from "./types/api/common.js";
+import type {
+  RawAllPlayerStatistics,
+  RawAllPlayerStatisticsWithPlayer,
+  RawPlayerGameStatistics,
+} from "./types/api/statistics.js";
 import type { Player } from "./types/players.js";
-import type { AllGameStatistics, AllGameStatisticsWithPlayer } from "./types/statistics.js";
+import type {
+  AllPlayerStatistics,
+  AllPlayerStatisticsWithPlayer,
+  PlayerGameStatistics,
+} from "./types/statistics.js";
 
 export type HiveAPIv0Options = BaseHiveAPIOptions & {
   /**
@@ -224,7 +233,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     identifier: string,
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<Player>> {
-    const response = await this.request<RawAllGameStats>(
+    const response = await this.request<RawAllPlayerStatisticsWithPlayer>(
       `/v0/game/all/all/${encodeURIComponent(identifier)}`,
       options?.requestOptions ?? {},
     );
@@ -243,19 +252,29 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     };
   }
 
-  async getPlayerStatistics(
+  async getPlayerStatistics<G extends Game>(
     identifier: string,
-    game: Game,
+    game: G,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<PlayerGameStatistics<G> | null>> {
+    const response = await this.request<RawPlayerGameStatistics<G> | RawEmptyArray>(
+      `/v0/game/all/${game}/${encodeURIComponent(identifier)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    const statistics = transformPlayerGameStatistics(game, response.data);
+    return {
+      ...response,
+      data: statistics,
+    };
   }
 
   async getAllPlayerStatistics(
     identifier: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<AllGameStatisticsWithPlayer>> {
-    const response = await this.request<RawAllGameStats>(
+  ): Promise<HiveResponse<AllPlayerStatisticsWithPlayer>> {
+    const response = await this.request<RawAllPlayerStatisticsWithPlayer>(
       `/v0/game/all/all/${encodeURIComponent(identifier)}`,
       options?.requestOptions ?? {},
     );
@@ -274,9 +293,9 @@ export default class HiveAPIv0 extends BaseHiveAPI {
         .filter(([key]) => key !== "main")
         .map(([game, stats]) => [
           game,
-          transformPlayerGameStatistics(game as Game, stats as RawAllGameStats[Game]),
+          transformPlayerGameStatistics(game as Game, stats as RawAllPlayerStatistics[Game]),
         ]),
-    ) as AllGameStatistics;
+    ) as AllPlayerStatistics;
 
     return {
       ...response,

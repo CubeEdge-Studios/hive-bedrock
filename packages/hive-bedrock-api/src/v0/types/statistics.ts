@@ -1,15 +1,18 @@
 import type { Game } from "@/shared/enums.js";
-import type { RawGameStatistics, RawPlayerGameStatistics } from "./api/statistics.js";
+import type { RawGameStatistics } from "./api/statistics.js";
 import type { Player } from "./players.js";
 
 export type GameStatistics<G extends Game> = RawGameStatistics<G> & { game_id: G };
-export type PlayerGameStatistics<G extends Game> = RawPlayerGameStatistics<G> & { game_id: G };
 
 /** Player Statistics */
-export type AllGameStatistics = {
+export type PlayerGameStatistics<G extends Game> = (G extends Game.ParkourWorlds
+  ? RawGameStatistics<G>
+  : RawGameStatistics<G> & { first_played: string }) & { UUID: string; game_id: G };
+
+export type AllPlayerStatistics = {
   [G in Game]: PlayerGameStatistics<G> | null;
 };
 
-export type AllGameStatisticsWithPlayer = AllGameStatistics & {
+export type AllPlayerStatisticsWithPlayer = AllPlayerStatistics & {
   main: Player;
 };
