@@ -11,6 +11,25 @@ import type {
 import type { Avatar, Backbling, Costume, Hat, HubTitle, Mount, Pet } from "../types/inventory.js";
 
 export function transformHubTitle(raw: RawHubTitle): HubTitle {
+  if ("special_type" in raw) {
+    if (raw.special_type === "stat_track")
+      return {
+        display: raw.display,
+        special_type: "stat_track",
+        stat_track: raw.stat_track.map((st) => ({
+          ...st,
+          game: st.game,
+          placeholder: st.placeholder,
+        })),
+      };
+
+    if (raw.special_type === "combined_stat_track")
+      return {
+        display: raw.display,
+        special_type: "combined_stat_track",
+      };
+  }
+
   return {
     ...raw,
     display: raw.display,
