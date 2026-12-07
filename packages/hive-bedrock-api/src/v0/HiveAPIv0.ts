@@ -3,15 +3,19 @@ import type { Game } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
+import type { RawListResponseQuestDto } from "@/v2/types/api/quests.js";
 import { transformPlayer } from "./transformers/player.js";
+import { transformPlayerQuests, transformQuest } from "./transformers/quests.js";
 import { transformPlayerGameStatistics } from "./transformers/statistics.js";
 import type { RawEmptyArray } from "./types/api/common.js";
+import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
   RawAllPlayerStatistics,
   RawAllPlayerStatisticsWithPlayer,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
 import type { Player } from "./types/players.js";
+import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
   AllPlayerStatistics,
   AllPlayerStatisticsWithPlayer,
@@ -57,15 +61,33 @@ export default class HiveAPIv0 extends BaseHiveAPI {
 
   async getCurrentQuestBoard(options?: {
     requestOptions?: APIRequestOptions;
-  }): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  }): Promise<HiveResponse<Quest[]>> {
+    const response = await this.request<RawQuest[]>(
+      `/v0/quests/current`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformQuest),
+    };
   }
 
   async getQuestById(
     questId: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<Quest>> {
+    const response = await this.request<RawQuest>(
+      `/v0/quests/${encodeURIComponent(questId)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformQuest(response.data),
+    };
   }
 
   async searchPlayers(
@@ -85,8 +107,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getPlayerQuestProgress(
     identifier: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<PlayerQuests>> {
+    const response = await this.request<RawPlayerQuests>(
+      `/v0/player/quests/${encodeURIComponent(identifier)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformPlayerQuests(response.data),
+    };
   }
 
   async getPlayerWishlist(
