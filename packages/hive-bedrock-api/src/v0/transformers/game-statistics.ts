@@ -10,133 +10,133 @@ export const gameTransformers: {
   [Game.BedWars]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          final_kills: raw.final_kills,
-          kills: raw.kills,
-          beds_destroyed: raw.beds_destroyed,
-          deaths: raw.deaths,
-          prestige: raw.prestige,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          final_kills: raw.final_kills ?? 0,
+          kills: raw.kills ?? 0,
+          beds_destroyed: raw.beds_destroyed ?? 0,
+          deaths: raw.deaths ?? 0,
+          prestige: raw.prestige ?? 0,
           game_id: Game.BedWars,
         }
       : null,
   [Game.BlockDrop]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          blocks_destroyed: raw.blocks_destroyed,
-          powerups_collected: raw.powerups_collected,
-          vaults_used: raw.vaults_used,
-          deaths: raw.deaths,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          blocks_destroyed: raw.blocks_destroyed ?? 0,
+          powerups_collected: raw.powerups_collected ?? 0,
+          vaults_used: raw.vaults_used ?? 0,
+          deaths: raw.deaths ?? 0,
           game_id: Game.BlockDrop,
         }
       : null,
   [Game.BlockParty]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          powerups_collected: raw.powerups_collected,
-          rounds_survived: raw.rounds_survived,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          powerups_collected: raw.powerups_collected ?? 0,
+          rounds_survived: raw.rounds_survived ?? 0,
           game_id: Game.BlockParty,
         }
       : null,
   [Game.BuildBattle]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          rating_meh_received: raw.rating_meh_received,
-          rating_okay_received: raw.rating_okay_received,
-          rating_good_received: raw.rating_good_received,
-          rating_great_received: raw.rating_great_received,
-          rating_love_received: raw.rating_love_received,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          rating_meh_received: raw.rating_meh_received ?? 0,
+          rating_okay_received: raw.rating_okay_received ?? 0,
+          rating_good_received: raw.rating_good_received ?? 0,
+          rating_great_received: raw.rating_great_received ?? 0,
+          rating_love_received: raw.rating_love_received ?? 0,
           game_id: Game.BuildBattle,
         }
       : null,
   [Game.CaptureTheFlag]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          deaths: raw.deaths,
-          assists: raw.assists,
-          flags_captured: raw.flags_captured,
-          flags_returned: raw.flags_returned,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          assists: raw.assists ?? 0,
+          flags_captured: raw.flags_captured ?? 0,
+          flags_returned: raw.flags_returned ?? 0,
           game_id: Game.CaptureTheFlag,
         }
       : null,
   [Game.DeathRun]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          deaths: raw.deaths,
-          checkpoints: raw.checkpoints,
-          activated: raw.activated,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          checkpoints: raw.checkpoints ?? 0,
+          activated: raw.activated ?? 0,
           game_id: Game.DeathRun,
         }
       : null,
   [Game.Gravity]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          deaths: raw.deaths,
-          maps_completed: raw.maps_completed,
-          maps_completed_without_dying: raw.maps_completed_without_dying,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          deaths: raw.deaths ?? 0,
+          maps_completed: raw.maps_completed ?? 0,
+          maps_completed_without_dying: raw.maps_completed_without_dying ?? 0,
           game_id: Game.Gravity,
         }
       : null,
   [Game.GroundWars]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          deaths: raw.deaths,
-          blocks_placed: raw.blocks_placed,
-          blocks_destroyed: raw.blocks_destroyed,
-          projectiles_fired: raw.projectiles_fired,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          blocks_placed: raw.blocks_placed ?? 0,
+          blocks_destroyed: raw.blocks_destroyed ?? 0,
+          projectiles_fired: raw.projectiles_fired ?? 0,
           game_id: Game.GroundWars,
         }
       : null,
   [Game.HideAndSeek]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          hider_kills: raw.hider_kills,
-          seeker_kills: raw.seeker_kills,
-          deaths: raw.deaths,
-          taunts: raw.taunts,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          hider_kills: raw.hider_kills ?? 0,
+          seeker_kills: raw.seeker_kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          taunts: raw.taunts ?? 0,
           game_id: Game.HideAndSeek,
         }
       : null,
   [Game.MurderMystery]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          murders: raw.murders,
-          murderer_eliminations: raw.murderer_eliminations,
-          deaths: raw.deaths,
-          coins: raw.coins,
-          prestige: raw.prestige,
-          bux: raw.bux,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          murders: raw.murders ?? 0,
+          murderer_eliminations: raw.murderer_eliminations ?? 0,
+          deaths: raw.deaths ?? 0,
+          coins: raw.coins ?? 0,
+          prestige: raw.prestige ?? 0,
+          bux: raw.bux ?? 0,
           game_id: Game.MurderMystery,
         }
       : null,
@@ -156,27 +156,27 @@ export const gameTransformers: {
   [Game.SkyWars]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          final_kills: raw.final_kills,
-          deaths: raw.deaths,
-          mystery_chests_destroyed: raw.mystery_chests_destroyed,
-          ores_mined: raw.ores_mined,
-          spells_used: raw.spells_used,
-          prestige: raw.prestige,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          final_kills: raw.final_kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          mystery_chests_destroyed: raw.mystery_chests_destroyed ?? 0,
+          ores_mined: raw.ores_mined ?? 0,
+          spells_used: raw.spells_used ?? 0,
+          prestige: raw.prestige ?? 0,
           game_id: Game.SkyWars,
         }
       : null,
   [Game.SkyWarsClassic]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          deaths: raw.deaths,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          deaths: raw.deaths ?? 0,
           selected_kit: raw.selected_kit,
           game_id: Game.SkyWarsClassic,
         }
@@ -184,14 +184,14 @@ export const gameTransformers: {
   [Game.SkyWarsKits]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          deaths: raw.deaths,
-          mystery_chests_destroyed: raw.mystery_chests_destroyed,
-          ores_mined: raw.ores_mined,
-          spells_used: raw.spells_used,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          mystery_chests_destroyed: raw.mystery_chests_destroyed ?? 0,
+          ores_mined: raw.ores_mined ?? 0,
+          spells_used: raw.spells_used ?? 0,
           selected_kit: raw.selected_kit,
           game_id: Game.SkyWarsKits,
         }
@@ -199,43 +199,43 @@ export const gameTransformers: {
   [Game.SurvivalGames]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          deaths: raw.deaths,
-          crates: raw.crates,
-          teleporters_used: raw.teleporters_used,
-          launchpads_used: raw.launchpads_used,
-          cows: raw.cows,
-          flares_used: raw.flares_used,
-          deathmatches: raw.deathmatches,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          crates: raw.crates ?? 0,
+          teleporters_used: raw.teleporters_used ?? 0,
+          launchpads_used: raw.launchpads_used ?? 0,
+          cows: raw.cows ?? 0,
+          flares_used: raw.flares_used ?? 0,
+          deathmatches: raw.deathmatches ?? 0,
           game_id: Game.SurvivalGames,
         }
       : null,
   [Game.TheBridge]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          deaths: raw.deaths,
-          goals: raw.goals,
-          kills: raw.kills,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          deaths: raw.deaths ?? 0,
+          goals: raw.goals ?? 0,
+          kills: raw.kills ?? 0,
           game_id: Game.TheBridge,
         }
       : null,
   [Game.TreasureWars]: (raw) =>
     raw.played
       ? {
-          xp: raw.xp,
-          played: raw.played,
-          victories: raw.victories,
-          kills: raw.kills,
-          deaths: raw.deaths,
-          final_kills: raw.final_kills,
-          treasure_destroyed: raw.treasure_destroyed,
-          prestige: raw.prestige,
+          xp: raw.xp ?? 0,
+          played: raw.played ?? 0,
+          victories: raw.victories ?? 0,
+          kills: raw.kills ?? 0,
+          deaths: raw.deaths ?? 0,
+          final_kills: raw.final_kills ?? 0,
+          treasure_destroyed: raw.treasure_destroyed ?? 0,
+          prestige: raw.prestige ?? 0,
           game_id: Game.TreasureWars,
         }
       : null,
