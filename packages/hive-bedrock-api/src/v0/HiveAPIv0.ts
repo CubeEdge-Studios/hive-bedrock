@@ -1,5 +1,5 @@
 import type { APIRequestOptions } from "@/client/types.js";
-import type { Game } from "@/shared/enums.js";
+import type { Game, PlayerRank } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
@@ -109,8 +109,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getPlayerRank(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<PlayerRank>> {
+    const response = await this.request<{ rank: PlayerRank }>(
+      `/v0/player/rank/${encodeURIComponent(uuid)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.rank,
+    };
   }
 
   async getPlayerQuestProgress(

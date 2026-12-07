@@ -56,10 +56,8 @@ export default class BaseHiveAPI {
     const { status, data } = response;
     const body = typeof data === "object" && data !== null ? (data as Record<string, unknown>) : {};
 
-    let details: HiveErrorDetail[] | undefined;
+    const details: HiveErrorDetail[] = [];
     if (Array.isArray(body.errors)) {
-      details = [];
-
       for (const error of body.errors) {
         if (typeof error === "object" && error !== null) {
           const { field, code, message } = error as Record<string, unknown>;
@@ -72,11 +70,34 @@ export default class BaseHiveAPI {
       }
     }
 
+    const messages = body.messages as Record<string, unknown> | undefined;
+    if (typeof messages === "object") {
+      for (const [field, message] of Object.entries(messages)) {
+        if (Array.isArray(message)) {
+          for (const msg of message) {
+            if (typeof msg === "string") {
+              details.push({
+                field: typeof field === "string" ? field : undefined,
+                code: typeof field === "string" ? `${field}_error` : undefined,
+                message: typeof msg === "string" ? msg : "",
+              });
+            }
+          }
+        } else if (typeof message === "string") {
+          details.push({
+            field: typeof field === "string" ? field : undefined,
+            code: typeof field === "string" ? `${field}_error` : undefined,
+            message: typeof message === "string" ? message : "",
+          });
+        }
+      }
+    }
+
     return this.createError(
       typeof body.message === "string" ? body.message : `Request failed with status ${status}.`,
       typeof body.code === "string" ? body.code : `http_${status}`,
       status,
-      details,
+      details.length > 0 ? details : undefined,
     );
   }
 
