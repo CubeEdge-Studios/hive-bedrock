@@ -7,9 +7,20 @@ import type {
   RawHubTitle,
   RawMount,
   RawPet,
+  RawWishlistEntry,
 } from "../types/api/inventory.js";
-import type { Avatar, Backbling, Costume, Hat, HubTitle, Mount, Pet } from "../types/inventory.js";
+import type {
+  Avatar,
+  Backbling,
+  Costume,
+  Hat,
+  HubTitle,
+  Mount,
+  Pet,
+  WishlistEntry,
+} from "../types/inventory.js";
 
+/** Player Cosmetics */
 export function transformHubTitle(raw: RawHubTitle): HubTitle {
   if ("special_type" in raw) {
     if (raw.special_type === "stat_track")
@@ -76,5 +87,20 @@ export function transformMount(raw: RawMount): Mount {
     name: raw.name,
     icon: getMountIconUrl(raw.name),
     render: raw.render ?? null,
+  };
+}
+
+/** Player Wishlist */
+export function transformWishlistEntry(raw: RawWishlistEntry): WishlistEntry {
+  return {
+    uuid: raw.UUID,
+    added: new Date(raw.added * 1000).toISOString(),
+
+    name: raw.name,
+    type: raw.type,
+
+    retail_product_id: raw.retail_product_id ?? null,
+    minecoin_price: raw.minecoin_price ?? null,
+    keyart: raw.keyart ?? null,
   };
 }

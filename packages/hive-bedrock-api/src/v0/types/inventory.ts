@@ -10,6 +10,7 @@ import type {
   RawSimpleHubTitle,
   RawStatTrack,
   RawStatTrackHubTitle,
+  RawWishlistEntry,
 } from "./api/inventory.js";
 
 /** Player Cosmetics */
@@ -25,3 +26,9 @@ export type Hat = RawHat;
 export type Backbling = RawBackbling;
 export type Pet = RawPet & { icon: string };
 export type Mount = RawMount & { icon: string };
+
+/** Player Wishlist */
+export type WishlistEntry = Omit<RawWishlistEntry, "UUID" | "added"> & {
+  uuid: string;
+  added: string;
+};

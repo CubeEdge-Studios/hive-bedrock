@@ -3,10 +3,12 @@ import type { Game, PlayerRank } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
+import { transformWishlistEntry } from "./transformers/inventory.js";
 import { transformPlayer, transformPlayerSearchResult } from "./transformers/players.js";
 import { transformPlayerQuests, transformQuest } from "./transformers/quests.js";
 import { transformPlayerGameStatistics } from "./transformers/statistics.js";
 import type { RawEmptyArray } from "./types/api/common.js";
+import type { RawWishlistEntry } from "./types/api/inventory.js";
 import type { RawPlayerSearchResult } from "./types/api/players.js";
 import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
@@ -14,6 +16,7 @@ import type {
   RawAllPlayerStatisticsWithPlayer,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
+import type { WishlistEntry } from "./types/inventory.js";
 import type { Player, PlayerSearchResult } from "./types/players.js";
 import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
@@ -141,8 +144,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getPlayerWishlist(
     identifier: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<WishlistEntry[]>> {
+    const response = await this.request<RawWishlistEntry[]>(
+      `/v0/player/wishlist/${encodeURIComponent(identifier)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformWishlistEntry),
+    };
   }
 
   async getPlayerRecentActivity(
