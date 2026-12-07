@@ -17,3 +17,11 @@ export enum Game {
   BedWars = "bed",
   ParkourWorlds = "parkour",
 }
+
+export enum PlayerRank {
+  Regular = "REGULAR",
+  Plus = "PLUS",
+  Ultimate = "ULTIMATE",
+  YouTube = "YOUTUBE",
+  HiveTeam = "HIVE_TEAM",
+}

@@ -1,3 +1,4 @@
+import type { PlayerRank } from "@/shared/enums.js";
 import type { RawPlayerSearchResult } from "./api/players.js";
 import type { Avatar, Backbling, Costume, Hat, HubTitle, Mount, Pet } from "./inventory.js";
 
@@ -13,7 +14,7 @@ export type Player = {
   username: string;
   username_cc: string;
 
-  rank: string;
+  rank: PlayerRank;
   first_played: string;
 
   daily_login_streak: number;
@@ -49,7 +50,7 @@ export type Player = {
   friend_count: number;
   quest_count: number;
 
-  paid_ranks: string[];
+  paid_ranks: PlayerRank[];
   player_number: number;
 
   variable_entitlements: string[] | null;

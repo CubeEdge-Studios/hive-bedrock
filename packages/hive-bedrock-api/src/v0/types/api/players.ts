@@ -1,3 +1,4 @@
+import type { PlayerRank } from "@/shared/enums.js";
 import type { RawEmptyArray } from "./common.js";
 import type {
   RawAvatar,
@@ -23,7 +24,7 @@ export type RawStatisticsMain = {
   mcid: string;
   username: string;
   username_cc: string;
-  rank: string;
+  rank: PlayerRank;
   first_played: number;
   daily_login_streak: number;
   longest_daily_login_streak: number;
@@ -55,7 +56,7 @@ export type RawStatisticsMain = {
 
   friend_count: number;
   quest_count: number;
-  paid_ranks?: string[];
+  paid_ranks?: PlayerRank[];
   player_number: number;
 
   variable_entitlements?: string[];
