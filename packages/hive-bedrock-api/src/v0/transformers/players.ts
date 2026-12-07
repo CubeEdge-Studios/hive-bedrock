@@ -1,5 +1,5 @@
-import type { RawStatisticsMain } from "../types/api/players.js";
-import type { Player } from "../types/players.js";
+import type { RawPlayerSearchResult, RawStatisticsMain } from "../types/api/players.js";
+import type { Player, PlayerSearchResult } from "../types/players.js";
 import {
   transformAvatar,
   transformBackbling,
@@ -9,6 +9,16 @@ import {
   transformPet,
 } from "./inventory.js";
 
+/** Player Search */
+export function transformPlayerSearchResult(raw: RawPlayerSearchResult): PlayerSearchResult {
+  return {
+    uuid: raw.UUID,
+    username: raw.username,
+    username_cc: raw.username_cc,
+  };
+}
+
+/** Player Information */
 export function transformPlayer(raw: RawStatisticsMain): Player {
   return {
     uuid: raw.UUID,

@@ -1,4 +1,8 @@
+import type { RawPlayerSearchResult } from "./api/players.js";
 import type { Avatar, Backbling, Costume, Hat, HubTitle, Mount, Pet } from "./inventory.js";
+
+/** Player Search */
+export type PlayerSearchResult = Omit<RawPlayerSearchResult, "UUID"> & { uuid: string };
 
 /** Player Information */
 export type Player = {

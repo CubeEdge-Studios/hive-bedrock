@@ -3,18 +3,18 @@ import type { Game } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
-import type { RawListResponseQuestDto } from "@/v2/types/api/quests.js";
-import { transformPlayer } from "./transformers/player.js";
+import { transformPlayer, transformPlayerSearchResult } from "./transformers/players.js";
 import { transformPlayerQuests, transformQuest } from "./transformers/quests.js";
 import { transformPlayerGameStatistics } from "./transformers/statistics.js";
 import type { RawEmptyArray } from "./types/api/common.js";
+import type { RawPlayerSearchResult } from "./types/api/players.js";
 import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
   RawAllPlayerStatistics,
   RawAllPlayerStatisticsWithPlayer,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
-import type { Player } from "./types/players.js";
+import type { Player, PlayerSearchResult } from "./types/players.js";
 import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
   AllPlayerStatistics,
@@ -93,8 +93,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async searchPlayers(
     partialUsername: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<PlayerSearchResult[]>> {
+    const response = await this.request<RawPlayerSearchResult[]>(
+      `/v0/player/search/${encodeURIComponent(partialUsername)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformPlayerSearchResult),
+    };
   }
 
   async getPlayerRank(

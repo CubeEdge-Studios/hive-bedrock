@@ -10,11 +10,11 @@ import type {
 } from "./inventory.js";
 
 /** Player Search */
-export type RawSearchResults = {
+export type RawPlayerSearchResult = {
   UUID: string;
   username: string;
   username_cc: string;
-}[];
+};
 
 /** Player Information */
 export type RawStatisticsMain = {
