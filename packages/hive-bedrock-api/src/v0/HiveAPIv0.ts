@@ -6,7 +6,11 @@ import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { transformActivity } from "./transformers/activity.js";
 import { transformCatalogueItem } from "./transformers/catalogue.js";
-import { transformEditionDrop, transformWishlistEntry } from "./transformers/inventory.js";
+import {
+  transformEditionDrop,
+  transformEditionHolder,
+  transformWishlistEntry,
+} from "./transformers/inventory.js";
 import {
   transformAvailableMonth,
   transformGameMap,
@@ -22,7 +26,7 @@ import {
 } from "./transformers/statistics.js";
 import type { Activity } from "./types/activity.js";
 import type { RawActivity } from "./types/api/activity.js";
-import type { RawCatalogueItem, RawEditionDrop } from "./types/api/catalogue.js";
+import type { RawCatalogueItem, RawEditionDrop, RawEditionHolder } from "./types/api/catalogue.js";
 import type { RawEmptyArray } from "./types/api/common.js";
 import type { RawWishlistEntry } from "./types/api/inventory.js";
 import type {
@@ -41,7 +45,7 @@ import type {
   RawLeaderboard,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
-import type { CatalogueItem, EditionDrop } from "./types/catalogue.js";
+import type { CatalogueItem, EditionDrop, EditionHolder } from "./types/catalogue.js";
 import type { WishlistEntry } from "./types/inventory.js";
 import type { AvailableMonth, GameMeta, GlobalStatistics, MapEntry } from "./types/metadata.js";
 import type { Player, PlayerSearchResult } from "./types/players.js";
@@ -530,9 +534,21 @@ export default class HiveAPIv0 extends BaseHiveAPI {
 
   async getLimitedEditionHolders(
     uuid: string,
-    options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
+  ): Promise<HiveResponse<EditionHolder[]>> {
+    const limitOption = Math.max(0, options?.limit ?? 500);
+    const offsetOption = Math.max(0, options?.offset ?? 0);
+
+    const response = await this.request<RawEditionHolder[]>(
+      `/v0/catalogue/editions/${uuid}?limit=${limitOption}&offset=${offsetOption}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformEditionHolder),
+    };
   }
 
   async getPlayer(
