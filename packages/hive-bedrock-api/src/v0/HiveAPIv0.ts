@@ -255,12 +255,12 @@ export default class HiveAPIv0 extends BaseHiveAPI {
 
   async getMonthlyLeaderboard<G extends Game>(
     game: G,
-    month?: number,
     year?: number,
+    month?: number,
     options?: { requestOptions?: APIRequestOptions; amount?: number; skip?: number },
   ): Promise<HiveResponse<Leaderboard<G>>> {
-    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
     const yearOption = Math.max(2000, year ?? new Date().getFullYear());
+    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
 
     const amount = Math.max(0, options?.amount ?? 100);
     const skip = Math.max(0, options?.skip ?? 0);
@@ -289,14 +289,14 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getPlayerMonthlyStatistics<G extends Game>(
     identifier: string,
     game: G,
-    month?: number,
     year?: number,
+    month?: number,
     options?: {
       requestOptions?: APIRequestOptions;
     },
   ): Promise<HiveResponse<BaseLeaderboardEntry<G> | null>> {
-    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
     const yearOption = Math.max(2000, year ?? new Date().getFullYear());
+    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
 
     const response = await this.request<RawBaseLeaderboardEntry<G>>(
       `/v0/game/monthly/player/${game}/${encodeURIComponent(identifier)}/${yearOption}/${monthOption}`,
