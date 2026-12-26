@@ -253,13 +253,28 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     };
   }
 
-  async getMonthlyLeaderboard(
-    game: Game,
+  async getMonthlyLeaderboard<G extends Game>(
+    game: G,
     month?: number,
     year?: number,
-    options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+    options?: { requestOptions?: APIRequestOptions; amount?: number; skip?: number },
+  ): Promise<HiveResponse<Leaderboard<G>>> {
+    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
+    const yearOption = Math.max(2000, year ?? new Date().getFullYear());
+
+    const amount = Math.max(0, options?.amount ?? 100);
+    const skip = Math.max(0, options?.skip ?? 0);
+
+    const response = await this.request<RawLeaderboard<G>>(
+      `/v0/game/monthly/${game}/${yearOption}/${monthOption}/${amount}/${skip}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformLeaderboard(game, response.data),
+    };
   }
 
   async getAvailableMonthlyLeaderboards(
