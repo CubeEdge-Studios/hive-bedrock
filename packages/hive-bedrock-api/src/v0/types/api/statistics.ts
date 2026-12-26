@@ -22,12 +22,13 @@ export type RawLeaderboardEntry<G extends Game> = {
   index: number;
   human_index: number;
   username: string;
+  UUID: string;
 } & RawGameStatistics<G>;
 
 export type RawLeaderboard<G extends Game> =
-  | (RawLeaderboardEntry<G> & { UUID: string })[]
-  | { [key: string]: RawLeaderboardEntry<G> & { UUID: string } };
+  | RawLeaderboardEntry<G>[]
+  | { [key: string]: RawLeaderboardEntry<G> };
 
 export type RawMonthlyEntry<K extends Game | "all"> = K extends Game
-  ? RawLeaderboardEntry<K>
-  : { [G in Game]: RawLeaderboardEntry<G> };
+  ? Omit<RawLeaderboardEntry<K>, "UUID">
+  : { [G in Game]: Omit<RawLeaderboardEntry<G>, "UUID"> };

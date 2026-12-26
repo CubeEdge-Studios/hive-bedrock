@@ -1,9 +1,20 @@
 import type { Game } from "@/shared/enums.js";
 import type { RawEmptyArray } from "../types/api/common.js";
-import type { RawGameStatistics, RawPlayerGameStatistics } from "../types/api/statistics.js";
-import type { GameStatistics, PlayerGameStatistics } from "../types/statistics.js";
+import type {
+  RawGameStatistics,
+  RawLeaderboard,
+  RawLeaderboardEntry,
+  RawPlayerGameStatistics,
+} from "../types/api/statistics.js";
+import type {
+  GameStatistics,
+  Leaderboard,
+  LeaderboardEntry,
+  PlayerGameStatistics,
+} from "../types/statistics.js";
 import { gameTransformers } from "./game-statistics.js";
 
+/** Player Statistics */
 export function transformStatistics<G extends Game>(
   game: G,
   raw: Partial<RawGameStatistics<G>> | Partial<RawPlayerGameStatistics<G>> | RawEmptyArray,
@@ -31,4 +42,29 @@ export function transformPlayerGameStatistics<G extends Game>(
     : base;
 
   return result as unknown as PlayerGameStatistics<G>;
+}
+
+/** Leaderboards */
+export function transformLeaderboardEntry<G extends Game>(
+  game: G,
+  raw: RawLeaderboardEntry<G>,
+): LeaderboardEntry<G> | null {
+  const transformed = transformStatistics(game, raw);
+  if (!transformed) return null;
+
+  return {
+    ...transformed,
+    index: raw.index,
+    human_index: raw.human_index,
+    username: raw.username,
+    UUID: raw.UUID,
+  } as unknown as LeaderboardEntry<G>;
+}
+
+export function transformLeaderboard<G extends Game>(
+  game: G,
+  raw: RawLeaderboard<G>,
+): Leaderboard<G> {
+  const entries = Object.values(raw);
+  return entries.map((entry) => transformLeaderboardEntry(game, entry)).filter((v) => v !== null);
 }

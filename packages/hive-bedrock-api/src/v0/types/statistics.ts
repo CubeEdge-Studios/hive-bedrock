@@ -16,3 +16,13 @@ export type AllPlayerStatistics = {
 export type AllPlayerStatisticsWithPlayer = AllPlayerStatistics & {
   main: Player;
 };
+
+/** Leaderboards */
+export type LeaderboardEntry<G extends Game> = {
+  index: number;
+  human_index: number;
+  username: string;
+  UUID: string;
+} & GameStatistics<G>;
+
+export type Leaderboard<G extends Game> = LeaderboardEntry<G>[];

@@ -8,7 +8,7 @@ import { transformWishlistEntry } from "./transformers/inventory.js";
 import { transformGlobalStatistics } from "./transformers/metadata.js";
 import { transformPlayer, transformPlayerSearchResult } from "./transformers/players.js";
 import { transformPlayerQuests, transformQuest } from "./transformers/quests.js";
-import { transformPlayerGameStatistics } from "./transformers/statistics.js";
+import { transformLeaderboard, transformPlayerGameStatistics } from "./transformers/statistics.js";
 import type { Activity } from "./types/activity.js";
 import type { RawActivity } from "./types/api/activity.js";
 import type { RawEmptyArray } from "./types/api/common.js";
@@ -19,6 +19,7 @@ import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
   RawAllPlayerStatistics,
   RawAllPlayerStatisticsWithPlayer,
+  RawLeaderboard,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
 import type { WishlistEntry } from "./types/inventory.js";
@@ -28,6 +29,7 @@ import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
   AllPlayerStatistics,
   AllPlayerStatisticsWithPlayer,
+  Leaderboard,
   PlayerGameStatistics,
 } from "./types/statistics.js";
 
@@ -202,12 +204,25 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     };
   }
 
-  async getSeasonalLeaderboard(
-    game: Game,
+  async getSeasonalLeaderboard<G extends Game>(
+    game: G,
     season: number,
-    options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+    options?: { requestOptions?: APIRequestOptions; amount?: number; skip?: number },
+  ): Promise<HiveResponse<Leaderboard<G>>> {
+    const gameSeason = Math.max(1, season);
+    const amount = Math.max(0, options?.amount ?? 100);
+    const skip = Math.max(0, options?.skip ?? 0);
+
+    const response = await this.request<RawLeaderboard<G>>(
+      `/v0/game/season/${game}/${gameSeason}/${amount}/${skip}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformLeaderboard(game, response.data),
+    };
   }
 
   async getPlayerSeasonalStatistics(
