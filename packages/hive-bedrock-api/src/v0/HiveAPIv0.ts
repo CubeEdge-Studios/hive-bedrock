@@ -8,7 +8,11 @@ import { transformWishlistEntry } from "./transformers/inventory.js";
 import { transformGlobalStatistics } from "./transformers/metadata.js";
 import { transformPlayer, transformPlayerSearchResult } from "./transformers/players.js";
 import { transformPlayerQuests, transformQuest } from "./transformers/quests.js";
-import { transformLeaderboard, transformPlayerGameStatistics } from "./transformers/statistics.js";
+import {
+  transformBaseLeaderboardEntry,
+  transformLeaderboard,
+  transformPlayerGameStatistics,
+} from "./transformers/statistics.js";
 import type { Activity } from "./types/activity.js";
 import type { RawActivity } from "./types/api/activity.js";
 import type { RawEmptyArray } from "./types/api/common.js";
@@ -19,6 +23,7 @@ import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
   RawAllPlayerStatistics,
   RawAllPlayerStatisticsWithPlayer,
+  RawBaseLeaderboardEntry,
   RawLeaderboard,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
@@ -29,6 +34,7 @@ import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
   AllPlayerStatistics,
   AllPlayerStatisticsWithPlayer,
+  BaseLeaderboardEntry,
   Leaderboard,
   PlayerGameStatistics,
 } from "./types/statistics.js";
@@ -225,15 +231,26 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     };
   }
 
-  async getPlayerSeasonalStatistics(
+  async getPlayerSeasonalStatistics<G extends Game>(
     identifier: string,
-    game: Game,
+    game: G,
     season: number,
     options?: {
       requestOptions?: APIRequestOptions;
     },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<BaseLeaderboardEntry<G> | null>> {
+    const gameSeason = Math.max(1, season);
+
+    const response = await this.request<RawBaseLeaderboardEntry<G>>(
+      `/v0/game/season/player/${game}/${encodeURIComponent(identifier)}/${gameSeason}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformBaseLeaderboardEntry(game, response.data),
+    };
   }
 
   async getMonthlyLeaderboard(

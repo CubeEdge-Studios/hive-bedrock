@@ -18,17 +18,17 @@ export type RawAllPlayerStatisticsWithPlayer = RawAllPlayerStatistics & {
 };
 
 /** Leaderboards */
-export type RawLeaderboardEntry<G extends Game> = {
+export type RawBaseLeaderboardEntry<G extends Game> = RawGameStatistics<G> & {
   index: number;
   human_index: number;
   username: string;
-  UUID: string;
-} & RawGameStatistics<G>;
+};
+export type RawLeaderboardEntry<G extends Game> = RawBaseLeaderboardEntry<G> & { UUID: string };
 
 export type RawLeaderboard<G extends Game> =
   | RawLeaderboardEntry<G>[]
   | { [key: string]: RawLeaderboardEntry<G> };
 
 export type RawMonthlyEntry<K extends Game | "all"> = K extends Game
-  ? Omit<RawLeaderboardEntry<K>, "UUID">
-  : { [G in Game]: Omit<RawLeaderboardEntry<G>, "UUID"> };
+  ? RawBaseLeaderboardEntry<K>
+  : { [G in Game]: RawBaseLeaderboardEntry<G> | null };

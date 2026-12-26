@@ -1,12 +1,14 @@
 import type { Game } from "@/shared/enums.js";
 import type { RawEmptyArray } from "../types/api/common.js";
 import type {
+  RawBaseLeaderboardEntry,
   RawGameStatistics,
   RawLeaderboard,
   RawLeaderboardEntry,
   RawPlayerGameStatistics,
 } from "../types/api/statistics.js";
 import type {
+  BaseLeaderboardEntry,
   GameStatistics,
   Leaderboard,
   LeaderboardEntry,
@@ -45,10 +47,10 @@ export function transformPlayerGameStatistics<G extends Game>(
 }
 
 /** Leaderboards */
-export function transformLeaderboardEntry<G extends Game>(
+export function transformBaseLeaderboardEntry<G extends Game>(
   game: G,
-  raw: RawLeaderboardEntry<G>,
-): LeaderboardEntry<G> | null {
+  raw: RawBaseLeaderboardEntry<G>,
+): BaseLeaderboardEntry<G> | null {
   const transformed = transformStatistics(game, raw);
   if (!transformed) return null;
 
@@ -57,6 +59,18 @@ export function transformLeaderboardEntry<G extends Game>(
     index: raw.index,
     human_index: raw.human_index,
     username: raw.username,
+  } as unknown as BaseLeaderboardEntry<G>;
+}
+
+export function transformLeaderboardEntry<G extends Game>(
+  game: G,
+  raw: RawLeaderboardEntry<G>,
+): LeaderboardEntry<G> | null {
+  const transformed = transformBaseLeaderboardEntry(game, raw);
+  if (!transformed) return null;
+
+  return {
+    ...transformed,
     UUID: raw.UUID,
   } as unknown as LeaderboardEntry<G>;
 }
