@@ -219,14 +219,14 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getSeasonalLeaderboard<G extends Game>(
     game: G,
     season: number,
-    options?: { requestOptions?: APIRequestOptions; amount?: number; skip?: number },
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<Leaderboard<G>>> {
-    const gameSeason = Math.max(1, season);
-    const amount = Math.max(0, options?.amount ?? 100);
-    const skip = Math.max(0, options?.skip ?? 0);
+    const seasonOption = Math.max(1, season);
+    const limitOption = Math.max(0, options?.limit ?? 100);
+    const offsetOption = Math.max(0, options?.offset ?? 0);
 
     const response = await this.request<RawLeaderboard<G>>(
-      `/v0/game/season/${game}/${gameSeason}/${amount}/${skip}`,
+      `/v0/game/season/${game}/${seasonOption}/${limitOption}/${offsetOption}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
@@ -245,10 +245,10 @@ export default class HiveAPIv0 extends BaseHiveAPI {
       requestOptions?: APIRequestOptions;
     },
   ): Promise<HiveResponse<BaseLeaderboardEntry<G> | null>> {
-    const gameSeason = Math.max(1, season);
+    const seasonOption = Math.max(1, season);
 
     const response = await this.request<RawBaseLeaderboardEntry<G>>(
-      `/v0/game/season/player/${game}/${encodeURIComponent(identifier)}/${gameSeason}`,
+      `/v0/game/season/player/${game}/${encodeURIComponent(identifier)}/${seasonOption}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
@@ -263,16 +263,16 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     game: G,
     year?: number,
     month?: number,
-    options?: { requestOptions?: APIRequestOptions; amount?: number; skip?: number },
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<Leaderboard<G>>> {
     const yearOption = Math.max(2000, year ?? new Date().getFullYear());
     const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
 
-    const amount = Math.max(0, options?.amount ?? 100);
-    const skip = Math.max(0, options?.skip ?? 0);
+    const limitOption = Math.max(0, options?.limit ?? 100);
+    const offsetOption = Math.max(0, options?.offset ?? 0);
 
     const response = await this.request<RawLeaderboard<G>>(
-      `/v0/game/monthly/${game}/${yearOption}/${monthOption}/${amount}/${skip}`,
+      `/v0/game/monthly/${game}/${yearOption}/${monthOption}/${limitOption}/${offsetOption}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
