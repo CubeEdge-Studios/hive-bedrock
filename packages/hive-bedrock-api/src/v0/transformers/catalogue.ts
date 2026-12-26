@@ -4,7 +4,7 @@ import type { CatalogueItem } from "../types/catalogue.js";
 
 export function transformCatalogueItem(raw: RawCatalogueItem): CatalogueItem {
   return {
-    UUID: raw.UUID,
+    uuid: raw.UUID,
     display: raw.display,
     unlock_data: transformCatalogueUnlock(raw.unlock_data),
   };
