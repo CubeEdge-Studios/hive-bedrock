@@ -286,16 +286,28 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     throw new Error("Method not implemented.");
   }
 
-  async getPlayerMonthlyStatistics(
+  async getPlayerMonthlyStatistics<G extends Game>(
     identifier: string,
-    game: Game,
+    game: G,
     month?: number,
     year?: number,
     options?: {
       requestOptions?: APIRequestOptions;
     },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<BaseLeaderboardEntry<G> | null>> {
+    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
+    const yearOption = Math.max(2000, year ?? new Date().getFullYear());
+
+    const response = await this.request<RawBaseLeaderboardEntry<G>>(
+      `/v0/game/monthly/player/${game}/${encodeURIComponent(identifier)}/${yearOption}/${monthOption}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformBaseLeaderboardEntry(game, response.data),
+    };
   }
 
   async getAllPlayerMonthlyStatistics(
