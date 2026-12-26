@@ -1,6 +1,10 @@
 import { Game } from "@/shared/enums.js";
 import { parkourWorldCourses } from "@/shared/parkours.js";
-import type { ParkourCourse, ParkourWorld } from "@/shared/types/api/statistics.js";
+import type {
+  ParkourCourse,
+  ParkourWorld,
+  TheBridgeSoloStatistics,
+} from "@/shared/types/api/statistics.js";
 import type { RawGameStatistics } from "../types/api/statistics.js";
 import type { GameStatistics } from "../types/statistics.js";
 
@@ -214,14 +218,15 @@ export const gameTransformers: {
         }
       : null,
   [Game.TheBridge]: (raw) =>
-    raw.played
+    (raw.played ?? (raw as unknown as TheBridgeSoloStatistics).m_solo_played)
       ? {
           xp: raw.xp ?? 0,
-          played: raw.played ?? 0,
-          victories: raw.victories ?? 0,
-          deaths: raw.deaths ?? 0,
-          goals: raw.goals ?? 0,
-          kills: raw.kills ?? 0,
+          played: raw.played ?? (raw as unknown as TheBridgeSoloStatistics).m_solo_played ?? 0,
+          victories:
+            raw.victories ?? (raw as unknown as TheBridgeSoloStatistics).m_solo_victories ?? 0,
+          deaths: raw.deaths ?? (raw as unknown as TheBridgeSoloStatistics).m_solo_deaths ?? 0,
+          goals: raw.goals ?? (raw as unknown as TheBridgeSoloStatistics).m_solo_goals ?? 0,
+          kills: raw.kills ?? (raw as unknown as TheBridgeSoloStatistics).m_solo_kills ?? 0,
           game_id: Game.TheBridge,
         }
       : null,
