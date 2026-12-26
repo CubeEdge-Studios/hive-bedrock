@@ -15,13 +15,13 @@ export default class BaseHiveAPI {
     });
   }
 
-  protected async request<T>(
+  protected async request<T, P extends boolean = false>(
     endpoint: string,
     options?: APIRequestOptions,
-  ): Promise<HiveResponse<T>> {
+  ): Promise<HiveResponse<T, P>> {
     const response = await this.client.request(endpoint, options ?? {});
 
-    const metadata = this.parseMetadata(response);
+    const metadata = this.parseMetadata<P>(response);
 
     if (response.status >= 200 && response.status < 300) {
       return {
@@ -34,7 +34,7 @@ export default class BaseHiveAPI {
     return {
       data: null,
       error: this.parseError(response),
-      metadata,
+      metadata: metadata as HiveMetadata<false>,
     };
   }
 
@@ -101,7 +101,7 @@ export default class BaseHiveAPI {
     );
   }
 
-  protected parseMetadata(response: APIResponse): HiveMetadata {
+  protected parseMetadata<P extends boolean>(response: APIResponse): HiveMetadata<P> {
     const { status, duration, headers } = response;
 
     const parseNumberHeader = (headerName: string): number | undefined => {
@@ -116,6 +116,8 @@ export default class BaseHiveAPI {
     };
 
     const leaderboardSource = headers.get("X-Hive-Leaderboard-Source");
+
+    // TODO: add pagination parsing
 
     return {
       status,
@@ -138,6 +140,6 @@ export default class BaseHiveAPI {
           : undefined,
       realtime: parseBooleanHeader("X-Hive-Realtime"),
       playerOnline: parseBooleanHeader("X-Hive-Player-Online"),
-    };
+    } as HiveMetadata<P>;
   }
 }

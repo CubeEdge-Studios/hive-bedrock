@@ -6,7 +6,7 @@ import { gameTransformers } from "./game-statistics.js";
 
 export function transformStatistics<G extends Game>(
   game: G,
-  raw: RawGameStatistics<G> | RawPlayerGameStatistics<G> | RawEmptyArray,
+  raw: Partial<RawGameStatistics<G>> | Partial<RawPlayerGameStatistics<G>> | RawEmptyArray,
 ): GameStatistics<G> | null {
   if (Array.isArray(raw)) return null;
   return gameTransformers[game](raw as RawGameStatistics<G>);
