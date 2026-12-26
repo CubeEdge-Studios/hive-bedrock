@@ -75,23 +75,3 @@ export type RawWishlistEntry = {
   minecoin_price: number | null;
   keyart: string | null;
 };
-
-/** HotDrops */
-export type RawEditionHolder = {
-  edition: number;
-  UUID: string;
-};
-export type RawEditionHolders = RawEditionHolder[];
-
-export type RawEditionDrop = {
-  UUID: string;
-  name: string | null;
-  type: string | null;
-  total_sold: number;
-  windows: {
-    from: number | null;
-    to: number | null;
-    stock: number;
-  }[];
-};
-export type RawEditionDrops = RawEditionDrop[];

@@ -1,4 +1,5 @@
 import { getMountIconUrl, getPetIconUrl } from "@/shared/util.js";
+import type { RawEditionDrop, RawEditionHolder } from "../types/api/catalogue.js";
 import type {
   RawAvatar,
   RawBackbling,
@@ -9,6 +10,7 @@ import type {
   RawPet,
   RawWishlistEntry,
 } from "../types/api/inventory.js";
+import type { EditionDrop, EditionHolder } from "../types/catalogue.js";
 import type {
   Avatar,
   Backbling,
@@ -102,5 +104,27 @@ export function transformWishlistEntry(raw: RawWishlistEntry): WishlistEntry {
     retail_product_id: raw.retail_product_id ?? null,
     minecoin_price: raw.minecoin_price ?? null,
     keyart: raw.keyart ?? null,
+  };
+}
+
+/** HotDrops */
+export function transformEditionHolder(raw: RawEditionHolder): EditionHolder {
+  return {
+    uuid: raw.UUID,
+    edition: raw.edition,
+  };
+}
+
+export function transformEditionDrop(raw: RawEditionDrop): EditionDrop {
+  return {
+    uuid: raw.UUID,
+    name: raw.name,
+    type: raw.type,
+    total_sold: raw.total_sold,
+    windows: raw.windows.map((window) => ({
+      from: window.from ?? null,
+      to: window.to ?? null,
+      stock: window.stock,
+    })),
   };
 }

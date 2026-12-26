@@ -6,7 +6,7 @@ import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { transformActivity } from "./transformers/activity.js";
 import { transformCatalogueItem } from "./transformers/catalogue.js";
-import { transformWishlistEntry } from "./transformers/inventory.js";
+import { transformEditionDrop, transformWishlistEntry } from "./transformers/inventory.js";
 import {
   transformAvailableMonth,
   transformGameMap,
@@ -22,7 +22,7 @@ import {
 } from "./transformers/statistics.js";
 import type { Activity } from "./types/activity.js";
 import type { RawActivity } from "./types/api/activity.js";
-import type { RawCatalogueItem } from "./types/api/catalogue.js";
+import type { RawCatalogueItem, RawEditionDrop } from "./types/api/catalogue.js";
 import type { RawEmptyArray } from "./types/api/common.js";
 import type { RawWishlistEntry } from "./types/api/inventory.js";
 import type {
@@ -41,7 +41,7 @@ import type {
   RawLeaderboard,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
-import type { CatalogueItem } from "./types/catalogue.js";
+import type { CatalogueItem, EditionDrop } from "./types/catalogue.js";
 import type { WishlistEntry } from "./types/inventory.js";
 import type { AvailableMonth, GameMeta, GlobalStatistics, MapEntry } from "./types/metadata.js";
 import type { Player, PlayerSearchResult } from "./types/players.js";
@@ -515,8 +515,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
 
   async getLimitedEditions(options?: {
     requestOptions?: APIRequestOptions;
-  }): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  }): Promise<HiveResponse<EditionDrop[]>> {
+    const response = await this.request<RawEditionDrop[]>(
+      `/v0/catalogue/editions`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformEditionDrop),
+    };
   }
 
   async getLimitedEditionHolders(
