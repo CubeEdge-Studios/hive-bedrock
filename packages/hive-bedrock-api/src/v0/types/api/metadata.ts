@@ -1,3 +1,4 @@
+import type { Game } from "@/shared/enums.js";
 import type { RawEmptyArray } from "./common.js";
 import type { RawAvatar, RawCostume, RawHubTitle } from "./inventory.js";
 
@@ -44,8 +45,7 @@ export type RawGameMeta = {
 export type RawGlobalStatistics = {
   unique_players: {
     global: number;
-    [game: string]: number;
-  };
+  } & Omit<{ [G in Game]: number }, Game.ParkourWorlds>;
 };
 
 /** Available Leaderboard Months */
