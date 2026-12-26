@@ -171,3 +171,11 @@ export type ParkourWorld<K extends string> = {
 } & {
   parkour_stars: number;
 };
+
+export type TheBridgeSoloStatistics = {
+  m_solo_deaths: number;
+  m_solo_goals: number;
+  m_solo_kills: number;
+  m_solo_played: number;
+  m_solo_victories: number;
+};

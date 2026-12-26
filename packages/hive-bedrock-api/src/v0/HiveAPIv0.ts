@@ -21,6 +21,7 @@ import type { RawGlobalStatistics } from "./types/api/metadata.js";
 import type { RawPlayerSearchResult } from "./types/api/players.js";
 import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
+  RawAllPlayerMonthlyEntry,
   RawAllPlayerStatistics,
   RawAllPlayerStatisticsWithPlayer,
   RawBaseLeaderboardEntry,
@@ -32,6 +33,7 @@ import type { GlobalStatistics } from "./types/metadata.js";
 import type { Player, PlayerSearchResult } from "./types/players.js";
 import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
+  AllPlayerMonthlyEntry,
   AllPlayerStatistics,
   AllPlayerStatisticsWithPlayer,
   BaseLeaderboardEntry,
@@ -312,13 +314,32 @@ export default class HiveAPIv0 extends BaseHiveAPI {
 
   async getAllPlayerMonthlyStatistics(
     identifier: string,
-    month?: number,
     year?: number,
+    month?: number,
     options?: {
       requestOptions?: APIRequestOptions;
     },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<AllPlayerMonthlyEntry>> {
+    const yearOption = Math.max(2000, year ?? new Date().getFullYear());
+    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
+
+    const response = await this.request<RawAllPlayerMonthlyEntry>(
+      `/v0/game/monthly/player/all/${encodeURIComponent(identifier)}/${yearOption}/${monthOption}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    const statistics = Object.fromEntries(
+      Object.entries(response.data).map(([game, stats]) => [
+        game,
+        transformBaseLeaderboardEntry(game as Game, stats as RawBaseLeaderboardEntry<Game>),
+      ]),
+    ) as AllPlayerMonthlyEntry;
+
+    return {
+      ...response,
+      data: statistics,
+    };
   }
 
   async getGameMetadata(

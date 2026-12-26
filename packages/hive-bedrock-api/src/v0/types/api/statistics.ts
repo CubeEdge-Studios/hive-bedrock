@@ -29,6 +29,9 @@ export type RawLeaderboard<G extends Game> =
   | RawLeaderboardEntry<G>[]
   | { [key: string]: RawLeaderboardEntry<G> };
 
-export type RawMonthlyEntry<K extends Game | "all"> = K extends Game
-  ? RawBaseLeaderboardEntry<K>
-  : { [G in Game]: RawBaseLeaderboardEntry<G> | null };
+export type RawAllPlayerMonthlyEntry = Omit<
+  {
+    [G in Game]: RawBaseLeaderboardEntry<G> | null;
+  },
+  Game.ParkourWorlds
+>;

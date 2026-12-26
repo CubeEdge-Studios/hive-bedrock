@@ -26,3 +26,10 @@ export type BaseLeaderboardEntry<G extends Game> = GameStatistics<G> & {
 export type LeaderboardEntry<G extends Game> = BaseLeaderboardEntry<G> & { UUID: string };
 
 export type Leaderboard<G extends Game> = LeaderboardEntry<G>[];
+
+export type AllPlayerMonthlyEntry = Omit<
+  {
+    [G in Game]: BaseLeaderboardEntry<G> | null;
+  },
+  Game.ParkourWorlds
+>;
