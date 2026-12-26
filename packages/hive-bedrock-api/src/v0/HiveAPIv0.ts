@@ -393,11 +393,20 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     };
   }
 
-  async getAllTimeLeaderboard(
-    game: Game,
+  async getAllTimeLeaderboard<G extends Game>(
+    game: G,
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+    const response = await this.request<RawLeaderboard<G>>(
+      `/v0/game/all/${game}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformLeaderboard(game, response.data),
+    };
   }
 
   async getHubTitles(options?: {
