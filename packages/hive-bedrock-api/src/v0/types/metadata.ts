@@ -3,8 +3,12 @@ import type {
   RawGlobalStatistics,
   RawLevelUnlock,
   RawLevelUnlockType,
+  RawMapEntry,
 } from "./api/metadata.js";
 import type { Avatar, Costume, HubTitle } from "./inventory.js";
+
+/** Game Maps */
+export type MapEntry = RawMapEntry;
 
 /** Game Metadata */
 export type LevelUnlock =

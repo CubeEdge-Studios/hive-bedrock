@@ -5,6 +5,7 @@ import type {
   RawGlobalStatistics,
   RawLevelUnlock,
   RawLevelUnlockType,
+  RawMapEntry,
 } from "../types/api/metadata.js";
 import type {
   AvailableMonth,
@@ -13,8 +14,19 @@ import type {
   LevelUnlock,
   LevelUnlockGlobalCosmetic,
   LevelUnlockType,
+  MapEntry,
 } from "../types/metadata.js";
 import { transformAvatar, transformCostume, transformHubTitle } from "./inventory.js";
+
+/** Game Maps */
+export function transformGameMap(raw: RawMapEntry): MapEntry {
+  return {
+    name: raw.name,
+    season: raw.season,
+    variant: raw.variant,
+    image: raw.image,
+  };
+}
 
 /** Game Metadata */
 export function transformGameMetadata(raw: RawGameMeta): GameMeta {

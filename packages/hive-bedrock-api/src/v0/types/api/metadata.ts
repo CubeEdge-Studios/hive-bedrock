@@ -9,7 +9,6 @@ export type RawMapEntry = {
   variant: string;
   image: string;
 };
-export type RawMaps = RawMapEntry[];
 
 /** Game Metadata */
 export type RawLevelUnlock = {

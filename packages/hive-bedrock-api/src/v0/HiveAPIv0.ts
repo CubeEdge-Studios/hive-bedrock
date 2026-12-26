@@ -7,6 +7,7 @@ import { transformActivity } from "./transformers/activity.js";
 import { transformWishlistEntry } from "./transformers/inventory.js";
 import {
   transformAvailableMonth,
+  transformGameMap,
   transformGameMetadata,
   transformGlobalStatistics,
 } from "./transformers/metadata.js";
@@ -21,7 +22,12 @@ import type { Activity } from "./types/activity.js";
 import type { RawActivity } from "./types/api/activity.js";
 import type { RawEmptyArray } from "./types/api/common.js";
 import type { RawWishlistEntry } from "./types/api/inventory.js";
-import type { RawAvailableMonth, RawGameMeta, RawGlobalStatistics } from "./types/api/metadata.js";
+import type {
+  RawAvailableMonth,
+  RawGameMeta,
+  RawGlobalStatistics,
+  RawMapEntry,
+} from "./types/api/metadata.js";
 import type { RawPlayerSearchResult } from "./types/api/players.js";
 import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
@@ -33,7 +39,7 @@ import type {
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
 import type { WishlistEntry } from "./types/inventory.js";
-import type { AvailableMonth, GameMeta, GlobalStatistics } from "./types/metadata.js";
+import type { AvailableMonth, GameMeta, GlobalStatistics, MapEntry } from "./types/metadata.js";
 import type { Player, PlayerSearchResult } from "./types/players.js";
 import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
@@ -374,8 +380,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getGameMaps(
     game: Game,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<MapEntry[]>> {
+    const response = await this.request<RawMapEntry[]>(
+      `/v0/game/map/${game}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformGameMap),
+    };
   }
 
   async getAllTimeLeaderboard(
