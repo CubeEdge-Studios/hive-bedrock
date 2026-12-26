@@ -1,3 +1,13 @@
+export type CatalogueUnlockType =
+  | "store_purchase"
+  | "quest_points"
+  | "game_level"
+  | "bundle_purchase"
+  | "special_event"
+  | "achievement"
+  | "game_purchase"
+  | "legacy";
+
 export type CatalogueUnlock = {
   active: boolean;
 } & (
@@ -74,4 +84,5 @@ type ToUppercase<T> = T extends { type: infer U extends string }
   ? Omit<T, "type"> & { type: Uppercase<U> }
   : never;
 
+export type CatalogueUnlockUppercaseType = ToUppercase<CatalogueUnlockType>;
 export type CatalogueUnlockUppercase = ToUppercase<CatalogueUnlock>;

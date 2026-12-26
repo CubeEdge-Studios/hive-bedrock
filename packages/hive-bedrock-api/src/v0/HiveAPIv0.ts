@@ -1,9 +1,11 @@
 import type { APIRequestOptions } from "@/client/types.js";
 import type { Game, PlayerRank } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
+import type { CatalogueUnlockUppercaseType } from "@/shared/types/api/catalogue.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { transformActivity } from "./transformers/activity.js";
+import { transformCatalogueItem } from "./transformers/catalogue.js";
 import { transformWishlistEntry } from "./transformers/inventory.js";
 import {
   transformAvailableMonth,
@@ -20,6 +22,7 @@ import {
 } from "./transformers/statistics.js";
 import type { Activity } from "./types/activity.js";
 import type { RawActivity } from "./types/api/activity.js";
+import type { RawCatalogueItem } from "./types/api/catalogue.js";
 import type { RawEmptyArray } from "./types/api/common.js";
 import type { RawWishlistEntry } from "./types/api/inventory.js";
 import type {
@@ -38,6 +41,7 @@ import type {
   RawLeaderboard,
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
+import type { CatalogueItem } from "./types/catalogue.js";
 import type { WishlistEntry } from "./types/inventory.js";
 import type { AvailableMonth, GameMeta, GlobalStatistics, MapEntry } from "./types/metadata.js";
 import type { Player, PlayerSearchResult } from "./types/players.js";
@@ -411,8 +415,35 @@ export default class HiveAPIv0 extends BaseHiveAPI {
 
   async getHubTitles(options?: {
     requestOptions?: APIRequestOptions;
-  }): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+    limit?: number;
+    offset?: number;
+    type?: CatalogueUnlockUppercaseType;
+    active?: boolean;
+    originalUnlockType?: CatalogueUnlockUppercaseType;
+    game?: Game;
+  }): Promise<HiveResponse<CatalogueItem[]>> {
+    const searchParams = new URLSearchParams();
+    if (options?.limit) searchParams.set("limit", String(Math.max(0, options?.limit ?? 50)));
+    if (options?.offset) searchParams.set("offset", String(Math.max(0, options?.offset ?? 0)));
+    if (options?.type) searchParams.set("type", options.type);
+    if (options?.active !== undefined) searchParams.set("active", String(options.active));
+    if (options?.originalUnlockType)
+      searchParams.set("originalUnlockType", options.originalUnlockType);
+    if (options?.game) searchParams.set("game", options.game);
+
+    const queryString = searchParams.toString();
+    const endpoint = queryString ? `/v0/catalogue/titles?${queryString}` : `/v0/catalogue/titles`;
+
+    const response = await this.request<RawCatalogueItem[]>(
+      endpoint,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformCatalogueItem),
+    };
   }
 
   async getHubTitleById(
