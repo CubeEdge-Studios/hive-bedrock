@@ -49,10 +49,10 @@ export type RawGlobalStatistics = {
 };
 
 /** Available Leaderboard Months */
-export type RawAvailableMonths = {
+export type RawAvailableMonth = {
   month: string;
   year: string;
   month_number: number;
   resource: string;
   entries?: number;
-}[];
+};

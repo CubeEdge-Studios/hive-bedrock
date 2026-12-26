@@ -5,7 +5,7 @@ import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { transformActivity } from "./transformers/activity.js";
 import { transformWishlistEntry } from "./transformers/inventory.js";
-import { transformGlobalStatistics } from "./transformers/metadata.js";
+import { transformAvailableMonth, transformGlobalStatistics } from "./transformers/metadata.js";
 import { transformPlayer, transformPlayerSearchResult } from "./transformers/players.js";
 import { transformPlayerQuests, transformQuest } from "./transformers/quests.js";
 import {
@@ -17,7 +17,7 @@ import type { Activity } from "./types/activity.js";
 import type { RawActivity } from "./types/api/activity.js";
 import type { RawEmptyArray } from "./types/api/common.js";
 import type { RawWishlistEntry } from "./types/api/inventory.js";
-import type { RawGlobalStatistics } from "./types/api/metadata.js";
+import type { RawAvailableMonth, RawGlobalStatistics } from "./types/api/metadata.js";
 import type { RawPlayerSearchResult } from "./types/api/players.js";
 import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
@@ -29,7 +29,7 @@ import type {
   RawPlayerGameStatistics,
 } from "./types/api/statistics.js";
 import type { WishlistEntry } from "./types/inventory.js";
-import type { GlobalStatistics } from "./types/metadata.js";
+import type { AvailableMonth, GlobalStatistics } from "./types/metadata.js";
 import type { Player, PlayerSearchResult } from "./types/players.js";
 import type { PlayerQuests, Quest } from "./types/quests.js";
 import type {
@@ -284,8 +284,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     options?: {
       requestOptions?: APIRequestOptions;
     },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<AvailableMonth[]>> {
+    const response = await this.request<RawAvailableMonth[]>(
+      `/v0/game/monthly/${game}/available`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformAvailableMonth),
+    };
   }
 
   async getPlayerMonthlyStatistics<G extends Game>(
