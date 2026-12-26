@@ -464,8 +464,37 @@ export default class HiveAPIv0 extends BaseHiveAPI {
 
   async getCostumes(options?: {
     requestOptions?: APIRequestOptions;
+    limit?: number;
+    offset?: number;
+    type?: CatalogueUnlockUppercaseType;
+    active?: boolean;
+    originalUnlockType?: CatalogueUnlockUppercaseType;
+    game?: Game;
   }): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+    const searchParams = new URLSearchParams();
+    if (options?.limit) searchParams.set("limit", String(Math.max(0, options?.limit ?? 50)));
+    if (options?.offset) searchParams.set("offset", String(Math.max(0, options?.offset ?? 0)));
+    if (options?.type) searchParams.set("type", options.type);
+    if (options?.active !== undefined) searchParams.set("active", String(options.active));
+    if (options?.originalUnlockType)
+      searchParams.set("originalUnlockType", options.originalUnlockType);
+    if (options?.game) searchParams.set("game", options.game);
+
+    const queryString = searchParams.toString();
+    const endpoint = queryString
+      ? `/v0/catalogue/costumes?${queryString}`
+      : `/v0/catalogue/costumes`;
+
+    const response = await this.request<RawCatalogueItem[]>(
+      endpoint,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: response.data.map(transformCatalogueItem),
+    };
   }
 
   async getCostumeById(
