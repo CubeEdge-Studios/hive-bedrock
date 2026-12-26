@@ -449,8 +449,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   async getHubTitleById(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<unknown>> {
-    throw new Error("Method not implemented.");
+  ): Promise<HiveResponse<CatalogueItem>> {
+    const response = await this.request<RawCatalogueItem>(
+      `/v0/catalogue/titles/${uuid}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
+    return {
+      ...response,
+      data: transformCatalogueItem(response.data),
+    };
   }
 
   async getCostumes(options?: {
