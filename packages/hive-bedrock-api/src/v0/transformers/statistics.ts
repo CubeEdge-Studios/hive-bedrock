@@ -33,7 +33,7 @@ export function transformPlayerGameStatistics<G extends Game>(
   game: G,
   raw: RawPlayerGameStatistics<G> | RawEmptyArray,
 ): PlayerGameStatistics<G> | null {
-  if (Array.isArray(raw)) return null;
+  if (Array.isArray(raw) || !raw) return null;
 
   const transformed = transformStatistics(game, raw);
   if (!transformed) return null;
