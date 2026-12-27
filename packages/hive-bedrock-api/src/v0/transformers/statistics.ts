@@ -21,7 +21,7 @@ export function transformStatistics<G extends Game>(
   game: G,
   raw: Partial<RawGameStatistics<G>> | Partial<RawPlayerGameStatistics<G>> | RawEmptyArray,
 ): GameStatistics<G> | null {
-  if (Array.isArray(raw)) return null;
+  if (Array.isArray(raw) || !raw) return null;
   return gameTransformers[game](raw as RawGameStatistics<G>);
 }
 

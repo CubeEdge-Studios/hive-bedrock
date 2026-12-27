@@ -1,5 +1,6 @@
+import { APIClientError, type APIResponse } from "@/client/types/response.js";
 import { APIClient } from "../client/APIClient.js";
-import type { APIClientOptions, APIRequestOptions, APIResponse } from "../client/types.js";
+import type { APIClientOptions, APIRequestOptions } from "../client/types/options.js";
 import type { HiveError, HiveErrorDetail, HiveMetadata, HiveResponse } from "./types/response.js";
 
 export default class BaseHiveAPI {
@@ -19,7 +20,25 @@ export default class BaseHiveAPI {
     endpoint: string,
     options?: APIRequestOptions,
   ): Promise<HiveResponse<T, P>> {
-    const response = await this.client.request(endpoint, options ?? {});
+    let response: APIResponse;
+    try {
+      response = await this.client.request(endpoint, options ?? {});
+    } catch (error) {
+      if (error instanceof APIClientError === false) throw error;
+
+      const metadata = this.parseMetadata<P>({
+        status: error.status ?? 0,
+        duration: error.duration,
+        headers: error.headers,
+        data: null,
+      });
+
+      return {
+        data: null,
+        error: this.createError(error.message, error.code, error.status),
+        metadata: metadata as HiveMetadata<false>,
+      };
+    }
 
     const metadata = this.parseMetadata<P>(response);
 

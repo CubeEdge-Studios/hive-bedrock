@@ -1,4 +1,4 @@
-import type { APIRequestOptions } from "@/client/types.js";
+import type { APIRequestOptions } from "@/client/types/options.js";
 import type { Game, PlayerRank } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { CatalogueUnlockUppercaseType } from "@/shared/types/api/catalogue.js";

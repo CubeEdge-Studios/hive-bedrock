@@ -28,10 +28,3 @@ export type APIRequestOptions = {
    */
   timeout?: number;
 };
-
-export type APIResponse = {
-  status: number;
-  duration: number;
-  headers: Headers;
-  data: unknown;
-};
