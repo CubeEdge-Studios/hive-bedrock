@@ -10,14 +10,14 @@ import type {
   RawPet,
 } from "./inventory.js";
 
-/** Player Search */
+// Player Search
 export type RawPlayerSearchResult = {
   UUID: string;
   username: string;
   username_cc: string;
 };
 
-/** Player Information */
+// Player Information
 export type RawStatisticsMain = {
   UUID: string;
   xuid: number;

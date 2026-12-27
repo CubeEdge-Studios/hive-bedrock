@@ -9,7 +9,7 @@ import {
   transformPet,
 } from "./inventory.js";
 
-/** Player Search */
+// Player Search
 export function transformPlayerSearchResult(raw: RawPlayerSearchResult): PlayerSearchResult {
   return {
     uuid: raw.UUID,
@@ -18,7 +18,7 @@ export function transformPlayerSearchResult(raw: RawPlayerSearchResult): PlayerS
   };
 }
 
-/** Player Information */
+// Player Information
 export function transformPlayer(raw: RawStatisticsMain): Player {
   return {
     uuid: raw.UUID,

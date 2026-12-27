@@ -1,7 +1,7 @@
 import type { Game } from "@/shared/enums.js";
 import type { RawGameStatistics } from "./statistics.js";
 
-/** Player Activity */
+// Player Activity
 export type RawRoundPlayed<G extends Game = Game> = {
   time: number;
   type: "ROUND_PLAYED";

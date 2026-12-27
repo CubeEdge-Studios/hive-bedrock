@@ -1,6 +1,6 @@
 import type { RawGameRef, RawPagination } from "./common.js";
 
-/** Quests */
+// Quests
 export type RawQuestDto = {
   id: string;
   kind: string;
@@ -28,7 +28,7 @@ export type RawReward = {
   display?: string;
 };
 
-/** Player Quests */
+// Player Quests
 export type RawPlayerQuestsDto = {
   active: RawActive[];
   daily_limit: RawDailyLimit;

@@ -1,6 +1,6 @@
 import type { RawPlayerQuests, RawQuest } from "./api/quests.js";
 
-/** Quests */
+// Quests
 export type Quest = Omit<
   RawQuest,
   "progress" | "completed" | "start" | "end" | "parts" | "accepted_at"

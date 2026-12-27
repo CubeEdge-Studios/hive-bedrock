@@ -2,7 +2,7 @@ import type { Game } from "@/shared/enums.js";
 import type { RawPagination } from "./common.js";
 import type { RawGameStats } from "./statistics.js";
 
-/** Player Activity */
+// Player Activity
 export type RawActivityEventDto = ActivityEventDtoDetails &
   (RawActivityRoundPlayed | RawActivityCosmeticUnlocked);
 export type ActivityEventDtoDetails = {

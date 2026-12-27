@@ -1,6 +1,6 @@
 import type { Game } from "@/shared/enums.js";
 
-/** Quests */
+// Quests
 export type RawQuest = {
   uuid: string;
   multi: boolean;

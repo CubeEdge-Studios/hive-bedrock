@@ -5,7 +5,7 @@ import type { RawStatisticsMain } from "./players.js";
 
 export type RawGameStatistics<G extends Game> = StatisticsByGame<"played">[G];
 
-/** Player Statistics */
+// Player Statistics
 export type RawPlayerGameStatistics<G extends Game> = (G extends Game.ParkourWorlds
   ? RawGameStatistics<G>
   : RawGameStatistics<G> & { first_played: number }) & { UUID: string };
@@ -17,7 +17,7 @@ export type RawAllPlayerStatisticsWithPlayer = RawAllPlayerStatistics & {
   main: RawStatisticsMain | RawEmptyArray;
 };
 
-/** Leaderboards */
+// Leaderboards
 export type RawBaseLeaderboardEntry<G extends Game> = RawGameStatistics<G> & {
   index: number;
   human_index: number;

@@ -1,8 +1,8 @@
 import type { RawCatalogueItem, RawEditionDrop, RawEditionHolder } from "./api/catalogue.js";
 
-/** Costumes & Hub Titles */
+// Costumes & Hub Titles
 export type CatalogueItem = Omit<RawCatalogueItem, "UUID"> & { uuid: string };
 
-/** HotDrops */
+// HotDrops
 export type EditionHolder = Omit<RawEditionHolder, "UUID"> & { uuid: string };
 export type EditionDrop = Omit<RawEditionDrop, "UUID"> & { uuid: string };

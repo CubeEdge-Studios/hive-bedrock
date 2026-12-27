@@ -1,13 +1,13 @@
 import type { CatalogueUnlockUppercase } from "@/shared/types/api/catalogue.js";
 
-/** Costumes & Hub Titles */
+// Costumes & Hub Titles
 export type RawCatalogueItem = {
   UUID: string;
   display: string;
   unlock_data: CatalogueUnlockUppercase;
 };
 
-/** HotDrops */
+// HotDrops
 export type RawEditionHolder = {
   edition: number;
   UUID: string;

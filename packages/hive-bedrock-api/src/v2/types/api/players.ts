@@ -1,6 +1,6 @@
 import type { RawPagination } from "./common.js";
 
-/** Player Search */
+// Player Search
 export type RawPlayerSummaryDto = {
   id: string;
   username: string;
@@ -12,7 +12,7 @@ export type RawListResponsePlayerSummaryDto = {
   pagination: RawPagination;
 };
 
-/** Player Information */
+// Player Information
 export type RawPlayerProfileDto = {
   id: string;
   username: string;

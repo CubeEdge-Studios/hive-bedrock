@@ -4,7 +4,7 @@ import type { Player } from "./players.js";
 
 export type GameStatistics<G extends Game> = RawGameStatistics<G> & { game_id: G };
 
-/** Player Statistics */
+// Player Statistics
 export type PlayerGameStatistics<G extends Game> = (G extends Game.ParkourWorlds
   ? RawGameStatistics<G>
   : RawGameStatistics<G> & { first_played: string }) & { UUID: string; game_id: G };
@@ -17,7 +17,7 @@ export type AllPlayerStatisticsWithPlayer = AllPlayerStatistics & {
   main: Player;
 };
 
-/** Leaderboards */
+// Leaderboards
 export type BaseLeaderboardEntry<G extends Game> = GameStatistics<G> & {
   index: number;
   human_index: number;

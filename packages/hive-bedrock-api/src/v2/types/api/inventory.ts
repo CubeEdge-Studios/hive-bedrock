@@ -1,6 +1,6 @@
 import type { RawPagination, RawPlayerRef } from "./common.js";
 
-/** Player Cosmetics */
+// Player Cosmetics
 export type RawOwnedCosmeticDto = {
   id: string;
   type: string;
@@ -20,7 +20,7 @@ export type RawEdition = {
   total: number;
 };
 
-/** Player Entitlements */
+// Player Entitlements
 export type RawEntitlementDto = {
   id: string;
   type: string;
@@ -33,7 +33,7 @@ export type RawListResponseEntitlementDto = {
   pagination: RawPagination;
 };
 
-/** Player Wishlist */
+// Player Wishlist
 export type RawWisthlistEntryDto = {
   id: string;
   type: string;
@@ -48,7 +48,7 @@ export type RawListResponseWishlistEntryDto = {
   pagination: RawPagination;
 };
 
-/** HotDrops */
+// HotDrops
 export type RawEditionHolderDto = {
   number: number;
   player: RawPlayerRef;

@@ -16,7 +16,7 @@ import type {
 } from "../types/statistics.js";
 import { gameTransformers } from "./game-statistics.js";
 
-/** Player Statistics */
+// Player Statistics
 export function transformStatistics<G extends Game>(
   game: G,
   raw: Partial<RawGameStatistics<G>> | Partial<RawPlayerGameStatistics<G>> | RawEmptyArray,
@@ -46,7 +46,7 @@ export function transformPlayerGameStatistics<G extends Game>(
   return result as unknown as PlayerGameStatistics<G>;
 }
 
-/** Leaderboards */
+// Leaderboards
 export function transformBaseLeaderboardEntry<G extends Game>(
   game: G,
   raw: RawBaseLeaderboardEntry<G>,

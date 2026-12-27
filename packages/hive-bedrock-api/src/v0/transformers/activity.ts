@@ -4,7 +4,7 @@ import type { RawActivity, RawRoundPlayed } from "../types/api/activity.js";
 import type { RawGameStatistics } from "../types/api/statistics.js";
 import { gameTransformers } from "./game-statistics.js";
 
-/** Player Activity */
+// Player Activity
 export function transformActivity<G extends Game = Game>(raw: RawActivity<G>): Activity<G> {
   if (raw.type === "LOCKER")
     return {

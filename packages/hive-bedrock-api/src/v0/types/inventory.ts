@@ -13,7 +13,7 @@ import type {
   RawWishlistEntry,
 } from "./api/inventory.js";
 
-/** Player Cosmetics */
+// Player Cosmetics
 export type SimpleHubTitle = RawSimpleHubTitle;
 export type StatTrack = RawStatTrack;
 export type StatTrackHubTitle = RawStatTrackHubTitle;
@@ -27,7 +27,7 @@ export type Backbling = RawBackbling;
 export type Pet = RawPet & { icon: string };
 export type Mount = RawMount & { icon: string };
 
-/** Player Wishlist */
+// Player Wishlist
 export type WishlistEntry = Omit<RawWishlistEntry, "UUID" | "added"> & {
   uuid: string;
   added: string;

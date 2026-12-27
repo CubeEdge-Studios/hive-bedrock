@@ -18,7 +18,7 @@ import type {
 } from "../types/metadata.js";
 import { transformAvatar, transformCostume, transformHubTitle } from "./inventory.js";
 
-/** Game Maps */
+// Game Maps
 export function transformGameMap(raw: RawMapEntry): MapEntry {
   return {
     name: raw.name,
@@ -28,7 +28,7 @@ export function transformGameMap(raw: RawMapEntry): MapEntry {
   };
 }
 
-/** Game Metadata */
+// Game Metadata
 export function transformGameMetadata(raw: RawGameMeta): GameMeta {
   return {
     name: raw.name,
@@ -96,7 +96,7 @@ export function transformLevelUnlockType(raw: RawLevelUnlockType): LevelUnlockTy
   };
 }
 
-/** Global Statistics */
+// Global Statistics
 export function transformGlobalStatistics(raw: RawGlobalStatistics): GlobalStatistics {
   return {
     unique_players: {
@@ -108,7 +108,7 @@ export function transformGlobalStatistics(raw: RawGlobalStatistics): GlobalStati
   };
 }
 
-/** Available Leaderboard Months */
+// Available Leaderboard Months
 export function transformAvailableMonth(raw: RawAvailableMonth): AvailableMonth {
   return {
     month: raw.month,

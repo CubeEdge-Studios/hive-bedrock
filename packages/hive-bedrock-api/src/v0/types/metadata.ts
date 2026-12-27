@@ -7,10 +7,10 @@ import type {
 } from "./api/metadata.js";
 import type { Avatar, Costume, HubTitle } from "./inventory.js";
 
-/** Game Maps */
+// Game Maps
 export type MapEntry = RawMapEntry;
 
-/** Game Metadata */
+// Game Metadata
 export type LevelUnlock =
   | (Omit<Extract<RawLevelUnlock, { global: true }>, "globalCosmetic"> & {
       globalCosmetic: LevelUnlockGlobalCosmetic | null;
@@ -28,10 +28,10 @@ export type GameMeta = Omit<RawGameMeta, "levelUnlocks" | "levelUnlockTypes"> & 
   levelUnlockTypes: { [type: string]: LevelUnlockType };
 };
 
-/** Global Statistics */
+// Global Statistics
 export type GlobalStatistics = RawGlobalStatistics;
 
-/** Available Leaderboard Months */
+// Available Leaderboard Months
 export type AvailableMonth = {
   month: string;
   year: string;

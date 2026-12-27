@@ -5,12 +5,12 @@ import type { CatalogueUnlockUppercaseType } from "@/shared/types/api/catalogue.
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { transformActivity } from "./transformers/activity.js";
-import { transformCatalogueItem } from "./transformers/catalogue.js";
 import {
+  transformCatalogueItem,
   transformEditionDrop,
   transformEditionHolder,
-  transformWishlistEntry,
-} from "./transformers/inventory.js";
+} from "./transformers/catalogue.js";
+import { transformWishlistEntry } from "./transformers/inventory.js";
 import {
   transformAvailableMonth,
   transformGameMap,

@@ -1,4 +1,4 @@
-/** Error Types */
+// Error Types
 export type RawEmptyArray = [];
 
 export type RawValidationError = {

@@ -5,7 +5,7 @@ export type RawDiscovery = {
   links: Record<string, string>;
 };
 
-/** Game Maps */
+// Game Maps
 export type RawMapDto = {
   id: string;
   game_id: string;
@@ -19,7 +19,7 @@ export type RawListResponseMapDto = {
   pagination: RawPagination;
 };
 
-/** Game Metadata */
+// Game Metadata
 export type RawGameDto = {
   id: string;
   name: string;
@@ -46,7 +46,7 @@ export type RawStatSchemaEntry = {
   type: string; // parkour returns type 'object' along with other broken statistics
 };
 
-/** Game Progression */
+// Game Progression
 export type RawProgressionDto = {
   game_id: string;
   max_level: number;
@@ -82,7 +82,7 @@ export type RawRewardGlobalCosmetic = {
   name?: string;
 };
 
-/** Global Statistics */
+// Global Statistics
 export type RawEnvelopeNetworkStatisticsDto = {
   data: RawNetworkStatisticsDto;
   meta: RawMeta;

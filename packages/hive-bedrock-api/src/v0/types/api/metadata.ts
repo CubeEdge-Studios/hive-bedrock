@@ -2,7 +2,7 @@ import type { Game } from "@/shared/enums.js";
 import type { RawEmptyArray } from "./common.js";
 import type { RawAvatar, RawCostume, RawHubTitle } from "./inventory.js";
 
-/** Game Maps */
+// Game Maps
 export type RawMapEntry = {
   name: string;
   season: string;
@@ -10,7 +10,7 @@ export type RawMapEntry = {
   image: string;
 };
 
-/** Game Metadata */
+// Game Metadata
 export type RawLevelUnlock = {
   name: string;
   icon: string | null;
@@ -40,14 +40,14 @@ export type RawGameMeta = {
   levelUnlockTypes: { [type: string]: RawLevelUnlockType } | RawEmptyArray;
 };
 
-/** Global Statistics */
+// Global Statistics
 export type RawGlobalStatistics = {
   unique_players: {
     global: number;
   } & Omit<{ [G in Game]: number }, Game.ParkourWorlds>;
 };
 
-/** Available Leaderboard Months */
+// Available Leaderboard Months
 export type RawAvailableMonth = {
   month: string;
   year: string;

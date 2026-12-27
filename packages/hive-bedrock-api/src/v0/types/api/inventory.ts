@@ -1,6 +1,6 @@
 import type { Game } from "@/shared/enums.js";
 
-/** Player Cosmetics */
+// Player Cosmetics
 export type RawSimpleHubTitle = {
   display: string;
 };
@@ -63,7 +63,7 @@ export type RawMount = {
   render: string | null;
 };
 
-/** Player Wishlist */
+// Player Wishlist
 export type RawWishlistEntry = {
   UUID: string;
   added: number;

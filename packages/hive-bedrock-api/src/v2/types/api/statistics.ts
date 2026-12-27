@@ -4,7 +4,7 @@ import type { RawPagination, RawPlayerRef } from "./common.js";
 
 export type RawGameStats<G extends Game> = StatisticsByGame<"matches_played">[G];
 
-/** Player Statistics */
+// Player Statistics
 export type RawPlayerStatisticsDto<G extends Game = Game> = {
   player_id: string;
   game_id: G;
@@ -16,7 +16,7 @@ export type RawListResponsePlayerStatisticsDto = {
   pagination: RawPagination;
 };
 
-/** Leaderboards */
+// Leaderboards
 export type RawLeaderboardDto = {
   id: string;
   game_id: string;
