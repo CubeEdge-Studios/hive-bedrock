@@ -9,7 +9,7 @@ import type { GameStatistics } from "./statistics.js";
 
 // Player Activity
 export type ActivityEventDto = ActivityEventDtoDetails &
-  (ActivityRoundPlayed | AcitivytCosmeticUnlocked);
+  (ActivityRoundPlayed | ActivityCosmeticUnlocked);
 
 export type ActivityEventDtoDetails = RawActivityEventDtoDetails;
 
@@ -22,6 +22,6 @@ export type ActivityRoundPlayed<G extends Game = Game> = Omit<
   };
 };
 
-export type AcitivytCosmeticUnlocked = RawActivityCosmeticUnlocked;
+export type ActivityCosmeticUnlocked = RawActivityCosmeticUnlocked;
 
 export type ActivityMeta = RawActivityMeta;
