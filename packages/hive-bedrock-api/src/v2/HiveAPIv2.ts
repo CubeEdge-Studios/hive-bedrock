@@ -25,14 +25,14 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   }
 
   // Players
-  async searchPlayersByPartial(
+  async searchPlayers(
     partialUsername: string,
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<unknown> {
     throw new Error("Method not implemented.");
   }
-  async searchPlayersByUUID(
-    uuid: string,
+  async findPlayer(
+    username: string,
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<unknown> {
     throw new Error("Method not implemented.");
