@@ -1,4 +1,4 @@
-import type { RawPagination, RawPlayerRef } from "./common.js";
+import type { RawPagination } from "./common.js";
 
 // Player Cosmetics
 export type RawOwnedCosmeticDto = {
@@ -46,32 +46,4 @@ export type RawWisthlistEntryDto = {
 export type RawListResponseWishlistEntryDto = {
   data: RawWisthlistEntryDto[];
   pagination: RawPagination;
-};
-
-// HotDrops
-export type RawEditionHolderDto = {
-  number: number;
-  player: RawPlayerRef;
-};
-export type RawListResponseEditionHolderDto = {
-  data: RawEditionHolderDto[];
-  pagination: RawPagination;
-};
-
-export type RawEditionDropDto = {
-  id: string;
-  display_name: string;
-  type: string;
-  total: number;
-  windows: RawWindow[];
-};
-export type RawListResponseEditionDropDto = {
-  data: RawEditionDropDto[];
-  pagination: RawPagination;
-};
-
-export type RawWindow = {
-  starts_at: string;
-  ends_at: string;
-  stock: number;
 };

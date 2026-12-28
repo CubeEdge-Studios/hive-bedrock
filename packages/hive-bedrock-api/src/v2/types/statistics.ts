@@ -1,0 +1,22 @@
+import type { Game } from "@/shared/enums.js";
+import type { RawGameStatistics, RawLeaderboardDto } from "./api/statistics.js";
+import type { PlayerRef } from "./common.js";
+
+export type GameStatistics<G extends Game> = RawGameStatistics<G>;
+
+// Player Statistics
+export type PlayerStatisticsDto<G extends Game = Game> = {
+  player_id: string;
+  game_id: G;
+  first_played_at: string | null;
+  statistics: GameStatistics<G>;
+};
+
+// Leaderboards
+export type LeaderboardDto = RawLeaderboardDto;
+
+export type LeaderboardEntryDto<G extends Game = Game> = {
+  rank: number;
+  player: PlayerRef;
+  statistics: GameStatistics<G>;
+};

@@ -2,14 +2,14 @@ import type { Game } from "@/shared/enums.js";
 import type { StatisticsByGame } from "@/shared/types/api/statistics.js";
 import type { RawPagination, RawPlayerRef } from "./common.js";
 
-export type RawGameStats<G extends Game> = StatisticsByGame<"matches_played">[G];
+export type RawGameStatistics<G extends Game> = StatisticsByGame<"matches_played">[G];
 
 // Player Statistics
 export type RawPlayerStatisticsDto<G extends Game = Game> = {
   player_id: string;
   game_id: G;
   first_played_at: string | null;
-  statistics: RawGameStats<G>;
+  statistics: RawGameStatistics<G>;
 };
 export type RawListResponsePlayerStatisticsDto = {
   data: RawPlayerStatisticsDto<Game>[];
@@ -38,7 +38,7 @@ export type RawListResponseLeaderboardDto = {
 export type RawLeaderboardEntryDto<G extends Game = Game> = {
   rank: number;
   player: RawPlayerRef;
-  statistics: RawGameStats<G>;
+  statistics: RawGameStatistics<G>;
 };
 export type RawListResponseLeaderboardEntryDto<G extends Game = Game> = {
   data: RawLeaderboardEntryDto<G>[];

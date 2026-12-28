@@ -1,11 +1,11 @@
 import type { Game } from "@/shared/enums.js";
 import type { RawPagination } from "./common.js";
-import type { RawGameStats } from "./statistics.js";
+import type { RawGameStatistics } from "./statistics.js";
 
 // Player Activity
-export type RawActivityEventDto = ActivityEventDtoDetails &
+export type RawActivityEventDto = RawActivityEventDtoDetails &
   (RawActivityRoundPlayed | RawActivityCosmeticUnlocked);
-export type ActivityEventDtoDetails = {
+export type RawActivityEventDtoDetails = {
   id: string;
   occurred_at: string;
 };
@@ -14,7 +14,7 @@ export type RawActivityRoundPlayed<G extends Game = Game> = {
   game_id: G;
   details: {
     victory: boolean;
-    changeset: Partial<RawGameStats<G>>;
+    changeset: Partial<RawGameStatistics<G>>;
   };
 };
 export type RawActivityCosmeticUnlocked = {
