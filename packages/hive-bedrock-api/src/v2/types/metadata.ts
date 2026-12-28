@@ -8,6 +8,7 @@ import type {
   RawMeta,
   RawPrestige,
   RawProgressionDto,
+  RawRewardGlobalCosmetic,
   RawRewardType,
   RawStatSchemaEntry,
 } from "./api/metadata.js";
@@ -44,7 +45,7 @@ export type LevelReward =
       globalCosmetic: RewardGlobalCosmetic | null;
     })
   | Extract<RawLevelReward, { global: false }>;
-export type RewardGlobalCosmetic = RawRewardType;
+export type RewardGlobalCosmetic = RawRewardGlobalCosmetic;
 
 // Global Statistics
 export type GlobalStatistics = {

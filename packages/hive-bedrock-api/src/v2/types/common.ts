@@ -7,5 +7,5 @@ export type GameRef<G extends Game = Game> = {
 
 export type PlayerRef = {
   id: string;
-  username: string;
+  username: string | null;
 };
