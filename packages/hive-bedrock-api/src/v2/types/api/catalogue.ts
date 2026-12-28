@@ -12,8 +12,8 @@ export type RawCosmeticDto = {
   store_offer?: RawStoreOffer;
 };
 export type RawListResponseCosmeticDto = {
-  data?: RawCosmeticDto[];
-  pagination?: RawPagination;
+  data: RawCosmeticDto[];
+  pagination: RawPagination;
 };
 
 export type RawStoreOffer = {

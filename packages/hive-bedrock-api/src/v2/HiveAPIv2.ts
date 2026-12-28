@@ -2,6 +2,58 @@ import type { APIRequestOptions } from "@/client/types/options.js";
 import type { Game } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
+import type { HiveResponse } from "@/shared/types/response.js";
+import type { ActivityEventDto } from "./types/activity.js";
+import type { RawActivityResponse } from "./types/api/activity.js";
+import type {
+  RawCosmeticDto,
+  RawListResponseCosmeticDto,
+  RawListResponseEditionDropDto,
+  RawListResponseEditionHolderDto,
+} from "./types/api/catalogue.js";
+import type {
+  RawListResponseEntitlementDto,
+  RawListResponseOwnedCosmeticDto,
+  RawListResponseWishlistEntryDto,
+} from "./types/api/inventory.js";
+import type {
+  RawDiscovery,
+  RawEnvelopeNetworkStatisticsDto,
+  RawGameDto,
+  RawListResponseGameDto,
+  RawListResponseMapDto,
+  RawProgressionDto,
+} from "./types/api/metadata.js";
+import type { RawListResponsePlayerSummaryDto, RawPlayerProfileDto } from "./types/api/players.js";
+import type {
+  RawListResponseCompletedQuestDto,
+  RawListResponseQuestDto,
+  RawPlayerQuestsDto,
+  RawQuestDto,
+} from "./types/api/quests.js";
+import type {
+  RawLeaderboardDto,
+  RawLeaderboardEntryDto,
+  RawListResponseLeaderboardDto,
+  RawListResponseLeaderboardEntryDto,
+  RawListResponsePlayerStatisticsDto,
+} from "./types/api/statistics.js";
+import type { CosmeticDto, EditionDropDto, EditionHolderDto } from "./types/catalogue.js";
+import type { EntitlementDto, OwnedCosmeticDto, WishlistEntryDto } from "./types/inventory.js";
+import type {
+  Discovery,
+  GameDto,
+  MapDto,
+  NetworkStatisticsDto,
+  ProgressionDto,
+} from "./types/metadata.js";
+import type { PlayerProfileDto, PlayerSummaryDto } from "./types/players.js";
+import type { CompletedQuestDto, PlayerQuestsDto, QuestDto } from "./types/quests.js";
+import type {
+  LeaderboardDto,
+  LeaderboardEntryDto,
+  PlayerStatisticsDto,
+} from "./types/statistics.js";
 
 export type HiveAPIv2Options = BaseHiveAPIOptions & {};
 
@@ -20,7 +72,12 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   }
 
   // Discovery
-  async getDiscovery(options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getDiscovery(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<Discovery>> {
+    const response = await this.request<RawDiscovery>(`/v2`, options?.requestOptions ?? {});
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
@@ -28,27 +85,51 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   async searchPlayers(
     partialUsername: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<PlayerSummaryDto[]>> {
+    const response = await this.request<RawListResponsePlayerSummaryDto>(
+      `/v2/players?username_prefix=${encodeURIComponent(partialUsername)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
   async findPlayer(
     username: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<PlayerSummaryDto>> {
+    const response = await this.request<RawListResponsePlayerSummaryDto>(
+      `/v2/players?username=${encodeURIComponent(username)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getPlayer(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<PlayerProfileDto>> {
+    const response = await this.request<RawPlayerProfileDto>(
+      `/v2/players/${encodeURIComponent(uuid)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getPlayerStatistics(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<PlayerStatisticsDto<Game>[]>> {
+    const response = await this.request<RawListResponsePlayerStatisticsDto>(
+      `/v2/players/${encodeURIComponent(uuid)}/statistics`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
@@ -56,80 +137,156 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     uuid: string,
     game: Game,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<PlayerStatisticsDto<Game>>> {
+    const response = await this.request<RawListResponsePlayerStatisticsDto>(
+      `/v2/players/${encodeURIComponent(uuid)}/statistics/${encodeURIComponent(game)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getPlayerWishlist(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<WishlistEntryDto>> {
+    const response = await this.request<RawListResponseWishlistEntryDto>(
+      `/v2/players/${encodeURIComponent(uuid)}/wishlist`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getPlayerQuests(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<PlayerQuestsDto>> {
+    const response = await this.request<RawPlayerQuestsDto>(
+      `/v2/players/${encodeURIComponent(uuid)}/quests`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getCompletedPlayerQuests(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<CompletedQuestDto[]>> {
+    const response = await this.request<RawListResponseCompletedQuestDto>(
+      `/v2/players/${encodeURIComponent(uuid)}/quests/completed`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getPlayerEntitlements(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<EntitlementDto[]>> {
+    const response = await this.request<RawListResponseEntitlementDto>(
+      `/v2/players/${encodeURIComponent(uuid)}/entitlements`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getPlayerCosmetics(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<OwnedCosmeticDto[]>> {
+    const response = await this.request<RawListResponseOwnedCosmeticDto>(
+      `/v2/players/${encodeURIComponent(uuid)}/cosmetics`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getPlayerActivity(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<ActivityEventDto[]>> {
+    const response = await this.request<RawActivityResponse>(
+      `/v2/players/${encodeURIComponent(uuid)}/activity`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   // Quests
-  async getQuestBoard(options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getQuestBoard(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<QuestDto>> {
+    const response = await this.request<RawListResponseQuestDto>(
+      `/v2/quests`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getQuestById(
     questId: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<QuestDto>> {
+    const response = await this.request<RawQuestDto>(
+      `/v2/quests/${encodeURIComponent(questId)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   // Leaderboards
-  async getLeaderboards(options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getLeaderboards(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<LeaderboardDto[]>> {
+    const response = await this.request<RawListResponseLeaderboardDto>(
+      `/v2/leaderboards`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getLeaderboard(
     leaderboardId: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<LeaderboardDto>> {
+    const response = await this.request<RawLeaderboardDto>(
+      `/v2/leaderboards/${encodeURIComponent(leaderboardId)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getLeaderboardEntries(
     leaderboardId: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<LeaderboardEntryDto[]>> {
+    const response = await this.request<RawListResponseLeaderboardEntryDto>(
+      `/v2/leaderboards/${encodeURIComponent(leaderboardId)}/entries`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
@@ -137,58 +294,129 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     leaderboardId: string,
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<LeaderboardEntryDto>> {
+    const response = await this.request<RawLeaderboardEntryDto>(
+      `/v2/leaderboards/${encodeURIComponent(leaderboardId)}/entries/${encodeURIComponent(uuid)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   // Games
-  async getGames(options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getGames(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<GameDto[]>> {
+    const response = await this.request<RawListResponseGameDto>(
+      `/v2/games`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
-  async getGame(gameId: Game, options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getGame(
+    gameId: Game,
+    options?: { requestOptions?: APIRequestOptions },
+  ): Promise<HiveResponse<GameDto>> {
+    const response = await this.request<RawGameDto>(
+      `/v2/games/${encodeURIComponent(gameId)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getGameProgression(
     gameId: Game,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<ProgressionDto>> {
+    const response = await this.request<RawProgressionDto>(
+      `/v2/games/${encodeURIComponent(gameId)}/progression`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getGameMaps(
     gameId: Game,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<MapDto[]>> {
+    const response = await this.request<RawListResponseMapDto>(
+      `/v2/games/${encodeURIComponent(gameId)}/progression`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   // Network
-  async getNetworkStatistics(options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getNetworkStatistics(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<NetworkStatisticsDto>> {
+    const response = await this.request<RawEnvelopeNetworkStatisticsDto>(
+      `/v2/network/statistics`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   // Cosmetics
-  async getCosmetics(options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getCosmetics(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<CosmeticDto[]>> {
+    const response = await this.request<RawListResponseCosmeticDto>(
+      `/v2/cosmetics`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getCosmeticById(
     cosmeticId: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<CosmeticDto>> {
+    const response = await this.request<RawCosmeticDto>(
+      `/v2/cosmetics/${encodeURIComponent(cosmeticId)}`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
   async getCosmeticEditions(
     cosmeticId: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<unknown> {
+  ): Promise<HiveResponse<EditionHolderDto[]>> {
+    const response = await this.request<RawListResponseEditionHolderDto>(
+      `/v2/cosmetics/${encodeURIComponent(cosmeticId)}/editions`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 
-  async getEditionDrops(options?: { requestOptions?: APIRequestOptions }): Promise<unknown> {
+  async getEditionDrops(options?: {
+    requestOptions?: APIRequestOptions;
+  }): Promise<HiveResponse<EditionDropDto>> {
+    const response = await this.request<RawListResponseEditionDropDto>(
+      `/v2/cosmetics/editions`,
+      options?.requestOptions ?? {},
+    );
+    if (response.error) return response;
+
     throw new Error("Method not implemented.");
   }
 }

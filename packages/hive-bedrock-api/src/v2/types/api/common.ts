@@ -15,5 +15,5 @@ export type RawGameRef<G extends Game = Game> = {
 
 export type RawPlayerRef = {
   id: string;
-  username: string;
+  username?: string;
 };
