@@ -14,7 +14,13 @@ export class APIClient {
 
   async request(endpoint: string, options: APIRequestOptions): Promise<APIResponse> {
     const url = new URL(endpoint, this.baseUrl);
-    const searchParams = new URLSearchParams(options.searchParams as Record<string, string>);
+    const searchParams = new URLSearchParams(
+      Object.fromEntries(
+        Object.entries(options.searchParams ?? {})
+          .filter(([_, value]) => value !== undefined)
+          .map(([key, value]) => [key, String(value)]),
+      ),
+    );
     url.search = searchParams.toString();
 
     const controller = new AbortController();
@@ -29,6 +35,8 @@ export class APIClient {
     new Headers(options.headers).forEach((value, key) => {
       headers.set(key, value);
     });
+
+    console.debug(url);
 
     const signal = options.requestInit?.signal
       ? AbortSignal.any([options.requestInit.signal, controller.signal])
