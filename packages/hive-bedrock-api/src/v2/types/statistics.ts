@@ -2,7 +2,13 @@ import type { Game } from "@/shared/enums.js";
 import type { RawGameStatistics, RawLeaderboardDto } from "./api/statistics.js";
 import type { PlayerRef } from "./common.js";
 
-export type GameStatistics<G extends Game> = RawGameStatistics<G> & { game_id: G };
+// Statistics
+export type GameStatisticsByGame = {
+  [G in Game]: RawGameStatistics<G> & {
+    game_id: G;
+  };
+};
+export type GameStatistics<G extends Game> = GameStatisticsByGame[G];
 
 // Player Statistics
 export type PlayerStatisticsDto<G extends Game = Game> = {

@@ -1,13 +1,8 @@
 import type { parkourWorldCourses } from "@/shared/parkours.js";
 import { Game } from "../../enums.js";
 
-export type PlayedKey = "played" | "matches_played";
-type PlayedStatistics<K extends PlayedKey> = {
-  [P in K]: number;
-};
-
-export type StatisticsByGame<K extends PlayedKey> = {
-  [Game.HideAndSeek]: PlayedStatistics<K> & {
+export type BaseGameStatisticsByGame = {
+  [Game.HideAndSeek]: {
     xp: number;
     victories: number;
     deaths: number;
@@ -15,7 +10,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     seeker_kills: number;
     taunts: number;
   };
-  [Game.DeathRun]: PlayedStatistics<K> & {
+  [Game.DeathRun]: {
     xp: number;
     victories: number;
     deaths: number;
@@ -23,7 +18,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     activated: number;
     kills: number;
   };
-  [Game.TreasureWars]: PlayedStatistics<K> & {
+  [Game.TreasureWars]: {
     xp: number;
     victories: number;
     final_kills: number;
@@ -32,7 +27,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     deaths: number;
     prestige: number;
   };
-  [Game.MurderMystery]: PlayedStatistics<K> & {
+  [Game.MurderMystery]: {
     xp: number;
     victories: number;
     deaths: number;
@@ -42,7 +37,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     prestige: number;
     bux: number;
   };
-  [Game.SurvivalGames]: PlayedStatistics<K> & {
+  [Game.SurvivalGames]: {
     xp: number;
     victories: number;
     crates: number;
@@ -54,7 +49,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     launchpads_used: number;
     flares_used: number;
   };
-  [Game.SkyWars]: PlayedStatistics<K> & {
+  [Game.SkyWars]: {
     xp: number;
     victories: number;
     kills: number;
@@ -65,7 +60,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     final_kills: number;
     prestige: number;
   };
-  [Game.CaptureTheFlag]: PlayedStatistics<K> & {
+  [Game.CaptureTheFlag]: {
     xp: number;
     victories: number;
     assists: number;
@@ -74,7 +69,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     kills: number;
     flags_returned: number;
   };
-  [Game.BlockDrop]: PlayedStatistics<K> & {
+  [Game.BlockDrop]: {
     xp: number;
     victories: number;
     blocks_destroyed: number;
@@ -82,7 +77,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     vaults_used: number;
     deaths: number;
   };
-  [Game.GroundWars]: PlayedStatistics<K> & {
+  [Game.GroundWars]: {
     xp: number;
     victories: number;
     blocks_destroyed: number;
@@ -91,7 +86,7 @@ export type StatisticsByGame<K extends PlayedKey> = {
     projectiles_fired: number;
     kills: number;
   };
-  [Game.BuildBattle]: PlayedStatistics<K> & {
+  [Game.BuildBattle]: {
     xp: number;
     victories: number;
     rating_good_received: number;
@@ -100,27 +95,27 @@ export type StatisticsByGame<K extends PlayedKey> = {
     rating_okay_received: number;
     rating_great_received: number;
   };
-  [Game.BlockParty]: PlayedStatistics<K> & {
+  [Game.BlockParty]: {
     xp: number;
     victories: number;
     powerups_collected: number;
     rounds_survived: number;
   };
-  [Game.TheBridge]: PlayedStatistics<K> & {
+  [Game.TheBridge]: {
     xp: number;
     deaths: number;
     goals: number;
     kills: number;
     victories: number;
   };
-  [Game.Gravity]: PlayedStatistics<K> & {
+  [Game.Gravity]: {
     xp: number;
     victories: number;
     deaths: number;
     maps_completed: number;
     maps_completed_without_dying: number;
   };
-  [Game.BedWars]: PlayedStatistics<K> & {
+  [Game.BedWars]: {
     xp: number;
     victories: number;
     final_kills: number;
@@ -129,14 +124,14 @@ export type StatisticsByGame<K extends PlayedKey> = {
     deaths: number;
     prestige: number;
   };
-  [Game.SkyWarsClassic]: PlayedStatistics<K> & {
+  [Game.SkyWarsClassic]: {
     xp: number;
     victories: number;
     kills: number;
     deaths: number;
     selected_kit: string;
   };
-  [Game.SkyWarsKits]: PlayedStatistics<K> & {
+  [Game.SkyWarsKits]: {
     xp: number;
     victories: number;
     kills: number;
@@ -148,10 +143,10 @@ export type StatisticsByGame<K extends PlayedKey> = {
   };
   [Game.ParkourWorlds]: {
     parkours: {
-      Volcano: ParkourWorld<(typeof parkourWorldCourses)["Volcano"][number]>;
-      Rooftops: ParkourWorld<(typeof parkourWorldCourses)["Rooftops"][number]>;
-      City: ParkourWorld<(typeof parkourWorldCourses)["City"][number]>;
-      Jungle: ParkourWorld<(typeof parkourWorldCourses)["Jungle"][number]>;
+      Volcano: ParkourWorld<(typeof parkourWorldCourses)["Volcano"][number]> | null;
+      Rooftops: ParkourWorld<(typeof parkourWorldCourses)["Rooftops"][number]> | null;
+      City: ParkourWorld<(typeof parkourWorldCourses)["City"][number]> | null;
+      Jungle: ParkourWorld<(typeof parkourWorldCourses)["Jungle"][number]> | null;
 
       total_stars: number;
     };
@@ -172,7 +167,7 @@ export type ParkourWorld<K extends string> = {
   parkour_stars: number;
 };
 
-export type TheBridgeSoloStatistics = {
+export type BridgeSoloStatistics = {
   m_solo_deaths: number;
   m_solo_goals: number;
   m_solo_kills: number;

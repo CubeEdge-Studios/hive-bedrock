@@ -1,5 +1,3 @@
-// Player Statistics
-
 import type { Game } from "@/shared/enums.js";
 import type {
   RawGameStatistics,
@@ -19,23 +17,19 @@ import { gameTransformers } from "./game-statistics.js";
 export function transformStatistics<G extends Game>(
   game: G,
   raw: Partial<RawGameStatistics<G>>,
-): GameStatistics<G> | null {
-  if (!raw) return null;
+): GameStatistics<G> {
   return gameTransformers[game](raw as RawGameStatistics<G>);
 }
 
 // Player Statistics
 export function transformPlayerStatisticsDto<G extends Game>(
   raw: RawPlayerStatisticsDto<G>,
-): PlayerStatisticsDto<G> | null {
-  const transformed = transformStatistics(raw.game_id, raw.statistics);
-  if (!transformed) return null;
-
+): PlayerStatisticsDto<G> {
   return {
     player_id: raw.player_id,
     game_id: raw.game_id,
     first_played_at: raw.first_played_at,
-    statistics: transformed,
+    statistics: transformStatistics(raw.game_id, raw.statistics),
   };
 }
 
@@ -59,13 +53,10 @@ export function transformLeaderboardDto(raw: RawLeaderboardDto): LeaderboardDto 
 export function transformLeaderboardEntryDto<G extends Game>(
   game_id: G,
   raw: RawLeaderboardEntryDto<G>,
-): LeaderboardEntryDto<G> | null {
-  const transformed = transformStatistics(game_id, raw.statistics);
-  if (!transformed) return null;
-
+): LeaderboardEntryDto<G> {
   return {
     rank: raw.rank,
     player: transformPlayerRef(raw.player),
-    statistics: transformed,
+    statistics: transformStatistics(game_id, raw.statistics),
   };
 }

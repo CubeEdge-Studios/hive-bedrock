@@ -44,6 +44,7 @@ import type {
   RawListResponseLeaderboardDto,
   RawListResponseLeaderboardEntryDto,
   RawListResponsePlayerStatisticsDto,
+  RawPlayerStatisticsDto,
 } from "./types/api/statistics.js";
 import type { CosmeticDto, EditionDropDto, EditionHolderDto } from "./types/catalogue.js";
 import type { EntitlementDto, OwnedCosmeticDto, WishlistEntryDto } from "./types/inventory.js";
@@ -187,13 +188,18 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     game: G,
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<PlayerStatisticsDto<G>>> {
-    const response = await this.request<RawListResponsePlayerStatisticsDto>(
+    const response = await this.request<RawPlayerStatisticsDto<G>>(
       `/v2/players/${encodeURIComponent(uuid)}/statistics/${game}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    const data = transformPlayerStatisticsDto(response.data);
+
+    return {
+      ...response,
+      data: transformPlayerStatisticsDto(response.data)!,
+    };
   }
 
   async getPlayerWishlist(

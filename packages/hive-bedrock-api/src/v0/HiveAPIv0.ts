@@ -40,7 +40,6 @@ import type { RawPlayerSearchResult } from "./types/api/players.js";
 import type { RawPlayerQuests, RawQuest } from "./types/api/quests.js";
 import type {
   RawAllPlayerMonthlyEntry,
-  RawAllPlayerStatistics,
   RawAllPlayerStatisticsWithPlayer,
   RawBaseLeaderboardEntry,
   RawLeaderboard,
@@ -370,7 +369,9 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     const statistics = Object.fromEntries(
       Object.entries(response.data).map(([game, stats]) => [
         game,
-        transformBaseLeaderboardEntry(game as Game, stats as RawBaseLeaderboardEntry<Game>),
+        stats && !Array.isArray(stats) && stats.index !== 2147483646
+          ? transformBaseLeaderboardEntry(game as Game, stats as RawBaseLeaderboardEntry<Game>)
+          : null,
       ]),
     ) as AllPlayerMonthlyEntry;
 
@@ -587,7 +588,10 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     );
     if (response.error) return response;
 
-    const statistics = transformPlayerGameStatistics(game, response.data);
+    const statistics =
+      response.data && !Array.isArray(response.data)
+        ? transformPlayerGameStatistics(game, response.data)
+        : null;
     return {
       ...response,
       data: statistics,
@@ -617,7 +621,9 @@ export default class HiveAPIv0 extends BaseHiveAPI {
         .filter(([key]) => key !== "main")
         .map(([game, stats]) => [
           game,
-          transformPlayerGameStatistics(game as Game, stats as RawAllPlayerStatistics[Game]),
+          stats && !Array.isArray(stats)
+            ? transformPlayerGameStatistics(game as Game, stats as RawPlayerGameStatistics<Game>)
+            : null,
         ]),
     ) as AllPlayerStatistics;
 

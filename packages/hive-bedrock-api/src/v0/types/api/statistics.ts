@@ -1,9 +1,16 @@
 import type { Game } from "@/shared/enums.js";
-import type { StatisticsByGame } from "@/shared/types/api/statistics.js";
+import type { BaseGameStatisticsByGame } from "@/shared/types/api/statistics.js";
 import type { RawEmptyArray } from "./common.js";
 import type { RawStatisticsMain } from "./players.js";
 
-export type RawGameStatistics<G extends Game> = StatisticsByGame<"played">[G];
+// Statistics
+export type RawGameStatisticsByGame = {
+  [G in Exclude<Game, Game.ParkourWorlds>]: BaseGameStatisticsByGame[G] & { played: number };
+} & {
+  [Game.ParkourWorlds]: BaseGameStatisticsByGame[Game.ParkourWorlds];
+};
+
+export type RawGameStatistics<G extends Game> = RawGameStatisticsByGame[G];
 
 // Player Statistics
 export type RawPlayerGameStatistics<G extends Game> = (G extends Game.ParkourWorlds
