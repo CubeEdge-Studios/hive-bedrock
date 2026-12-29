@@ -10,7 +10,11 @@ import {
   transformOwnedCosmeticDto,
   transformWishlistEntryDto,
 } from "./transformers/inventory.js";
-import { transformGameDto, transfromDiscovery } from "./transformers/metadata.js";
+import {
+  transformGameDto,
+  transformProgressionDto,
+  transfromDiscovery,
+} from "./transformers/metadata.js";
 import {
   transformPlayerProfileDto,
   transformPlayerSearchSummaryDto,
@@ -542,7 +546,10 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: transformProgressionDto(response.data),
+    };
   }
 
   async getGameMaps(
