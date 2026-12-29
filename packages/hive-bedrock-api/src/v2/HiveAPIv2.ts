@@ -4,6 +4,7 @@ import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { normalizeParam } from "@/shared/util.js";
+import { transformWishlistEntryDto } from "./transformers/inventory.js";
 import { transfromDiscovery } from "./transformers/metadata.js";
 import {
   transformPlayerProfileDto,
@@ -203,14 +204,17 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   async getPlayerWishlist(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<WishlistEntryDto>> {
+  ): Promise<HiveResponse<WishlistEntryDto[]>> {
     const response = await this.request<RawListResponseWishlistEntryDto>(
       `/v2/players/${encodeURIComponent(uuid)}/wishlist`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformWishlistEntryDto),
+    };
   }
 
   async getPlayerQuests(
