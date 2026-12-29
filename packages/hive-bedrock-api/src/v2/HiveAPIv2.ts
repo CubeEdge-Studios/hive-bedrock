@@ -623,7 +623,10 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: transformCosmeticDto(response.data),
+    };
   }
 
   async getCosmeticEditions(
