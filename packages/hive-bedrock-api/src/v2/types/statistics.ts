@@ -11,6 +11,9 @@ export type PlayerStatisticsDto<G extends Game = Game> = {
   first_played_at: string | null;
   statistics: GameStatistics<G>;
 };
+export type AnyPlayerStatisticsDto = {
+  [G in Game]: PlayerStatisticsDto<G>;
+}[Game];
 
 // Leaderboards
 export type LeaderboardDto = RawLeaderboardDto;

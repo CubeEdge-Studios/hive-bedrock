@@ -9,6 +9,7 @@ import {
   transformPlayerProfileDto,
   transformPlayerSearchSummaryDto,
 } from "./transformers/players.js";
+import { transformPlayerStatisticsDto } from "./transformers/statistics.js";
 import type { ActivityEventDto } from "./types/activity.js";
 import type { RawActivityResponse } from "./types/api/activity.js";
 import type {
@@ -56,6 +57,7 @@ import type {
 import type { PlayerProfileDto, PlayerSummaryDto } from "./types/players.js";
 import type { CompletedQuestDto, PlayerQuestsDto, QuestDto } from "./types/quests.js";
 import type {
+  AnyPlayerStatisticsDto,
   LeaderboardDto,
   LeaderboardEntryDto,
   PlayerStatisticsDto,
@@ -165,14 +167,19 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   async getPlayerStatistics(
     uuid: string,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<PlayerStatisticsDto<Game>[]>> {
+  ): Promise<HiveResponse<AnyPlayerStatisticsDto[]>> {
     const response = await this.request<RawListResponsePlayerStatisticsDto>(
       `/v2/players/${encodeURIComponent(uuid)}/statistics`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data
+        .map(transformPlayerStatisticsDto)
+        .filter((x) => x !== null) as AnyPlayerStatisticsDto[],
+    };
   }
 
   async getPlayerStatisticsByGame<G extends Game>(
