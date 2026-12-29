@@ -4,6 +4,7 @@ import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { CatalogueUnlockUppercaseType } from "@/shared/types/api/catalogue.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
+import { normalizeParam } from "@/shared/util.js";
 import { transformActivity } from "./transformers/activity.js";
 import {
   transformCatalogueItem,
@@ -245,9 +246,9 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     season: number,
     options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<Leaderboard<G>>> {
-    const seasonOption = Math.max(1, season);
-    const limitOption = Math.max(0, options?.limit ?? 100);
-    const offsetOption = Math.max(0, options?.offset ?? 0);
+    const seasonOption = normalizeParam(season, undefined, 1);
+    const limitOption = normalizeParam(options?.limit, 100, 1, 100);
+    const offsetOption = normalizeParam(options?.limit, 0, 0);
 
     const response = await this.request<RawLeaderboard<G>>(
       `/v0/game/season/${game}/${seasonOption}/${limitOption}/${offsetOption}`,
@@ -269,7 +270,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
       requestOptions?: APIRequestOptions;
     },
   ): Promise<HiveResponse<BaseLeaderboardEntry<G> | null>> {
-    const seasonOption = Math.max(1, season);
+    const seasonOption = normalizeParam(season, 1, 1);
 
     const response = await this.request<RawBaseLeaderboardEntry<G>>(
       `/v0/game/season/player/${game}/${encodeURIComponent(identifier)}/${seasonOption}`,
@@ -289,11 +290,11 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     month?: number,
     options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<Leaderboard<G>>> {
-    const yearOption = Math.max(2000, year ?? new Date().getFullYear());
-    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
+    const yearOption = normalizeParam(year, new Date().getFullYear(), 2018);
+    const monthOption = normalizeParam(month, new Date().getMonth() + 1, 1, 12);
 
-    const limitOption = Math.max(0, options?.limit ?? 100);
-    const offsetOption = Math.max(0, options?.offset ?? 0);
+    const limitOption = normalizeParam(options?.limit, 100, 1, 100);
+    const offsetOption = normalizeParam(options?.offset, 0, 0);
 
     const response = await this.request<RawLeaderboard<G>>(
       `/v0/game/monthly/${game}/${yearOption}/${monthOption}/${limitOption}/${offsetOption}`,
@@ -334,8 +335,8 @@ export default class HiveAPIv0 extends BaseHiveAPI {
       requestOptions?: APIRequestOptions;
     },
   ): Promise<HiveResponse<BaseLeaderboardEntry<G> | null>> {
-    const yearOption = Math.max(2000, year ?? new Date().getFullYear());
-    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
+    const yearOption = normalizeParam(year, new Date().getFullYear(), 2018);
+    const monthOption = normalizeParam(month, new Date().getMonth() + 1, 1, 12);
 
     const response = await this.request<RawBaseLeaderboardEntry<G>>(
       `/v0/game/monthly/player/${game}/${encodeURIComponent(identifier)}/${yearOption}/${monthOption}`,
@@ -357,8 +358,8 @@ export default class HiveAPIv0 extends BaseHiveAPI {
       requestOptions?: APIRequestOptions;
     },
   ): Promise<HiveResponse<AllPlayerMonthlyEntry>> {
-    const yearOption = Math.max(2000, year ?? new Date().getFullYear());
-    const monthOption = Math.max(1, Math.min(12, month ?? new Date().getMonth() + 1));
+    const yearOption = normalizeParam(year, new Date().getFullYear(), 2018);
+    const monthOption = normalizeParam(month, new Date().getMonth() + 1, 1, 12);
 
     const response = await this.request<RawAllPlayerMonthlyEntry>(
       `/v0/game/monthly/player/all/${encodeURIComponent(identifier)}/${yearOption}/${monthOption}`,
@@ -436,27 +437,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     originalUnlockType?: CatalogueUnlockUppercaseType;
     game?: Game;
   }): Promise<HiveResponse<CatalogueItem[]>> {
-    const searchParams = new URLSearchParams();
-    if (typeof options?.limit === "number")
-      searchParams.set("limit", String(Math.max(0, options?.limit ?? 50)));
-    if (typeof options?.offset === "number")
-      searchParams.set("offset", String(Math.max(0, options?.offset ?? 0)));
-
-    if (options?.active !== undefined) searchParams.set("active", String(options.active));
-
-    if (options?.game) searchParams.set("game", options.game);
-
-    if (options?.type) searchParams.set("type", options.type);
-    if (options?.originalUnlockType)
-      searchParams.set("originalUnlockType", options.originalUnlockType);
-
-    const queryString = searchParams.toString();
-    const endpoint = queryString ? `/v0/catalogue/titles?${queryString}` : `/v0/catalogue/titles`;
-
-    const response = await this.request<RawCatalogueItem[]>(
-      endpoint,
-      options?.requestOptions ?? {},
-    );
+    const response = await this.request<RawCatalogueItem[]>("/v0/catalogue/titles", {
+      ...options?.requestOptions,
+      searchParams: {
+        limit: normalizeParam(options?.limit, 50, 1, 50),
+        offset: normalizeParam(options?.offset, 0, 0),
+        active: options?.active !== undefined ? String(options.active) : undefined,
+        game: options?.game,
+        type: options?.type,
+        originalUnlockType: options?.originalUnlockType,
+      },
+    });
     if (response.error) return response;
 
     return {
@@ -490,29 +481,17 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     originalUnlockType?: CatalogueUnlockUppercaseType;
     game?: Game;
   }): Promise<HiveResponse<CatalogueItem[]>> {
-    const searchParams = new URLSearchParams();
-    if (typeof options?.limit === "number")
-      searchParams.set("limit", String(Math.max(0, options?.limit ?? 50)));
-    if (typeof options?.offset === "number")
-      searchParams.set("offset", String(Math.max(0, options?.offset ?? 0)));
-
-    if (options?.active !== undefined) searchParams.set("active", String(options.active));
-
-    if (options?.game) searchParams.set("game", options.game);
-
-    if (options?.type) searchParams.set("type", options.type);
-    if (options?.originalUnlockType)
-      searchParams.set("originalUnlockType", options.originalUnlockType);
-
-    const queryString = searchParams.toString();
-    const endpoint = queryString
-      ? `/v0/catalogue/costumes?${queryString}`
-      : `/v0/catalogue/costumes`;
-
-    const response = await this.request<RawCatalogueItem[]>(
-      endpoint,
-      options?.requestOptions ?? {},
-    );
+    const response = await this.request<RawCatalogueItem[]>("/v0/catalogue/costumes", {
+      ...options?.requestOptions,
+      searchParams: {
+        limit: normalizeParam(options?.limit, 50, 1, 50),
+        offset: normalizeParam(options?.offset, 0, 0),
+        active: options?.active !== undefined ? String(options.active) : undefined,
+        game: options?.game,
+        type: options?.type,
+        originalUnlockType: options?.originalUnlockType,
+      },
+    });
     if (response.error) return response;
 
     return {
@@ -526,7 +505,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<CatalogueItem | null>> {
     const response = await this.request<RawCatalogueItem>(
-      `/v0/catalogue/costumes/${uuid}`,
+      `/v0/catalogue/costumes/${encodeURIComponent(uuid)}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
@@ -556,12 +535,15 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     uuid: string,
     options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<EditionHolder[]>> {
-    const limitOption = Math.max(0, options?.limit ?? 500);
-    const offsetOption = Math.max(0, options?.offset ?? 0);
-
     const response = await this.request<RawEditionHolder[]>(
-      `/v0/catalogue/editions/${uuid}?limit=${limitOption}&offset=${offsetOption}`,
-      options?.requestOptions ?? {},
+      `/v0/catalogue/editions/${encodeURIComponent(uuid)}`,
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, 500, 0, 500),
+          offset: normalizeParam(options?.offset, 0, 0),
+        },
+      },
     );
     if (response.error) return response;
 

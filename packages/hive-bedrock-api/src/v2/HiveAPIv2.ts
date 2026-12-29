@@ -148,13 +148,13 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     throw new Error("Method not implemented.");
   }
 
-  async getPlayerStatisticsByGame(
+  async getPlayerStatisticsByGame<G extends Game>(
     uuid: string,
-    game: Game,
+    game: G,
     options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<PlayerStatisticsDto<Game>>> {
+  ): Promise<HiveResponse<PlayerStatisticsDto<G>>> {
     const response = await this.request<RawListResponsePlayerStatisticsDto>(
-      `/v2/players/${encodeURIComponent(uuid)}/statistics/${encodeURIComponent(game)}`,
+      `/v2/players/${encodeURIComponent(uuid)}/statistics/${game}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
@@ -337,7 +337,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<GameDto>> {
     const response = await this.request<RawGameDto>(
-      `/v2/games/${encodeURIComponent(gameId)}`,
+      `/v2/games/${gameId}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
@@ -350,7 +350,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<ProgressionDto>> {
     const response = await this.request<RawProgressionDto>(
-      `/v2/games/${encodeURIComponent(gameId)}/progression`,
+      `/v2/games/${gameId}/progression`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
@@ -363,7 +363,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<MapDto[]>> {
     const response = await this.request<RawListResponseMapDto>(
-      `/v2/games/${encodeURIComponent(gameId)}/progression`,
+      `/v2/games/${gameId}/maps`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;

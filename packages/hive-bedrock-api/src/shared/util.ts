@@ -14,11 +14,11 @@ export function getMountIconUrl(name: string) {
 
 export function normalizeParam(
   value: number | undefined,
-  defaultValue: number,
+  defaultValue: number | undefined,
   minValue?: number,
   maxValue?: number,
-): number {
+): number | undefined {
   const resolved = value === undefined || !Number.isFinite(value) ? defaultValue : value;
-
+  if (resolved === undefined || !Number.isFinite(resolved)) return undefined;
   return Math.min(Math.max(resolved, minValue ?? -Infinity), maxValue ?? Infinity);
 }

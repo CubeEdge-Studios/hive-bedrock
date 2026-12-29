@@ -24,7 +24,7 @@ export type APIRequestOptions = {
   /**
    * Additional search parameters for this specific API request.
    */
-  searchParams?: Record<string, string | number>;
+  searchParams?: Record<string, string | number | boolean | undefined>;
 
   requestInit?: RequestInit;
 
