@@ -5,6 +5,7 @@ import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { normalizeParam } from "@/shared/util.js";
 import { transformActivityEventDto } from "./transformers/activity.js";
+import { transformCosmeticDto } from "./transformers/catalogue.js";
 import {
   transformEntitlementDto,
   transformOwnedCosmeticDto,
@@ -592,14 +593,24 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   // Cosmetics
   async getCosmetics(options?: {
     requestOptions?: APIRequestOptions;
+    limit?: number;
+    offset?: number;
+    type?: "costume" | "hub_title";
   }): Promise<HiveResponse<CosmeticDto[]>> {
-    const response = await this.request<RawListResponseCosmeticDto>(
-      `/v2/cosmetics`,
-      options?.requestOptions ?? {},
-    );
+    const response = await this.request<RawListResponseCosmeticDto>(`/v2/cosmetics`, {
+      ...options?.requestOptions,
+      searchParams: {
+        limit: normalizeParam(options?.limit, undefined, 1, 50),
+        offset: normalizeParam(options?.offset, undefined, 0),
+        type: options?.type,
+      },
+    });
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformCosmeticDto),
+    };
   }
 
   async getCosmeticById(
