@@ -4,7 +4,7 @@ import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { normalizeParam } from "@/shared/util.js";
-import { transformWishlistEntryDto } from "./transformers/inventory.js";
+import { transformEntitlementDto, transformWishlistEntryDto } from "./transformers/inventory.js";
 import { transfromDiscovery } from "./transformers/metadata.js";
 import {
   transformPlayerProfileDto,
@@ -264,15 +264,30 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getPlayerEntitlements(
     uuid: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: {
+      requestOptions?: APIRequestOptions;
+      offset?: number;
+      limit?: number;
+      type?: string;
+    },
   ): Promise<HiveResponse<EntitlementDto[]>> {
     const response = await this.request<RawListResponseEntitlementDto>(
       `/v2/players/${encodeURIComponent(uuid)}/entitlements`,
-      options?.requestOptions ?? {},
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, undefined, 1, 200),
+          offset: normalizeParam(options?.offset, undefined, 0),
+          type: options?.type,
+        },
+      },
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformEntitlementDto),
+    };
   }
 
   async getPlayerCosmetics(
