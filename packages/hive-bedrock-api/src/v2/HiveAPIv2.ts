@@ -112,7 +112,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   async findPlayer(
     username: string,
     options?: { requestOptions?: APIRequestOptions; limit?: number },
-  ): Promise<HiveResponse<PlayerSummaryDto | null>> {
+  ): Promise<HiveResponse<PlayerSummaryDto>> {
     const limitOption = normalizeParam(options?.limit, undefined, 1, 50);
 
     const response = await this.request<RawListResponsePlayerSummaryDto>(`/v2/players`, {
@@ -125,11 +125,21 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     });
     if (response.error) return response;
 
-    const player = response.data.data[0];
+    const players = response.data.data;
+    if (!players || players.length === 0)
+      return {
+        ...response,
+        data: null,
+        error: this.createError(
+          `Player with username "${username}" not found.`,
+          "player_not_found",
+          404,
+        ),
+      };
 
     return {
       ...response,
-      data: player ? transformPlayerSearchSummaryDto(player) : null,
+      data: transformPlayerSearchSummaryDto(players[0]),
     };
   }
 
