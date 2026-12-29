@@ -149,12 +149,18 @@ export default class BaseHiveAPI {
       response.data !== null &&
       "pagination" in response.data
     ) {
-      const paginationResponse = response.data.pagination as HivePagination;
+      const paginationResponse = response.data.pagination as {
+        limit?: number;
+        offset?: number;
+        cursor?: string;
+        next_cursor?: string;
+        total?: number;
+      };
       pagination = {
         limit: paginationResponse.limit,
         offset: paginationResponse.offset,
         cursor: paginationResponse.cursor,
-        nextCursor: paginationResponse.nextCursor,
+        nextCursor: paginationResponse.next_cursor,
         total: paginationResponse.total,
       };
     }
