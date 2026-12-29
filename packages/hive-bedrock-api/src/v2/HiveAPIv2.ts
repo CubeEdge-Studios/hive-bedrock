@@ -15,7 +15,11 @@ import {
   transformPlayerProfileDto,
   transformPlayerSearchSummaryDto,
 } from "./transformers/players.js";
-import { transformCompletedQuestDto, transformPlayerQuestDto } from "./transformers/quests.js";
+import {
+  transformCompletedQuestDto,
+  transformPlayerQuestDto,
+  transformQuestDto,
+} from "./transformers/quests.js";
 import { transformPlayerStatisticsDto } from "./transformers/statistics.js";
 import type { ActivityEventDto } from "./types/activity.js";
 import type { RawActivityResponse } from "./types/api/activity.js";
@@ -356,14 +360,22 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   // Quests
   async getQuestBoard(options?: {
     requestOptions?: APIRequestOptions;
-  }): Promise<HiveResponse<QuestDto>> {
-    const response = await this.request<RawListResponseQuestDto>(
-      `/v2/quests`,
-      options?.requestOptions ?? {},
-    );
+    limit?: number;
+    offset?: number;
+  }): Promise<HiveResponse<QuestDto[]>> {
+    const response = await this.request<RawListResponseQuestDto>(`/v2/quests`, {
+      ...options?.requestOptions,
+      searchParams: {
+        limit: normalizeParam(options?.limit, undefined, 1, 200),
+        offset: normalizeParam(options?.offset, undefined, 0),
+      },
+    });
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformQuestDto),
+    };
   }
 
   async getQuestById(
