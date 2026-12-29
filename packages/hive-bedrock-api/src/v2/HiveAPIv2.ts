@@ -4,6 +4,7 @@ import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { normalizeParam } from "@/shared/util.js";
+import { transformActivityEventDto } from "./transformers/activity.js";
 import {
   transformEntitlementDto,
   transformOwnedCosmeticDto,
@@ -324,15 +325,32 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getPlayerActivity(
     uuid: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: {
+      requestOptions?: APIRequestOptions;
+      limit?: number;
+      cursor?: string;
+      game_id?: Game;
+      freshness?: "public" | "live";
+    },
   ): Promise<HiveResponse<ActivityEventDto[]>> {
     const response = await this.request<RawActivityResponse>(
       `/v2/players/${encodeURIComponent(uuid)}/activity`,
-      options?.requestOptions ?? {},
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, undefined, 1, 10),
+          cursor: options?.cursor,
+          game_id: options?.game_id,
+          freshness: options?.freshness,
+        },
+      },
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformActivityEventDto),
+    };
   }
 
   // Quests
