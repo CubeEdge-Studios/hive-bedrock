@@ -3,7 +3,9 @@ import type { Game } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
+import { normalizeParam } from "@/shared/util.js";
 import { transfromDiscovery } from "./transformers/metadata.js";
+import { transformPlayerSearchSummaryDto } from "./transformers/players.js";
 import type { ActivityEventDto } from "./types/activity.js";
 import type { RawActivityResponse } from "./types/api/activity.js";
 import type {
@@ -88,15 +90,24 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   // Players
   async searchPlayers(
     partialUsername: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: { requestOptions?: APIRequestOptions; limit?: number },
   ): Promise<HiveResponse<PlayerSummaryDto[]>> {
-    const response = await this.request<RawListResponsePlayerSummaryDto>(
-      `/v2/players?username_prefix=${encodeURIComponent(partialUsername)}`,
-      options?.requestOptions ?? {},
-    );
+    const limitOption = normalizeParam(options?.limit, 10, 1, 50);
+
+    const response = await this.request<RawListResponsePlayerSummaryDto>(`/v2/players`, {
+      ...options?.requestOptions,
+      searchParams: {
+        ...options?.requestOptions?.searchParams,
+        username_prefix: partialUsername,
+        limit: limitOption,
+      },
+    });
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformPlayerSearchSummaryDto),
+    };
   }
   async findPlayer(
     username: string,

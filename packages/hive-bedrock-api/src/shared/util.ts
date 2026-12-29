@@ -11,3 +11,14 @@ export function getMountIconUrl(name: string) {
   const slug = name.toLowerCase().replace(/\W/g, "-");
   return `${CDN_BASE_URL}/avatars/mount-${slug}.png`;
 }
+
+export function normalizeParam(
+  value: number | undefined,
+  defaultValue: number,
+  minValue?: number,
+  maxValue?: number,
+): number {
+  const resolved = value === undefined || !Number.isFinite(value) ? defaultValue : value;
+
+  return Math.min(Math.max(resolved, minValue ?? -Infinity), maxValue ?? Infinity);
+}

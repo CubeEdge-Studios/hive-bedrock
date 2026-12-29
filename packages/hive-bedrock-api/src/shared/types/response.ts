@@ -1,16 +1,16 @@
-export type HiveResponse<T, P extends boolean = false> =
+export type HiveResponse<T> =
   | {
       data: T;
       error: null;
-      metadata: HiveMetadata<P>;
+      metadata: HiveMetadata;
     }
   | {
       data: null;
       error: HiveError;
-      metadata: HiveMetadata<false>;
+      metadata: HiveMetadata;
     };
 
-export type HiveMetadata<P extends boolean = false> = {
+export type HiveMetadata = {
   /**
    * The HTTP status code of the response.
    */
@@ -18,11 +18,12 @@ export type HiveMetadata<P extends boolean = false> = {
   duration: number;
 
   headers: HiveHeaders;
+  pagination?: HivePagination;
 
   leaderboardSource?: "modern" | "legacy";
   realtime?: boolean;
   playerOnline?: boolean;
-} & (P extends true ? { pagination: HivePagination } : { pagination?: never });
+};
 
 export type HiveHeaders = {
   rateLimit?: {

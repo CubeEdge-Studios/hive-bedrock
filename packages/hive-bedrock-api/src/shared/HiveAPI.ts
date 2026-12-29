@@ -1,7 +1,13 @@
 import { APIClientError, type APIResponse } from "@/client/types/response.js";
 import { APIClient } from "../client/APIClient.js";
 import type { APIClientOptions, APIRequestOptions } from "../client/types/options.js";
-import type { HiveError, HiveErrorDetail, HiveMetadata, HiveResponse } from "./types/response.js";
+import type {
+  HiveError,
+  HiveErrorDetail,
+  HiveMetadata,
+  HivePagination,
+  HiveResponse,
+} from "./types/response.js";
 
 export default class BaseHiveAPI {
   protected client: APIClient;
@@ -16,17 +22,17 @@ export default class BaseHiveAPI {
     });
   }
 
-  protected async request<T, P extends boolean = false>(
+  protected async request<T>(
     endpoint: string,
     options?: APIRequestOptions,
-  ): Promise<HiveResponse<T, P>> {
+  ): Promise<HiveResponse<T>> {
     let response: APIResponse;
     try {
       response = await this.client.request(endpoint, options ?? {});
     } catch (error) {
       if (error instanceof APIClientError === false) throw error;
 
-      const metadata = this.parseMetadata<P>({
+      const metadata = this.parseMetadata({
         status: error.status ?? 0,
         duration: error.duration,
         headers: error.headers,
@@ -36,11 +42,11 @@ export default class BaseHiveAPI {
       return {
         data: null,
         error: this.createError(error.message, error.code, error.status),
-        metadata: metadata as HiveMetadata<false>,
+        metadata: metadata as HiveMetadata,
       };
     }
 
-    const metadata = this.parseMetadata<P>(response);
+    const metadata = this.parseMetadata(response);
 
     if (response.status >= 200 && response.status < 300) {
       return {
@@ -53,7 +59,7 @@ export default class BaseHiveAPI {
     return {
       data: null,
       error: this.parseError(response),
-      metadata: metadata as HiveMetadata<false>,
+      metadata: metadata as HiveMetadata,
     };
   }
 
@@ -120,7 +126,7 @@ export default class BaseHiveAPI {
     );
   }
 
-  protected parseMetadata<P extends boolean>(response: APIResponse): HiveMetadata<P> {
+  protected parseMetadata(response: APIResponse): HiveMetadata {
     const { status, duration, headers } = response;
 
     const parseNumberHeader = (headerName: string): number | undefined => {
@@ -136,11 +142,27 @@ export default class BaseHiveAPI {
 
     const leaderboardSource = headers.get("X-Hive-Leaderboard-Source");
 
-    // TODO: add pagination parsing
+    let pagination: HivePagination | undefined;
+
+    if (
+      typeof response.data === "object" &&
+      response.data !== null &&
+      "pagination" in response.data
+    ) {
+      const paginationResponse = response.data.pagination as HivePagination;
+      pagination = {
+        limit: paginationResponse.limit,
+        offset: paginationResponse.offset,
+        cursor: paginationResponse.cursor,
+        nextCursor: paginationResponse.nextCursor,
+        total: paginationResponse.total,
+      };
+    }
 
     return {
       status,
       duration,
+      pagination,
 
       headers: {
         rateLimit: {
@@ -159,6 +181,6 @@ export default class BaseHiveAPI {
           : undefined,
       realtime: parseBooleanHeader("X-Hive-Realtime"),
       playerOnline: parseBooleanHeader("X-Hive-Player-Online"),
-    } as HiveMetadata<P>;
+    };
   }
 }

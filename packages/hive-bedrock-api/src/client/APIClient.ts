@@ -14,6 +14,8 @@ export class APIClient {
 
   async request(endpoint: string, options: APIRequestOptions): Promise<APIResponse> {
     const url = new URL(endpoint, this.baseUrl);
+    const searchParams = new URLSearchParams(options.searchParams as Record<string, string>);
+    url.search = searchParams.toString();
 
     const controller = new AbortController();
     const requestStart = performance.now();

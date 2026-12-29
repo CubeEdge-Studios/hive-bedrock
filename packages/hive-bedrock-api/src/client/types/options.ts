@@ -21,6 +21,11 @@ export type APIRequestOptions = {
    */
   headers?: HeadersInit;
 
+  /**
+   * Additional search parameters for this specific API request.
+   */
+  searchParams?: Record<string, string | number>;
+
   requestInit?: RequestInit;
 
   /**
