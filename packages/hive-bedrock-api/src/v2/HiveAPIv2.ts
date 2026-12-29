@@ -3,6 +3,7 @@ import type { Game } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
+import { transfromDiscovery } from "./transformers/metadata.js";
 import type { ActivityEventDto } from "./types/activity.js";
 import type { RawActivityResponse } from "./types/api/activity.js";
 import type {
@@ -78,7 +79,10 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     const response = await this.request<RawDiscovery>(`/v2`, options?.requestOptions ?? {});
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: transfromDiscovery(response.data),
+    };
   }
 
   // Players
