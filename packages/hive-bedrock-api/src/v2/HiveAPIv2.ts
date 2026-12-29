@@ -194,11 +194,9 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     );
     if (response.error) return response;
 
-    const data = transformPlayerStatisticsDto(response.data);
-
     return {
       ...response,
-      data: transformPlayerStatisticsDto(response.data)!,
+      data: transformPlayerStatisticsDto(response.data),
     };
   }
 
