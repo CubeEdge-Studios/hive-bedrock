@@ -482,7 +482,22 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    const game_id = Object.values(Game).find((g) => leaderboardId.startsWith(g));
+    if (!game_id)
+      return {
+        ...response,
+        data: null,
+        error: this.createError(
+          `Invalid leaderboard ID: ${leaderboardId}. Could not determine game from ID.`,
+          "invalid_leaderboard_id",
+          400,
+        ),
+      };
+
+    return {
+      ...response,
+      data: transformLeaderboardEntryDto(game_id, response.data),
+    };
   }
 
   // Games
