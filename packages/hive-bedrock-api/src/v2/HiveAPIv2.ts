@@ -5,7 +5,7 @@ import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { normalizeParam } from "@/shared/util.js";
 import { transformActivityEventDto } from "./transformers/activity.js";
-import { transformCosmeticDto } from "./transformers/catalogue.js";
+import { transformCosmeticDto, transformEditionHolderDto } from "./transformers/catalogue.js";
 import {
   transformEntitlementDto,
   transformOwnedCosmeticDto,
@@ -631,15 +631,24 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getCosmeticEditions(
     cosmeticId: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<EditionHolderDto[]>> {
     const response = await this.request<RawListResponseEditionHolderDto>(
       `/v2/cosmetics/${encodeURIComponent(cosmeticId)}/editions`,
-      options?.requestOptions ?? {},
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, undefined, 1, 500),
+          offset: normalizeParam(options?.offset, undefined, 0),
+        },
+      },
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformEditionHolderDto),
+    };
   }
 
   async getEditionDrops(options?: {
