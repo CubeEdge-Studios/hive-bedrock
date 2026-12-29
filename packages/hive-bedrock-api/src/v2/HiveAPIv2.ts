@@ -92,7 +92,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     partialUsername: string,
     options?: { requestOptions?: APIRequestOptions; limit?: number },
   ): Promise<HiveResponse<PlayerSummaryDto[]>> {
-    const limitOption = normalizeParam(options?.limit, 10, 1, 50);
+    const limitOption = normalizeParam(options?.limit, undefined, 1, 50);
 
     const response = await this.request<RawListResponsePlayerSummaryDto>(`/v2/players`, {
       ...options?.requestOptions,
@@ -111,15 +111,26 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   }
   async findPlayer(
     username: string,
-    options?: { requestOptions?: APIRequestOptions },
-  ): Promise<HiveResponse<PlayerSummaryDto>> {
-    const response = await this.request<RawListResponsePlayerSummaryDto>(
-      `/v2/players?username=${encodeURIComponent(username)}`,
-      options?.requestOptions ?? {},
-    );
+    options?: { requestOptions?: APIRequestOptions; limit?: number },
+  ): Promise<HiveResponse<PlayerSummaryDto | null>> {
+    const limitOption = normalizeParam(options?.limit, undefined, 1, 50);
+
+    const response = await this.request<RawListResponsePlayerSummaryDto>(`/v2/players`, {
+      ...options?.requestOptions,
+      searchParams: {
+        ...options?.requestOptions?.searchParams,
+        username: username,
+        limit: limitOption,
+      },
+    });
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    const player = response.data.data[0];
+
+    return {
+      ...response,
+      data: player ? transformPlayerSearchSummaryDto(player) : null,
+    };
   }
 
   async getPlayer(
