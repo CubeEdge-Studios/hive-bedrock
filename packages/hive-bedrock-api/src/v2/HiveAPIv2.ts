@@ -12,6 +12,7 @@ import {
 } from "./transformers/inventory.js";
 import {
   transformGameDto,
+  transformMapDto,
   transformProgressionDto,
   transfromDiscovery,
 } from "./transformers/metadata.js";
@@ -554,15 +555,21 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getGameMaps(
     gameId: Game,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<MapDto[]>> {
-    const response = await this.request<RawListResponseMapDto>(
-      `/v2/games/${gameId}/maps`,
-      options?.requestOptions ?? {},
-    );
+    const response = await this.request<RawListResponseMapDto>(`/v2/games/${gameId}/maps`, {
+      ...options?.requestOptions,
+      searchParams: {
+        limit: normalizeParam(options?.limit, undefined, 1, 200),
+        offset: normalizeParam(options?.offset, undefined, 0),
+      },
+    });
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformMapDto),
+    };
   }
 
   // Network
