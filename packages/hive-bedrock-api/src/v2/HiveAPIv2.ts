@@ -526,7 +526,10 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: transformGameDto(response.data),
+    };
   }
 
   async getGameProgression(
