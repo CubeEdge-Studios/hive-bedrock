@@ -204,11 +204,17 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getPlayerWishlist(
     uuid: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<WishlistEntryDto[]>> {
     const response = await this.request<RawListResponseWishlistEntryDto>(
       `/v2/players/${encodeURIComponent(uuid)}/wishlist`,
-      options?.requestOptions ?? {},
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, undefined, 1, 200),
+          offset: normalizeParam(options?.offset, undefined, 0),
+        },
+      },
     );
     if (response.error) return response;
 
@@ -236,11 +242,17 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getCompletedPlayerQuests(
     uuid: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<CompletedQuestDto[]>> {
     const response = await this.request<RawListResponseCompletedQuestDto>(
       `/v2/players/${encodeURIComponent(uuid)}/quests/completed`,
-      options?.requestOptions ?? {},
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, undefined, 1, 200),
+          offset: normalizeParam(options?.offset, undefined, 0),
+        },
+      },
     );
     if (response.error) return response;
 
