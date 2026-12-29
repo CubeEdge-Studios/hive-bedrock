@@ -13,6 +13,7 @@ import {
 import {
   transformGameDto,
   transformMapDto,
+  transformNetworkStatisticsDto,
   transformProgressionDto,
   transfromDiscovery,
 } from "./transformers/metadata.js";
@@ -582,7 +583,10 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: transformNetworkStatisticsDto(response.data.data),
+    };
   }
 
   // Cosmetics
