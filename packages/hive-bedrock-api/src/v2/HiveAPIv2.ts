@@ -1,5 +1,5 @@
 import type { APIRequestOptions } from "@/client/types/options.js";
-import type { Game } from "@/shared/enums.js";
+import { Game } from "@/shared/enums.js";
 import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
@@ -22,6 +22,7 @@ import {
 } from "./transformers/quests.js";
 import {
   transformLeaderboardDto,
+  transformLeaderboardEntryDto,
   transformPlayerStatisticsDto,
 } from "./transformers/statistics.js";
 import type { ActivityEventDto } from "./types/activity.js";
@@ -438,15 +439,36 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getLeaderboardEntries(
     leaderboardId: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: { requestOptions?: APIRequestOptions; limit?: number; offset?: number },
   ): Promise<HiveResponse<LeaderboardEntryDto[]>> {
     const response = await this.request<RawListResponseLeaderboardEntryDto>(
       `/v2/leaderboards/${encodeURIComponent(leaderboardId)}/entries`,
-      options?.requestOptions ?? {},
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, undefined, 1, 100),
+          offset: normalizeParam(options?.offset, undefined, 0),
+        },
+      },
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    const game_id = Object.values(Game).find((g) => leaderboardId.startsWith(g));
+    if (!game_id)
+      return {
+        ...response,
+        data: null,
+        error: this.createError(
+          `Invalid leaderboard ID: ${leaderboardId}. Could not determine game from ID.`,
+          "invalid_leaderboard_id",
+          400,
+        ),
+      };
+
+    return {
+      ...response,
+      data: response.data.data.map((e) => transformLeaderboardEntryDto(game_id, e)),
+    };
   }
 
   async getLeaderboardEntry(
