@@ -36,8 +36,6 @@ export class APIClient {
       headers.set(key, value);
     });
 
-    console.debug(url);
-
     const signal = options.requestInit?.signal
       ? AbortSignal.any([options.requestInit.signal, controller.signal])
       : controller.signal;
