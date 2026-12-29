@@ -20,7 +20,10 @@ import {
   transformPlayerQuestDto,
   transformQuestDto,
 } from "./transformers/quests.js";
-import { transformPlayerStatisticsDto } from "./transformers/statistics.js";
+import {
+  transformLeaderboardDto,
+  transformPlayerStatisticsDto,
+} from "./transformers/statistics.js";
 import type { ActivityEventDto } from "./types/activity.js";
 import type { RawActivityResponse } from "./types/api/activity.js";
 import type {
@@ -397,14 +400,24 @@ export default class HiveAPIv2 extends BaseHiveAPI {
   // Leaderboards
   async getLeaderboards(options?: {
     requestOptions?: APIRequestOptions;
+    limit?: number;
+    offset?: number;
+    game_id?: Game;
   }): Promise<HiveResponse<LeaderboardDto[]>> {
-    const response = await this.request<RawListResponseLeaderboardDto>(
-      `/v2/leaderboards`,
-      options?.requestOptions ?? {},
-    );
+    const response = await this.request<RawListResponseLeaderboardDto>(`/v2/leaderboards`, {
+      ...options?.requestOptions,
+      searchParams: {
+        limit: normalizeParam(options?.limit, undefined, 1, 200),
+        offset: normalizeParam(options?.offset, undefined, 0),
+        game_id: options?.game_id,
+      },
+    });
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformLeaderboardDto),
+    };
   }
 
   async getLeaderboard(
