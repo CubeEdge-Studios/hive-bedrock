@@ -4,7 +4,11 @@ import BaseHiveAPI from "@/shared/HiveAPI.js";
 import type { BaseHiveAPIOptions } from "@/shared/types/options.js";
 import type { HiveResponse } from "@/shared/types/response.js";
 import { normalizeParam } from "@/shared/util.js";
-import { transformEntitlementDto, transformWishlistEntryDto } from "./transformers/inventory.js";
+import {
+  transformEntitlementDto,
+  transformOwnedCosmeticDto,
+  transformWishlistEntryDto,
+} from "./transformers/inventory.js";
 import { transfromDiscovery } from "./transformers/metadata.js";
 import {
   transformPlayerProfileDto,
@@ -292,15 +296,30 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
   async getPlayerCosmetics(
     uuid: string,
-    options?: { requestOptions?: APIRequestOptions },
+    options?: {
+      requestOptions?: APIRequestOptions;
+      limit?: number;
+      offset?: number;
+      type?: string;
+    },
   ): Promise<HiveResponse<OwnedCosmeticDto[]>> {
     const response = await this.request<RawListResponseOwnedCosmeticDto>(
       `/v2/players/${encodeURIComponent(uuid)}/cosmetics`,
-      options?.requestOptions ?? {},
+      {
+        ...options?.requestOptions,
+        searchParams: {
+          limit: normalizeParam(options?.limit, undefined, 1, 200),
+          offset: normalizeParam(options?.offset, undefined, 0),
+          type: options?.type,
+        },
+      },
     );
     if (response.error) return response;
 
-    throw new Error("Method not implemented.");
+    return {
+      ...response,
+      data: response.data.data.map(transformOwnedCosmeticDto),
+    };
   }
 
   async getPlayerActivity(
