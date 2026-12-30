@@ -45,7 +45,7 @@ export type Player = {
   equipped_pet: Pet | null;
 
   mount_count: number;
-  mounts_unlocked: Mount[];
+  mount_unlocked: Mount[];
 
   friend_count: number;
   quest_count: number;

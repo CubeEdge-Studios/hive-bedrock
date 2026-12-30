@@ -59,7 +59,7 @@ export function transformPlayer(raw: RawStatisticsMain): Player {
     equipped_pet: raw.equipped_pet ? transformPet(raw.equipped_pet) : null,
 
     mount_count: (raw.mounts ?? []).length,
-    mounts_unlocked: (raw.mounts ?? []).map(transformMount),
+    mount_unlocked: (raw.mounts ?? []).map(transformMount),
 
     friend_count: raw.friend_count,
     quest_count: raw.quest_count,
