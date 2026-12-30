@@ -17,8 +17,11 @@ export function normalizeParam(
   defaultValue: number | undefined,
   minValue?: number,
   maxValue?: number,
+  integer = false,
 ): number | undefined {
   const resolved = value === undefined || !Number.isFinite(value) ? defaultValue : value;
   if (resolved === undefined || !Number.isFinite(resolved)) return undefined;
-  return Math.min(Math.max(resolved, minValue ?? -Infinity), maxValue ?? Infinity);
+
+  const normalized = integer ? Math.floor(resolved) : resolved;
+  return Math.min(Math.max(normalized, minValue ?? -Infinity), maxValue ?? Infinity);
 }
