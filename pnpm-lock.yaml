@@ -26,10 +26,6 @@ importers:
         version: 5.9.3
 
   packages/hive-bedrock-api:
-    dependencies:
-      hive-bedrock-data:
-        specifier: workspace:*
-        version: link:../hive-bedrock-data
     devDependencies:
       tsup:
         specifier: ^8.5.1
