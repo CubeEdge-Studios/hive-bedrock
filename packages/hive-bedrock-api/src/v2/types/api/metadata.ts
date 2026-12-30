@@ -1,3 +1,4 @@
+import type { Game } from "@/shared/enums.js";
 import type { RawPagination } from "./common.js";
 
 export type RawDiscovery = {
@@ -8,7 +9,7 @@ export type RawDiscovery = {
 // Game Maps
 export type RawMapDto = {
   id: string;
-  game_id: string;
+  game_id: Game;
   name: string;
   variant?: string;
   seasonal_theme?: string;
@@ -48,7 +49,7 @@ export type RawStatSchemaEntry = {
 
 // Game Progression
 export type RawProgressionDto = {
-  game_id: string;
+  game_id: Game;
   max_level: number;
   prestige: RawPrestige;
   levels: RawLevel[];
@@ -101,6 +102,6 @@ export type RawPlayers = {
   estimated_unique_by_game: RawGameCount[];
 };
 export type RawGameCount = {
-  game_id: string;
+  game_id: Game;
   estimated_unique: number;
 };

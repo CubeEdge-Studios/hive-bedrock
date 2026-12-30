@@ -28,7 +28,7 @@ export type RawListResponsePlayerStatisticsDto = {
 // Leaderboards
 export type RawLeaderboardDto = {
   id: string;
-  game_id: string;
+  game_id: Game;
   kind: string; // 'all_time' | 'monthly' | 'season' | 'event'
   period?: string;
   season_id?: number;

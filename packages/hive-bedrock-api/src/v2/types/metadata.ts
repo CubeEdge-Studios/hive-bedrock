@@ -1,3 +1,4 @@
+import type { Game } from "@/shared/enums.js";
 import type {
   RawCapabilities,
   RawDiscovery,
@@ -61,7 +62,7 @@ export type Players = {
   estimated_unique_by_game: GameCount[];
 };
 export type GameCount = {
-  game_id: string;
+  game_id: Game;
   estimated_unique: number;
 };
 
