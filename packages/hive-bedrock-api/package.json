@@ -1,8 +1,7 @@
 {
   "name": "hive-bedrock-api",
-  "version": "5.0.0-beta.0",
+  "version": "5.0.0-beta.1",
   "description": "An API wrapper for the Hive Minecraft Bedrock Edition server.",
-
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -14,14 +13,12 @@
       "require": "./dist/index.cjs"
     }
   },
-
   "repository": {
     "type": "git",
     "url": "git+https://github.com/CubeEdge-Studios/hive-bedrock.git"
   },
   "license": "MIT",
   "author": "Cubeedge Studios",
-
   "files": [
     "dist"
   ],
