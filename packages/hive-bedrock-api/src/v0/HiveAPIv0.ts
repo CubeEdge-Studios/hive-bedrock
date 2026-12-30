@@ -247,7 +247,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
   ): Promise<HiveResponse<Leaderboard<G>>> {
     const seasonOption = normalizeParam(season, undefined, 1);
     const limitOption = normalizeParam(options?.limit, 100, 1, 100);
-    const offsetOption = normalizeParam(options?.limit, 0, 0);
+    const offsetOption = normalizeParam(options?.offset, 0, 0);
 
     const response = await this.request<RawLeaderboard<G>>(
       `/v0/game/season/${game}/${seasonOption}/${limitOption}/${offsetOption}`,
