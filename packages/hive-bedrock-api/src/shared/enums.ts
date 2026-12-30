@@ -25,3 +25,21 @@ export enum PlayerRank {
   YouTube = "YOUTUBE",
   HiveTeam = "HIVE_TEAM",
 }
+
+export enum MapSeason {
+  None = "NO_SEASON",
+  Winter = "WINTERFEST",
+  Spring = "SPRING",
+  Summer = "SUMMER",
+  Halloween = "HALLOWEEN",
+  Autumn = "AUTUMN",
+}
+
+export enum MapVariant {
+  Regular = "REGULAR",
+  Duos = "DUOS",
+  Trios = "TRIOS",
+  Squads = "SQUADS",
+  Mega = "MEGA",
+  Royale = "ROYALE",
+}

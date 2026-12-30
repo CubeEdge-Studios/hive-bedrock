@@ -1,12 +1,12 @@
-import type { Game } from "@/shared/enums.js";
+import type { Game, MapSeason, MapVariant } from "@/shared/enums.js";
 import type { RawEmptyArray } from "./common.js";
 import type { RawAvatar, RawCostume, RawHubTitle } from "./inventory.js";
 
 // Game Maps
 export type RawMapEntry = {
   name: string;
-  season: string;
-  variant: string;
+  season: MapSeason;
+  variant: MapVariant;
   image: string;
 };
 

@@ -1,4 +1,4 @@
-import type { Game } from "@/shared/enums.js";
+import type { Game, MapSeason, MapVariant } from "@/shared/enums.js";
 import type { RawPagination } from "./common.js";
 
 export type RawDiscovery = {
@@ -11,8 +11,8 @@ export type RawMapDto = {
   id: string;
   game_id: Game;
   name: string;
-  variant?: string;
-  seasonal_theme?: string;
+  variant?: MapVariant;
+  seasonal_theme?: MapSeason;
   image_url?: string;
 };
 export type RawListResponseMapDto = {
