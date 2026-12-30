@@ -441,6 +441,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     const response = await this.request<RawCatalogueItem[]>("/v0/catalogue/titles", {
       ...options?.requestOptions,
       searchParams: {
+        ...options?.requestOptions?.searchParams,
         limit: normalizeParam(options?.limit, 50, 1, 50),
         offset: normalizeParam(options?.offset, 0, 0),
         active: options?.active !== undefined ? String(options.active) : undefined,
@@ -485,6 +486,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     const response = await this.request<RawCatalogueItem[]>("/v0/catalogue/costumes", {
       ...options?.requestOptions,
       searchParams: {
+        ...options?.requestOptions?.searchParams,
         limit: normalizeParam(options?.limit, 50, 1, 50),
         offset: normalizeParam(options?.offset, 0, 0),
         active: options?.active !== undefined ? String(options.active) : undefined,
@@ -541,6 +543,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, 500, 0, 500),
           offset: normalizeParam(options?.offset, 0, 0),
         },
