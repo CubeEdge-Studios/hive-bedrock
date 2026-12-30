@@ -22,7 +22,7 @@ export function transformPlayerSearchResult(raw: RawPlayerSearchResult): PlayerS
 export function transformPlayer(raw: RawStatisticsMain): Player {
   return {
     uuid: raw.UUID,
-    xuid: raw.xuid,
+    xuid: raw.xuid.toString(),
     mcid: raw.mcid,
 
     username: raw.username,

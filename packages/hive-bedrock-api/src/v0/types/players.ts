@@ -8,7 +8,7 @@ export type PlayerSearchResult = Omit<RawPlayerSearchResult, "UUID"> & { uuid: s
 // Player Information
 export type Player = {
   uuid: string;
-  xuid: number;
+  xuid: string;
   mcid: string;
 
   username: string;
