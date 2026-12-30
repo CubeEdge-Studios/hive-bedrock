@@ -16,11 +16,11 @@ import {
   transformWishlistEntryDto,
 } from "./transformers/inventory.js";
 import {
+  transformDiscovery,
   transformGameDto,
   transformMapDto,
   transformNetworkStatisticsDto,
   transformProgressionDto,
-  transfromDiscovery,
 } from "./transformers/metadata.js";
 import {
   transformPlayerProfileDto,
@@ -115,7 +115,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
 
     return {
       ...response,
-      data: transfromDiscovery(response.data),
+      data: transformDiscovery(response.data),
     };
   }
 

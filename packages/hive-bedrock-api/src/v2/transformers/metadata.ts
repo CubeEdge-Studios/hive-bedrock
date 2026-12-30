@@ -27,7 +27,7 @@ import type {
   StatSchemaEntry,
 } from "../types/metadata.js";
 
-export function transfromDiscovery(raw: RawDiscovery): Discovery {
+export function transformDiscovery(raw: RawDiscovery): Discovery {
   return {
     version: raw.version,
     links: raw.links,
