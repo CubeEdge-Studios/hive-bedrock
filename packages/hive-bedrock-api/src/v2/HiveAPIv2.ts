@@ -235,6 +235,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, undefined, 1, 200),
           offset: normalizeParam(options?.offset, undefined, 0),
         },
@@ -273,6 +274,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, undefined, 1, 200),
           offset: normalizeParam(options?.offset, undefined, 0),
         },
@@ -300,6 +302,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, undefined, 1, 200),
           offset: normalizeParam(options?.offset, undefined, 0),
           type: options?.type,
@@ -328,6 +331,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, undefined, 1, 200),
           offset: normalizeParam(options?.offset, undefined, 0),
           type: options?.type,
@@ -357,6 +361,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, undefined, 1, 10),
           cursor: options?.cursor,
           game_id: options?.game_id,
@@ -381,6 +386,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     const response = await this.request<RawListResponseQuestDto>(`/v2/quests`, {
       ...options?.requestOptions,
       searchParams: {
+        ...options?.requestOptions?.searchParams,
         limit: normalizeParam(options?.limit, undefined, 1, 200),
         offset: normalizeParam(options?.offset, undefined, 0),
       },
@@ -419,6 +425,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     const response = await this.request<RawListResponseLeaderboardDto>(`/v2/leaderboards`, {
       ...options?.requestOptions,
       searchParams: {
+        ...options?.requestOptions?.searchParams,
         limit: normalizeParam(options?.limit, undefined, 1, 200),
         offset: normalizeParam(options?.offset, undefined, 0),
         game_id: options?.game_id,
@@ -457,6 +464,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, undefined, 1, 100),
           offset: normalizeParam(options?.offset, undefined, 0),
         },
@@ -566,6 +574,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     const response = await this.request<RawListResponseMapDto>(`/v2/games/${gameId}/maps`, {
       ...options?.requestOptions,
       searchParams: {
+        ...options?.requestOptions?.searchParams,
         limit: normalizeParam(options?.limit, undefined, 1, 200),
         offset: normalizeParam(options?.offset, undefined, 0),
       },
@@ -604,6 +613,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
     const response = await this.request<RawListResponseCosmeticDto>(`/v2/cosmetics`, {
       ...options?.requestOptions,
       searchParams: {
+        ...options?.requestOptions?.searchParams,
         limit: normalizeParam(options?.limit, undefined, 1, 50),
         offset: normalizeParam(options?.offset, undefined, 0),
         type: options?.type,
@@ -642,6 +652,7 @@ export default class HiveAPIv2 extends BaseHiveAPI {
       {
         ...options?.requestOptions,
         searchParams: {
+          ...options?.requestOptions?.searchParams,
           limit: normalizeParam(options?.limit, undefined, 1, 500),
           offset: normalizeParam(options?.offset, undefined, 0),
         },
