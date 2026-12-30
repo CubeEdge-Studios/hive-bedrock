@@ -462,7 +462,7 @@ export default class HiveAPIv0 extends BaseHiveAPI {
     options?: { requestOptions?: APIRequestOptions },
   ): Promise<HiveResponse<CatalogueItem>> {
     const response = await this.request<RawCatalogueItem>(
-      `/v0/catalogue/titles/${uuid}`,
+      `/v0/catalogue/titles/${encodeURIComponent(uuid)}`,
       options?.requestOptions ?? {},
     );
     if (response.error) return response;
