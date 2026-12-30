@@ -96,7 +96,7 @@ export default class BaseHiveAPI {
     }
 
     const messages = body.messages as Record<string, unknown> | undefined;
-    if (typeof messages === "object") {
+    if (typeof messages === "object" && messages !== null) {
       for (const [field, message] of Object.entries(messages)) {
         if (Array.isArray(message)) {
           for (const msg of message) {
