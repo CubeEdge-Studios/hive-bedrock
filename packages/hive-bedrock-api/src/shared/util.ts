@@ -17,7 +17,7 @@ export function normalizeParam(
   defaultValue: number | undefined,
   minValue?: number,
   maxValue?: number,
-  integer = false,
+  integer = true,
 ): number | undefined {
   const resolved = value === undefined || !Number.isFinite(value) ? defaultValue : value;
   if (resolved === undefined || !Number.isFinite(resolved)) return undefined;
