@@ -1,6 +1,14 @@
-import { Game } from "./shared/enums.js";
-import HiveAPIv0 from "./v0/HiveAPIv0.js";
-import HiveAPIv2 from "./v2/HiveAPIv2.js";
+export type { APIClientOptions, APIRequestOptions } from "./client/types/options.js";
+export { Game, PlayerRank } from "./shared/enums.js";
 
-export { Game, HiveAPIv0 as HiveAPI, HiveAPIv0, HiveAPIv2 };
-export default HiveAPIv0;
+export type {
+  HiveError,
+  HiveErrorDetail,
+  HiveMetadata,
+  HivePagination,
+  HiveResponse,
+} from "./shared/types/response.js";
+export { getMountIconUrl, getPetIconUrl } from "./shared/util.js";
+
+export * as v0 from "./v0/index.js";
+export * as v2 from "./v2/index.js";

@@ -2,13 +2,14 @@ import type { CatalogueUnlock } from "@/shared/types/api/catalogue.js";
 import type { RawPagination, RawPlayerRef } from "./common.js";
 
 // Costumes & Hub Titles
+export type RawCatalogueUnlock = CatalogueUnlock;
 export type RawCosmeticDto = {
   id?: string;
   type?: string;
   display_name?: string;
   image_url?: string;
   total_sold?: number;
-  unlock?: CatalogueUnlock;
+  unlock?: RawCatalogueUnlock;
   store_offer?: RawStoreOffer;
 };
 export type RawListResponseCosmeticDto = {

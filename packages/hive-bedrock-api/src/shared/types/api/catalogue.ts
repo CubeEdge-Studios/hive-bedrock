@@ -84,5 +84,5 @@ type ToUppercase<T> = T extends { type: infer U extends string }
   ? Omit<T, "type"> & { type: Uppercase<U> }
   : never;
 
-export type CatalogueUnlockUppercaseType = ToUppercase<CatalogueUnlockType>;
+export type CatalogueUnlockUppercaseType = Uppercase<CatalogueUnlockType>;
 export type CatalogueUnlockUppercase = ToUppercase<CatalogueUnlock>;

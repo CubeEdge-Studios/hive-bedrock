@@ -1,6 +1,12 @@
-import type { RawCatalogueItem, RawEditionDrop, RawEditionHolder } from "./api/catalogue.js";
+import type {
+  RawCatalogueItem,
+  RawCatalogueUnlock,
+  RawEditionDrop,
+  RawEditionHolder,
+} from "./api/catalogue.js";
 
 // Costumes & Hub Titles
+export type CatalogueUnlock = RawCatalogueUnlock;
 export type CatalogueItem = Omit<RawCatalogueItem, "UUID"> & { uuid: string };
 
 // HotDrops

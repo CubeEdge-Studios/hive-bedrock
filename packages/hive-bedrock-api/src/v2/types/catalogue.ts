@@ -1,4 +1,5 @@
 import type {
+  RawCatalogueUnlock,
   RawContent,
   RawCosmeticDto,
   RawEditionDropDto,
@@ -9,6 +10,8 @@ import type {
 import type { PlayerRef } from "./common.js";
 
 // Costumes & Hub Titles
+export type CatalogueUnlock = RawCatalogueUnlock;
+
 export type CosmeticDto = Omit<RawCosmeticDto, "store_offer"> & {
   store_offer?: StoreOffer;
 };
