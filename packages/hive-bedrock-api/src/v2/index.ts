@@ -1,3 +1,5 @@
+export { ParkourCourse, ParkourWorld } from "@/shared/types/api/statistics.js";
+
 export type { HiveAPIv2Options } from "./HiveAPIv2.js";
 export { default as HiveAPI, default as HiveAPIv2 } from "./HiveAPIv2.js";
 
