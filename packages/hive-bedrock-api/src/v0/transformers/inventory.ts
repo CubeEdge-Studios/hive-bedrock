@@ -1,4 +1,4 @@
-import { getMountIconUrl, getPetIconUrl } from "@/shared/util.js";
+import { getCosmeticIconUrl } from "@/shared/util.js";
 import type {
   RawAvatar,
   RawBackbling,
@@ -61,7 +61,7 @@ export function transformCostume(raw: RawCostume): Costume {
 export function transformHat(raw: RawHat): Hat {
   return {
     name: raw.name,
-    icon: raw.icon,
+    icon: raw.icon === null ? getCosmeticIconUrl(raw.name, "hat") : raw.icon,
     rarity: raw.rarity,
     render: raw.render ?? null,
   };
@@ -69,7 +69,7 @@ export function transformHat(raw: RawHat): Hat {
 export function transformBackbling(raw: RawBackbling): Backbling {
   return {
     name: raw.name,
-    icon: raw.icon,
+    icon: raw.icon === null ? getCosmeticIconUrl(raw.name, "backbling") : raw.icon,
     rarity: raw.rarity,
     render: raw.render ?? null,
   };
@@ -78,14 +78,14 @@ export function transformPet(raw: RawPet): Pet {
   return {
     name: raw.name,
     nickname: raw.nickname ?? null,
-    icon: getPetIconUrl(raw.name),
+    icon: getCosmeticIconUrl(raw.name, "pet"),
     render: raw.render ?? null,
   };
 }
 export function transformMount(raw: RawMount): Mount {
   return {
     name: raw.name,
-    icon: getMountIconUrl(raw.name),
+    icon: getCosmeticIconUrl(raw.name, "mount"),
     render: raw.render ?? null,
   };
 }
