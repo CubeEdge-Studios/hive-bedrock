@@ -3,7 +3,7 @@ const CDN_BASE_URL = "https://cdn.playhive.com";
 export function getCosmeticIconUrl(name: string, type: string) {
   return `${CDN_BASE_URL}/avatars/${type}-${name
     .toLowerCase()
-    .replace(/[^a-z]/g, "")
+    .replace(/[^a-z\s]/g, "")
     .replace(/\W/g, "-")}.png`;
 }
 
